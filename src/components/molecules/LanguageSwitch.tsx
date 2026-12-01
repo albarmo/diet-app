@@ -1,0 +1,30 @@
+import { For, type Component } from 'solid-js';
+import { useLocation } from '@solidjs/router';
+
+import { locale, t } from '@/i18n';
+import { localizedPath, type Locale } from '@/i18n/paths';
+
+const LOCALES: Locale[] = ['en', 'id'];
+
+// Plain <a> on purpose: the locale is read once at startup, so switching needs a full page load.
+const LanguageSwitch: Component = () => {
+  const location = useLocation();
+  return (
+    <nav aria-label={t('common.language')} class="flex gap-2 text-sm uppercase">
+      <For each={LOCALES}>
+        {(code) => (
+          <a
+            href={localizedPath(location.pathname, code) + location.search + location.hash}
+            hreflang={code}
+            aria-current={code === locale ? 'true' : undefined}
+            class={code === locale ? 'font-bold text-accent' : 'text-muted hover:text-foreground'}
+          >
+            {code}
+          </a>
+        )}
+      </For>
+    </nav>
+  );
+};
+
+export default LanguageSwitch;
