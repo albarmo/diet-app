@@ -1,6 +1,8 @@
 import type en from './en';
 
 export default {
+  tagline: "Langkah kecil. Kemajuan yang konsisten.",
+  loading: "Memuat ritme…",
   appNav: "Navigasi aplikasi",
   breadcrumb: "Breadcrumb",
   programName: "Program diet",

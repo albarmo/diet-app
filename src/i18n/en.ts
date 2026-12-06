@@ -1,5 +1,7 @@
 export default {
   appNav: "App navigation",
+  tagline: "Small steps. Steady progress.",
+  loading: "Loading ritme…",
   breadcrumb: "Breadcrumb",
   programName: "Diet program",
   mainMenu: "Main menu",

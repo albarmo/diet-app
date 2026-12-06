@@ -112,6 +112,11 @@ dialog.sheet[open]::backdrop {
   }
 }
 
+/* Splash progress bar (Splash.tsx): fills once over the splash's 1 s. Reduced motion: shown full, no movement. */
+.splash-bar { animation: splash-fill 1000ms linear both; }
+@keyframes splash-fill { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .splash-bar { animation: none; } }
+
 /* Confirm modal (ConfirmDialog): centered, scale + fade; exit faster than enter. Reduced motion: fade only. */
 dialog.confirm {
   margin: auto;
