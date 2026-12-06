@@ -3,7 +3,7 @@ import type { Component, JSX } from 'solid-js';
 // Editorial label: small, bold, uppercase.
 const tones = {
   accent: 'bg-primary text-on-primary',
-  sky: 'bg-sky-deep text-white',
+  lime: 'bg-lime text-ink',
   sage: 'bg-surface-muted text-foreground',
   outline: 'border border-current',
 };

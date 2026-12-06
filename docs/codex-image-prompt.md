@@ -8,7 +8,9 @@ You are generating the workout photos for RITME, a SolidJS diet and exercise tra
 
 ## Goal
 
-Create 16 WebP photos and save them at the exact paths below. The app already loads these paths and shows a navy gradient until a file exists, so **do not change any code, config or other file**. Only add files under `public/media/`.
+Create 16 WebP photos and save them at the exact paths below. The app already loads these paths and shows a dark gradient until a file exists, so **do not change any code, config or other file**. Only add or replace files under `public/media/`.
+
+Some files may already exist from an earlier run with a navy backdrop and a red wristband. **Regenerate and overwrite all 16** in the new look below, so the set matches.
 
 ## Face reference (required for every image)
 
@@ -17,12 +19,13 @@ Every image shows the same man: the person in `docs/reference/albar-character.pn
 - Attach that file to **every** image generation call as the face/character reference. Do not rely on a text description alone.
 - Keep his face and hair exactly: an Indonesian man in his 30s, short black hair with a fringe over the forehead, dark-brown eyes, light moustache and goatee stubble, calm neutral expression. Do not beautify, slim, age him or change his skin tone.
 - Take only the face and hair from the reference. Ignore its grey backdrop and plain black T-shirt.
-- Same outfit in all 16 images: a navy crew-neck training T-shirt, charcoal track pants, grey training shoes, and a small **scarlet #EB2F33 wristband** on the left wrist (the only red in the frame).
+- Same outfit in all 16 images: a charcoal-grey crew-neck training T-shirt (#2A2A2E, a little lighter than the backdrop), black track pants, grey training shoes, and a small **neon lime #D9F24A wristband** on the left wrist (the only colour in the frame).
 - Never put `docs/reference/` files in `public/`, and never commit them.
 
 ## Style (all images)
 
-- Editorial fitness photograph, photorealistic, a dark navy studio: backdrop #0F2236 fading to near-black #070F18 at the edges, soft directional light from the left, gentle rim light.
+- Editorial fitness photograph, photorealistic, a dark charcoal studio: backdrop #1A1A1C fading to near-black #0A0A0B at the edges, neutral (not blue) soft directional light from the left, gentle rim light so his outline stays clear against the dark.
+- No navy, blue or red anywhere. Neutral blacks and greys, plus the lime wristband.
 - Portrait 4:5. Keep his head and the key part of the move in the **upper 60%** of the frame; the bottom 40% is calm dark floor (white text sits there in the app). Leave headroom: the image is cropped to 4:5 later.
 - Never: logos, text, numbers or brand marks (also not on clothes or shoes), other people, gym machines or weights, before/after or body comparison, close-ups of the belly or waist, scales, measuring tapes, sweat-drenched "punishment" looks.
 - Natural, correct anatomy: check hands, fingers, feet and joints.
@@ -73,7 +76,7 @@ Full body in frame with some floor visible, on a dark mat, camera at hip height.
 
 ## Check before you finish
 
-- Compare every image side by side with `docs/reference/albar-character.png`. Regenerate any image where the face drifts (different jaw, hair, age or skin tone), anatomy is wrong, red appears anywhere except the wristband, or any text or logo shows up.
+- Compare every image side by side with `docs/reference/albar-character.png`. Regenerate any image where the face drifts (different jaw, hair, age or skin tone), anatomy is wrong, the backdrop or clothes turn navy or blue, any colour other than the lime wristband appears, or any text or logo shows up.
 - All 16 files exist at the exact paths and names above (lower case, underscores), each 1080×1350 and under its size limit: `sips -g pixelWidth -g pixelHeight public/media/*/*.webp`.
 - `git status` shows only new files under `public/media/` . No other file changed.
 - Finish with a table: file, size in KB, and anything you couldn't get right.

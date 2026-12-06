@@ -20,14 +20,13 @@ const WeekStrip: Component<Props> = (props) => {
     const { from } = weekBounds(props.startDate, props.value);
     return Array.from({ length: 7 }, (_, i) => addDays(from, i));
   };
-  const index = () => days().indexOf(props.value);
 
   return (
     <section aria-label={t('common.date')} class="mb-5">
-      <div class="mb-2 flex items-center gap-1">
+      <div class="mb-1 flex items-center">
         {/* The month label is a native date input in disguise: tapping it opens the OS picker. */}
-        <label class="relative mr-auto inline-flex min-h-11 items-center gap-2 rounded-full pr-3 font-semibold">
-          <CalendarDays size={18} class="text-muted" aria-hidden="true" />
+        <label class="relative mr-auto inline-flex min-h-11 items-center gap-2 rounded-full pr-3 text-sm font-semibold">
+          <CalendarDays size={16} class="text-muted" aria-hidden="true" />
           {formatDate(props.value, { month: 'long', year: 'numeric' })}
           <span class="sr-only">{t('common.date')}</span>
           <input
@@ -45,35 +44,33 @@ const WeekStrip: Component<Props> = (props) => {
         </IconButton>
       </div>
 
-      <div class="relative grid grid-cols-7 rounded-2xl bg-surface p-1 shadow-[0_1px_2px_rgb(15_34_54/0.06)] ring-1 ring-border">
-        {/* One pill that travels to the selected day. */}
-        <span
-          aria-hidden="true"
-          class="absolute inset-y-1 left-1 w-[calc((100%-0.5rem)/7)] rounded-xl bg-foreground transition-transform duration-[240ms] ease-out motion-reduce:transition-none"
-          style={{ transform: `translateX(${index() * 100}%)` }}
-        />
+      <div class="grid grid-cols-7 rounded-2xl bg-surface px-1 py-2 ring-1 ring-border">
         <For each={days()}>
           {(iso) => {
             const selected = () => iso === props.value;
             const p = () => props.progress(iso);
+            const done = () => p() === 1;
+            // Progress is a ring around the date: full lime ring when everything planned is done, faint when partly done.
+            const ring = () => (done() ? 'ring-2 ring-chart-actual' : p() ? 'ring-2 ring-chart-actual/35' : '');
             return (
               <button
                 type="button"
                 aria-pressed={selected()}
-                aria-label={formatDate(iso, { weekday: 'long', day: 'numeric', month: 'long' })}
+                aria-label={`${formatDate(iso, { weekday: 'long', day: 'numeric', month: 'long' })}${done() ? ` · ${t('common.done')}` : ''}`}
                 onClick={() => props.onChange(iso)}
-                class="relative flex min-h-16 flex-col items-center justify-center gap-0.5 rounded-xl transition-[color,scale] duration-150 ease-out active:scale-[0.94] aria-pressed:text-background"
+                class="group flex min-h-16 flex-col items-center justify-center gap-1.5 rounded-xl transition-transform duration-150 ease-out active:scale-[0.94]"
               >
-                <span class={`text-[11px] font-semibold uppercase ${selected() ? '' : 'text-muted'}`}>{formatDate(iso, { weekday: 'short' })}</span>
-                <span class={`tabular text-lg leading-none font-bold ${!selected() && iso === today() ? 'text-primary' : ''}`}>{formatDate(iso, { day: 'numeric' })}</span>
-                {/* Everything planned done: a check in a ring. Partly done: a faint dot. */}
-                <span aria-hidden="true" class="mt-1 grid h-4 place-items-center">
-                  {p() === 1 ? (
-                    <span class="grid size-4 place-items-center rounded-full ring-[1.5px] ring-chart-actual">
-                      <Check size={10} stroke-width={3.5} class="text-chart-actual" />
+                <span class={`text-[11px] font-semibold uppercase ${selected() ? 'text-foreground' : 'text-muted'}`}>{formatDate(iso, { weekday: 'short' })}</span>
+                <span
+                  class={`tabular relative grid size-9 place-items-center rounded-full text-base leading-none font-bold ring-offset-2 ring-offset-surface transition-colors duration-150 ${ring()} ${
+                    selected() ? 'bg-foreground text-background' : iso === today() ? 'text-primary' : 'group-hover:bg-surface-muted'
+                  }`}
+                >
+                  {formatDate(iso, { day: 'numeric' })}
+                  {done() && (
+                    <span aria-hidden="true" class="absolute -right-1 -bottom-1 grid size-4 place-items-center rounded-full bg-chart-actual text-background ring-2 ring-surface">
+                      <Check size={10} stroke-width={3.5} />
                     </span>
-                  ) : (
-                    <span class={`size-1.5 rounded-full ${p() ? 'bg-chart-actual/50' : 'bg-transparent'}`} />
                   )}
                 </span>
               </button>

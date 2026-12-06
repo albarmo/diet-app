@@ -107,7 +107,7 @@ const TabBar: Component = () => {
       class="pointer-events-none fixed inset-x-0 bottom-0 z-30 pr-[max(0.75rem,env(safe-area-inset-right))] pb-[max(0.75rem,env(safe-area-inset-bottom))] pl-[max(0.75rem,env(safe-area-inset-left))] lg:hidden"
     >
       {/* drop-shadow (not box-shadow) follows the notch; the 1px one doubles as a hairline edge in dark mode. */}
-      <div class="pointer-events-auto relative mx-auto flex h-[68px] max-w-md [filter:drop-shadow(0_0_1px_var(--color-border))_drop-shadow(0_10px_24px_rgb(15_34_54/0.12))]">
+      <div class="pointer-events-auto relative mx-auto flex h-[68px] max-w-md [filter:drop-shadow(0_0_1px_var(--color-border))_drop-shadow(0_10px_24px_rgb(0_0_0/0.25))]">
         <ul class="flex flex-1 rounded-l-3xl bg-surface">
           <Tab link={today} />
           <Tab link={food} />
@@ -124,7 +124,7 @@ const TabBar: Component = () => {
           href="/app/weight?add=1"
           aria-label={t('common.logWeight')}
           aria-current={active() === weight ? 'page' : undefined}
-          class="group absolute -top-6 left-1/2 grid size-15 -translate-x-1/2 place-items-center rounded-full bg-primary text-on-primary shadow-[0_6px_16px_rgb(215_38_43/0.35)] transition-[scale] duration-150 ease-out active:scale-[0.94]"
+          class="group absolute -top-6 left-1/2 grid size-15 -translate-x-1/2 place-items-center rounded-full bg-primary text-on-primary shadow-[0_6px_16px_color-mix(in_oklab,var(--primary)_35%,transparent)] transition-[scale] duration-150 ease-out active:scale-[0.94]"
         >
           <Scale size={26} stroke-width={2.2} aria-hidden="true" />
           <span class="absolute -bottom-[34px] size-1.5 scale-50 rounded-full bg-primary opacity-0 transition-[scale,opacity] duration-200 ease-out group-aria-[current=page]:scale-100 group-aria-[current=page]:opacity-100" />
@@ -140,11 +140,11 @@ const AppNav: Component = () => (
 
     <aside class="sticky top-2 hidden h-[calc(100dvh-1rem)] w-60 shrink-0 flex-col gap-2 rounded-xl bg-surface-muted p-2 lg:flex">
       <A href="/app" class="flex items-center gap-2.5 rounded-lg p-2 hover:bg-surface/60">
-        <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-navy">
+        <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-ink">
           <img src="/brand/logo-mark.svg" alt="" width="22" height="22" class="size-5.5" />
         </span>
         <span class="min-w-0 leading-tight">
-          <span class="block font-display text-lg leading-none">ritme<span class="text-scarlet" aria-hidden="true">.</span></span>
+          <span class="block font-display text-lg leading-none">ritme<span class="text-lime" aria-hidden="true">.</span></span>
           <span class="block text-xs text-muted">{t('common.programName')}</span>
         </span>
       </A>

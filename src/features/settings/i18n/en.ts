@@ -1,5 +1,4 @@
 export default {
-  sections: "Settings sections",
   title: "Settings",
   lead: "Your space, your data.",
   targetsTitle: "Personal targets",
@@ -31,6 +30,10 @@ export default {
   persistOff: "The browser may clear this data when space runs low.",
   persistAsk: "Request permanent storage",
   persistUnknown: "This browser does not report storage status.",
-  appearanceTitle: "Appearance",
+  search: "Search settings",
+  noResults: "No settings match “{{q}}”.",
+  back: "Back to settings",
+  mealsActive: "{{n}} active",
+  phaseSummary: "{{phase}} · {{kcal}} kcal/day",
   language: "Language",
 };

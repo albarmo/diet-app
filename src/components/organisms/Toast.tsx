@@ -26,7 +26,7 @@ export const Toaster: Component = () => (
   >
     <p
       data-show={visible()}
-      class={`invisible translate-y-2 rounded-full px-4 py-2.5 text-sm font-semibold opacity-0 shadow-lg transition-[opacity,translate,visibility] duration-200 ease-out motion-reduce:translate-y-0 data-[show=true]:visible data-[show=true]:translate-y-0 data-[show=true]:opacity-100 data-[show=true]:duration-[400ms] data-[show=true]:ease-[ease] ${toast()?.tone === 'error' ? 'bg-danger text-on-danger' : 'bg-navy text-white dark:bg-cloud dark:text-navy'}`}
+      class={`invisible translate-y-2 rounded-full px-4 py-2.5 text-sm font-semibold opacity-0 shadow-lg transition-[opacity,translate,visibility] duration-200 ease-out motion-reduce:translate-y-0 data-[show=true]:visible data-[show=true]:translate-y-0 data-[show=true]:opacity-100 data-[show=true]:duration-[400ms] data-[show=true]:ease-[ease] ${toast()?.tone === 'error' ? 'bg-danger text-on-danger' : 'bg-ink text-white dark:bg-cloud dark:text-ink'}`}
     >
       {/* Keyed so the same message twice is announced twice. */}
       <Show when={toast()} keyed>

@@ -1,9 +1,11 @@
 import { For, type Component } from 'solid-js';
 
+import Switch from '@/components/atoms/Switch';
 import { showToast } from '@/components/organisms/Toast';
 import { t, tk } from '@/i18n';
 import { useSaveSettings } from '@/services/queries';
 import { MEAL_SLOTS, type MealSlot, type Settings } from '@/services/schema';
+import { groupClass } from './SettingsView';
 
 /** Which meals the user eats. Saves on each toggle; the last checked meal can't be unchecked. */
 const MealsForm: Component<{ settings: Settings }> = (props) => {
@@ -19,22 +21,19 @@ const MealsForm: Component<{ settings: Settings }> = (props) => {
   return (
     <fieldset>
       <legend class="sr-only">{t('settings.mealsTitle')}</legend>
-      <ul class="divide-y divide-border overflow-hidden rounded-2xl bg-surface ring-1 ring-border">
+      <ul class={groupClass}>
         <For each={MEAL_SLOTS}>
           {(slot) => {
             const checked = () => props.settings.meals.includes(slot);
             return (
-              <li>
-                <label class="flex min-h-12 cursor-pointer items-center gap-3 px-4 transition-colors duration-150 hover:bg-surface-muted/60 has-disabled:cursor-default">
-                  <input
-                    type="checkbox"
-                    class="size-5 accent-(--primary)"
-                    checked={checked()}
-                    disabled={save.isPending || (checked() && props.settings.meals.length === 1)}
-                    onChange={(e) => toggle(slot, e.currentTarget.checked)}
-                  />
-                  <span class="font-medium">{tk(`common.slots.${slot}`)}</span>
-                </label>
+              <li class="flex min-h-14 items-center gap-3 pr-1 pl-4">
+                <span class="flex-1 font-medium">{tk(`common.slots.${slot}`)}</span>
+                <Switch
+                  checked={checked()}
+                  label={tk(`common.slots.${slot}`)}
+                  disabled={save.isPending || (checked() && props.settings.meals.length === 1)}
+                  onChange={(on) => toggle(slot, on)}
+                />
               </li>
             );
           }}

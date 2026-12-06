@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { DEFAULT_SETTINGS as s, type WorkoutEntry } from '@/services/schema';
+import { DEFAULT_SETTINGS, type WorkoutEntry } from '@/services/schema';
+
+// Pinned: the default start date may move for testing; these cases are written for a 7 Dec start.
+const s = { ...DEFAULT_SETTINGS, startDate: '2026-12-07' };
 import { addDays } from './dates';
 import { dayPlan, dayStatus, mealTargets, scheduledDays, targetKgAtWeek, targetSeries, weekPlan } from './calc';
 

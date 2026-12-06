@@ -93,7 +93,7 @@ const TodayHero: Component<Props> = (props) => {
         onScroll={() => setIndex(Math.round(track.scrollLeft / step()))}
         class="flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        <Slide n={1} tone="bg-navy text-white" {...journey()}>
+        <Slide n={1} tone="bg-ink text-white" {...journey()}>
           <Show when={status().status === 'active' && status()} keyed>
             {(s) =>
               s.status === 'active' && (
@@ -110,15 +110,15 @@ const TodayHero: Component<Props> = (props) => {
           </Show>
           <Show
             when={status().status === 'before'}
-            fallback={<A href="/app/weight?add=1" class={`${action} bg-white text-navy`}>{t('today.heroLogWeight')}</A>}
+            fallback={<A href="/app/weight?add=1" class={`${action} bg-white text-ink`}>{t('today.heroLogWeight')}</A>}
           >
-            <button type="button" class={`${action} bg-white text-navy`} onClick={() => props.onViewFirstDay()}>
+            <button type="button" class={`${action} bg-white text-ink`} onClick={() => props.onViewFirstDay()}>
               {t('today.viewFirstDay')}
             </button>
           </Show>
         </Slide>
 
-        <Slide n={2} tone="bg-sky-deep text-white" eyebrow={t('today.heroFocus')} {...focus()} />
+        <Slide n={2} tone="bg-surface-muted text-foreground" eyebrow={t('today.heroFocus')} {...focus()} />
 
         <Slide n={3} tone="bg-primary text-on-primary" eyebrow={t('today.heroTip')} title={tk(`${tip()}.title`)} body={tk(`${tip()}.body`)} />
       </div>

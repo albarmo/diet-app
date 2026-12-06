@@ -10,6 +10,7 @@ import { formatDate, inputNum } from '@/lib/format';
 import { useSaveSettings } from '@/services/queries';
 import type { Settings } from '@/services/schema';
 import { phasesForm } from '../schema';
+import { groupClass } from './SettingsView';
 
 // shortcut: edits the existing phases only (no add/remove); add that when a 4th phase is needed.
 const PhasesForm: Component<{ settings: Settings }> = (props) => {
@@ -37,7 +38,7 @@ const PhasesForm: Component<{ settings: Settings }> = (props) => {
 
   return (
     <form
-      class="flex flex-col gap-4"
+      class="grid gap-5"
       onSubmit={(e) => {
         e.preventDefault();
         form.handleSubmit();
@@ -45,17 +46,17 @@ const PhasesForm: Component<{ settings: Settings }> = (props) => {
     >
       <For each={props.settings.phases}>
         {(phase, i) => (
-          <fieldset class="rounded-md border border-border p-4">
-            <legend class="px-1 text-sm font-bold">
+          <fieldset>
+            <legend class="mb-2 px-1 font-semibold">
               {t('settings.phaseLabel', { n: i() + 1 })}
-              <span class="ml-2 font-normal text-muted">
+              <span class="ml-2 text-sm font-normal text-muted">
                 {t('settings.endsOn', { date: formatDate(addDays(props.settings.startDate, phase.endWeek * 7)) })}
               </span>
             </legend>
-            <div class="grid gap-3 sm:grid-cols-3">
-              <form.Field name={`phases[${i()}].endWeek`}>{(f) => <FormField field={f} label={t('settings.endWeek')} inputmode="numeric" />}</form.Field>
-              <form.Field name={`phases[${i()}].endKg`}>{(f) => <FormField field={f} label={t('settings.endKg')} inputmode="decimal" />}</form.Field>
-              <form.Field name={`phases[${i()}].kcal`}>{(f) => <FormField field={f} label={t('settings.kcal')} inputmode="numeric" />}</form.Field>
+            <div class={groupClass}>
+              <form.Field name={`phases[${i()}].endWeek`}>{(f) => <FormField variant="row" field={f} label={t('settings.endWeek')} inputmode="numeric" />}</form.Field>
+              <form.Field name={`phases[${i()}].endKg`}>{(f) => <FormField variant="row" field={f} label={t('settings.endKg')} inputmode="decimal" />}</form.Field>
+              <form.Field name={`phases[${i()}].kcal`}>{(f) => <FormField variant="row" field={f} label={t('settings.kcal')} inputmode="numeric" />}</form.Field>
             </div>
           </fieldset>
         )}
@@ -65,7 +66,7 @@ const PhasesForm: Component<{ settings: Settings }> = (props) => {
       </Show>
       <form.Subscribe selector={(s) => s.isSubmitting}>
         {(busy) => (
-          <Button type="submit" disabled={busy()} class="self-start">
+          <Button type="submit" disabled={busy()} class="min-h-12 w-full rounded-full!">
             {busy() ? t('common.saving') : t('common.save')}
           </Button>
         )}

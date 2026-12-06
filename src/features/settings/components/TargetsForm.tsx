@@ -9,6 +9,7 @@ import { inputNum } from '@/lib/format';
 import { useSaveSettings } from '@/services/queries';
 import type { Settings } from '@/services/schema';
 import { targetsForm } from '../schema';
+import { groupClass } from './SettingsView';
 
 const TargetsForm: Component<{ settings: Settings }> = (props) => {
   const save = useSaveSettings();
@@ -32,19 +33,21 @@ const TargetsForm: Component<{ settings: Settings }> = (props) => {
 
   return (
     <form
-      class="grid gap-4 sm:grid-cols-2"
+      class="grid gap-5"
       onSubmit={(e) => {
         e.preventDefault();
         form.handleSubmit();
       }}
     >
-      <form.Field name="startKg">{(f) => <FormField field={f} label={t('settings.startKg')} inputmode="decimal" />}</form.Field>
-      <form.Field name="startDate">{(f) => <FormField field={f} label={t('settings.startDate')} type="date" />}</form.Field>
-      <form.Field name="heightCm">{(f) => <FormField field={f} label={t('settings.heightCm')} inputmode="decimal" />}</form.Field>
-      <form.Field name="proteinG">{(f) => <FormField field={f} label={t('settings.proteinG')} inputmode="decimal" />}</form.Field>
+      <div class={groupClass}>
+        <form.Field name="startKg">{(f) => <FormField variant="row" field={f} label={t('settings.startKg')} inputmode="decimal" />}</form.Field>
+        <form.Field name="startDate">{(f) => <FormField variant="row" field={f} label={t('settings.startDate')} type="date" />}</form.Field>
+        <form.Field name="heightCm">{(f) => <FormField variant="row" field={f} label={t('settings.heightCm')} inputmode="decimal" />}</form.Field>
+        <form.Field name="proteinG">{(f) => <FormField variant="row" field={f} label={t('settings.proteinG')} inputmode="decimal" />}</form.Field>
+      </div>
       <form.Subscribe selector={(s) => s.isSubmitting}>
         {(busy) => (
-          <Button type="submit" disabled={busy()} class="sm:col-span-2 sm:justify-self-start">
+          <Button type="submit" disabled={busy()} class="min-h-12 w-full rounded-full!">
             {busy() ? t('common.saving') : t('common.save')}
           </Button>
         )}

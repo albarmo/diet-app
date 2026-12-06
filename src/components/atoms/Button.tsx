@@ -3,13 +3,13 @@ import { splitProps, type Component, type JSX } from 'solid-js';
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'light';
 
 const variants: Record<ButtonVariant, string> = {
-  // The one scarlet action on a screen.
+  // The one lime action on a screen.
   primary: 'bg-primary text-on-primary hover:brightness-110',
   secondary: 'border border-control bg-surface text-foreground hover:bg-surface-muted',
   ghost: 'text-foreground hover:bg-surface-muted',
   danger: 'bg-danger text-on-danger hover:opacity-90',
-  // Outline for sky/photo backgrounds.
-  light: 'border-2 border-white text-white hover:bg-white hover:text-navy',
+  // Outline for photo backgrounds.
+  light: 'border-2 border-white text-white hover:bg-white hover:text-ink',
 };
 
 /** Shared so links (<A>) can look like buttons. */

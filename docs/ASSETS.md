@@ -59,9 +59,11 @@ Every SVG below already exists as a **simple placeholder**, so the app works tod
 
 ## Photos & video (`public/media/`)
 
-The dark, photo-led screens (session cards, the strength workout intro and player) load these files by path. **None exist yet:** every slot falls back to a navy gradient with the stride lines, so the app works without them. Drop a file at its path and it shows up; no code changes. Paths come from `src/lib/media.ts`. **Ready-made Codex prompt for the 16 photos:** [`docs/codex-image-prompt.md`](codex-image-prompt.md).
+The dark, photo-led screens (session cards, the strength workout intro and player) load these files by path. A missing file falls back to a dark gradient with the stride lines, so the app works without it. Drop a file at its path and it shows up; no code changes. Paths come from `src/lib/media.ts`. **Ready-made Codex prompt for the 16 photos:** [`docs/codex-image-prompt.md`](codex-image-prompt.md).
 
-**Visual direction:** a dark navy studio (`#0F2236` backdrop, falling off to near-black `#070F18` at the edges) with soft, directional light from one side. One recurring coach, the character in the face reference below, in modest sportswear in navy, grey or white (a T-shirt or long sleeves, track pants or shorts to the knee). **One** small Scarlet `#EB2F33` accent per frame: a wristband, shoelaces or a towel. Calm, capable, focused on the movement.
+**Visual direction:** matches the app's black and neon lime palette. A dark charcoal studio (`#1A1A1C` backdrop, falling off to near-black `#0A0A0B` at the edges) with soft, directional light from one side. One recurring coach, the character in the face reference below, in a charcoal-grey T-shirt (`#2A2A2E`, lighter than the backdrop so he doesn't disappear into it), black track pants and grey training shoes. **One** small neon lime `#D9F24A` accent per frame: a wristband on the left wrist. No other strong colour (no navy, blue or red). Calm, capable, focused on the movement.
+
+> The first photos were made with the earlier navy backdrop and red wristband. Regenerate those too, so the whole set reads as one series.
 
 **Rules for every photo and loop**
 
@@ -98,7 +100,7 @@ In total: 16 photos and 13 loops (26 video files). Videos are left out of the of
 
 ### Prompts — heroes
 
-Shared prefix for 15–17: *"Editorial fitness photograph, dark navy studio backdrop #0F2236 fading to near-black, soft side light, 4:5 portrait, the man from the attached face reference (same face and hair) in modest navy or grey sportswear, one small scarlet #EB2F33 accent, no logos or text, subject in the upper 60% of the frame, calm empty space at the bottom."*
+Shared prefix for 15–17: *"Editorial fitness photograph, dark charcoal studio backdrop #1A1A1C fading to near-black #0A0A0B, soft side light, 4:5 portrait, the man from the attached face reference (same face and hair) in a charcoal-grey T-shirt and black track pants, one small neon lime #D9F24A wristband as the only colour accent, no logos or text, subject in the upper 60% of the frame, calm empty space at the bottom."*
 
 | # | File | Prompt (after the prefix) |
 |---|------|---------------------------|

@@ -86,7 +86,7 @@ const RecordView: Component = () => {
 
       <RouteMap class="min-h-0 flex-1" segments={recorder.rec().segments} position={phase() === 'finished' ? null : recorder.position()} follow={phase() !== 'finished'} />
 
-      <section class="relative z-10 border-t border-border bg-surface px-4 pt-4 pb-[calc(16px+env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgb(15_34_54/0.08)]">
+      <section class="relative z-10 border-t border-border bg-surface px-4 pt-4 pb-[calc(16px+env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgb(0_0_0/0.12)]">
         <div class="mx-auto max-w-md">
           <Show when={phase() === 'idle'}>
             <div role="group" aria-label={t('workout.type')} class="mb-4 grid grid-cols-2 gap-1 rounded-full bg-surface-muted p-1">

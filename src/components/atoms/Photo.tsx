@@ -9,7 +9,7 @@ const reduce = () => window.matchMedia('(prefers-reduced-motion: reduce)').match
 
 /**
  * Decorative photo (or silent looping video with the photo as poster), always aria-hidden.
- * Until the file exists it shows a navy gradient with the brand lines, never a broken image.
+ * Until the file exists it shows a dark gradient with the brand lines, never a broken image.
  * `class` replaces the default `relative`, so pass a position (e.g. `absolute inset-0`) with it.
  */
 const Photo: Component<Props> = (props) => {
@@ -17,7 +17,7 @@ const Photo: Component<Props> = (props) => {
   const [failed, setFailed] = createSignal(false);
   const [playing, setPlaying] = createSignal(false);
   return (
-    <div aria-hidden="true" class={`overflow-hidden bg-linear-to-br from-navy to-[#173a5c] ${props.class ?? 'relative'}`}>
+    <div aria-hidden="true" class={`overflow-hidden bg-linear-to-br from-ink to-[#2a2a30] ${props.class ?? 'relative'}`}>
       <RhythmLines class="absolute -right-10 -bottom-12 size-56 text-white opacity-10" />
       <Show when={!failed()}>
         <img

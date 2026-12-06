@@ -201,8 +201,8 @@ const WeightChart: Component<{ settings: Settings; weights: WeightEntry[] }> = (
               const bx = () => Math.min(Math.max(x(w.date) - bw / 2, PAD.l), width() - PAD.r - bw);
               return (
                 <g aria-hidden="true" class="pointer-events-none">
-                  <rect x={bx()} y={y(w.kg) - 38} width={bw} height={24} rx={6} class="fill-navy dark:fill-cloud" />
-                  <text x={bx() + bw / 2} y={y(w.kg) - 26} dy="0.32em" text-anchor="middle" class="tabular fill-white font-semibold dark:fill-navy">{label}</text>
+                  <rect x={bx()} y={y(w.kg) - 38} width={bw} height={24} rx={6} class="fill-ink dark:fill-cloud" />
+                  <text x={bx() + bw / 2} y={y(w.kg) - 26} dy="0.32em" text-anchor="middle" class="tabular fill-white font-semibold dark:fill-ink">{label}</text>
                 </g>
               );
             }}

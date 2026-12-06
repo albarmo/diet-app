@@ -27,8 +27,8 @@ const PhaseTimeline: Component<{ settings: Settings; date: string }> = (props) =
           return (
             <li class="relative flex flex-col items-center text-center">
               <div class="relative flex h-6 w-full items-center justify-center">
-                {i() > 0 && <span class={`absolute top-1/2 right-1/2 left-[-50%] h-1 -translate-y-1/2 rounded-full ${active() ? 'bg-sky' : 'bg-border'}`} />}
-                <span class={`relative size-4 rounded-full border-[3px] ${active() ? 'border-scarlet bg-scarlet' : current() >= i() ? 'border-sky bg-sky' : 'border-control bg-surface'}`} />
+                {i() > 0 && <span class={`absolute top-1/2 right-1/2 left-[-50%] h-1 -translate-y-1/2 rounded-full ${active() ? 'bg-lime' : 'bg-border'}`} />}
+                <span class={`relative size-4 rounded-full border-[3px] ${active() ? 'border-lime bg-surface ring-4 ring-lime/25' : current() >= i() ? 'border-lime bg-lime' : 'border-control bg-surface'}`} />
               </div>
               <p class="tabular mt-2 font-display text-2xl leading-none whitespace-nowrap">{num(stop.kg, stop.kg % 1 ? 1 : 0)}<span class="block font-sans text-[11px] font-semibold normal-case text-muted">kg</span></p>
               <p class="text-xs text-muted">{formatDate(stop.date, { day: 'numeric', month: 'short' })}</p>

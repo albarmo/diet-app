@@ -67,17 +67,17 @@ dialog.sheet[open] {
   dialog.sheet[open] { translate: 0 100%; }
 }
 dialog.sheet::backdrop {
-  background-color: rgb(15 34 54 / 0);
+  background-color: rgb(0 0 0 / 0);
   transition-property: background-color, display, overlay;
   transition-duration: 250ms;
   transition-behavior: allow-discrete;
 }
 dialog.sheet[open]::backdrop {
-  background-color: rgb(15 34 54 / 0.5);
+  background-color: rgb(0 0 0 / 0.5);
   transition-duration: 400ms;
 }
 @starting-style {
-  dialog.sheet[open]::backdrop { background-color: rgb(15 34 54 / 0); }
+  dialog.sheet[open]::backdrop { background-color: rgb(0 0 0 / 0); }
 }
 @media (min-width: 1024px) {
   dialog.sheet {
@@ -123,7 +123,7 @@ dialog.sheet[open]::backdrop {
 .route-start { stroke: var(--surface); fill: var(--text); }
 /* OSM only serves light tiles: invert them for dark mode. */
 [data-theme='dark'] .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9); }
-[data-theme='dark'] .leaflet-control-attribution { background: rgb(18 33 47 / 0.8); color: var(--text-muted); }
+[data-theme='dark'] .leaflet-control-attribution { background: rgb(22 22 24 / 0.8); color: var(--text-muted); }
 [data-theme='dark'] .leaflet-control-attribution a { color: var(--text); }
 
 /* Legibility layer for text over photos: transparent at the top, near-black at the bottom. */

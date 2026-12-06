@@ -1,7 +1,6 @@
 import type en from './en';
 
 export default {
-  sections: "Bagian pengaturan",
   title: "Pengaturan",
   lead: "Ruangmu, datamu.",
   targetsTitle: "Target pribadi",
@@ -33,6 +32,10 @@ export default {
   persistOff: "Browser bisa menghapus data ini saat ruang penyimpanan menipis.",
   persistAsk: "Minta penyimpanan permanen",
   persistUnknown: "Browser ini tidak melaporkan status penyimpanan.",
-  appearanceTitle: "Tampilan",
+  search: "Cari pengaturan",
+  noResults: "Tidak ada pengaturan untuk “{{q}}”.",
+  back: "Kembali ke pengaturan",
+  mealsActive: "{{n}} aktif",
+  phaseSummary: "{{phase}} · {{kcal}} kkal/hari",
   language: "Bahasa",
 } satisfies typeof en;

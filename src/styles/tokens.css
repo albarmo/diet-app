@@ -1,11 +1,11 @@
 /*
- * RITME design tokens — sport-editorial palette: Sky Blue, Cloud White, one Scarlet accent.
+ * RITME design tokens — dark sport palette: near-black surfaces, one neon lime accent.
  * Every variable in @theme becomes a Tailwind utility (--color-primary -> bg-primary, --radius-lg -> rounded-lg).
  * Components use these semantic tokens only; values switch per [data-theme] on <html>.
  *
- * Accent rule: scarlet marks the one thing to do (CTA, active state, key highlight). Never decoration everywhere.
- * Contrast: white on #2C99D6 is 3.2:1, so sky surfaces carry large/bold text only; small text sits on --sky-deep.
- * #EB2F33 is the swatch (decorative, large); --primary is a slightly deeper scarlet so button text passes AA.
+ * Accent rule: lime marks the one thing to do (CTA, active state, progress). Never decoration everywhere.
+ * Contrast: lime #d9f24a on #0a0a0b is 15.8:1, and text on lime is always near-black (on-primary).
+ * Lime text is unreadable on white, so the light theme's --primary is a deep olive (#4d6300, 6.8:1 on white).
  */
 @theme {
   --font-sans: 'Inter Variable', system-ui, sans-serif;
@@ -26,11 +26,10 @@
   --color-on-danger: var(--on-danger);
 
   /* Brand swatches (fixed across themes). */
-  --color-sky: #2c99d6;
-  --color-sky-deep: #1a73ab;
-  --color-cloud: #f8fafc;
-  --color-scarlet: #eb2f33;
-  --color-navy: #0f2236;
+  --color-lime: #d9f24a;
+  --color-lime-deep: #4d6300;
+  --color-cloud: #f5f5f4;
+  --color-ink: #141416;
 
   --color-chart-actual: var(--chart-actual);
   --color-chart-target: var(--chart-target);
@@ -50,44 +49,44 @@
 :root,
 [data-theme='light'] {
   color-scheme: light;
-  --bg: #f8fafc;
+  --bg: #f5f5f4;
   --surface: #ffffff;
-  --surface-muted: #eef4f9;
-  --text: #0f2236;
-  --text-muted: #475569;
-  --border: #e2e8f0;
-  --control-border: #64748b;
-  --primary: #d7262b;
+  --surface-muted: #ececea;
+  --text: #0a0a0b;
+  --text-muted: #52525b;
+  --border: #e4e4e7;
+  --control-border: #71717a;
+  --primary: #4d6300;
   --on-primary: #ffffff;
-  --focus: #1a73ab;
+  --focus: #4d6300;
   --warning: #b45309;
   --danger: #b91c1c;
   --on-danger: #ffffff;
-  --chart-actual: #1a73ab;
-  --chart-target: #64748b;
-  --chart-calories: #1a73ab;
-  --chart-protein: #0f2236;
-  --chart-waist: #64748b;
+  --chart-actual: #4d6300;
+  --chart-target: #71717a;
+  --chart-calories: #4d6300;
+  --chart-protein: #0a0a0b;
+  --chart-waist: #71717a;
 }
 
 [data-theme='dark'] {
   color-scheme: dark;
-  --bg: #070f18;
-  --surface: #0f1c29;
-  --surface-muted: #172838;
-  --text: #f8fafc;
-  --text-muted: #94a3b8;
-  --border: #1f3346;
-  --control-border: #6b8197;
-  --primary: #f25a5d;
-  --on-primary: #070f18;
-  --focus: #4fb0e6;
+  --bg: #0a0a0b;
+  --surface: #161618;
+  --surface-muted: #222225;
+  --text: #f5f5f4;
+  --text-muted: #a1a1aa;
+  --border: #2a2a2e;
+  --control-border: #71717a;
+  --primary: #d9f24a;
+  --on-primary: #0a0a0b;
+  --focus: #d9f24a;
   --warning: #fbbf77;
-  --danger: #fca5a5;
-  --on-danger: #070f18;
-  --chart-actual: #4fb0e6;
-  --chart-target: #94a3b8;
-  --chart-calories: #4fb0e6;
-  --chart-protein: #e2e8f0;
-  --chart-waist: #94a3b8;
+  --danger: #f87171;
+  --on-danger: #0a0a0b;
+  --chart-actual: #d9f24a;
+  --chart-target: #a1a1aa;
+  --chart-calories: #d9f24a;
+  --chart-protein: #e4e4e7;
+  --chart-waist: #a1a1aa;
 }

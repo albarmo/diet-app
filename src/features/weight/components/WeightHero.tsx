@@ -23,7 +23,7 @@ const WeightHero: Component<{ settings: Settings; latest?: WeightEntry }> = (pro
   };
 
   return (
-    <section class="relative mb-5 overflow-hidden rounded-3xl bg-linear-to-br from-navy to-[#173a5c] p-5 text-white ring-1 ring-white/10 lg:p-8">
+    <section class="relative mb-5 overflow-hidden rounded-3xl bg-linear-to-br from-ink to-[#2a2a30] p-5 text-white ring-1 ring-white/10 lg:p-8">
       <RhythmLines class="absolute -right-12 -bottom-14 size-60 opacity-15" />
       <p class="inline-block rounded-sm bg-black/20 px-2 py-1 text-[11px] font-bold tracking-[0.14em] uppercase">
         {props.latest ? t('weight.latestOn', { date: formatDate(props.latest.date, { day: 'numeric', month: 'short' }) }) : t('weight.startWeight')}

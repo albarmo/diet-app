@@ -9,6 +9,7 @@ import RecordPage from '@/pages/RecordPage';
 import StrengthPage from '@/pages/StrengthPage';
 import StrengthPlayPage from '@/pages/StrengthPlayPage';
 import SettingsPage from '@/pages/SettingsPage';
+import SettingsSectionPage from '@/pages/SettingsSectionPage';
 import TodayPage from '@/pages/TodayPage';
 import WeightPage from '@/pages/WeightPage';
 import WorkoutPage from '@/pages/WorkoutPage';
@@ -26,6 +27,7 @@ const AppRoutes: Component = () => (
       <Route path="/workout" component={WorkoutPage} />
       <Route path="/workout/activity/:id" component={ActivityPage} />
       <Route path="/settings" component={SettingsPage} />
+      <Route path="/settings/:section" component={SettingsSectionPage} />
     </Route>
     <Route path="*" component={() => <Navigate href="/app" />} />
   </Router>

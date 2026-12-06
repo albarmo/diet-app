@@ -29,9 +29,9 @@ const AppShell: Component<RouteSectionProps> = (props) => {
             <Show when={recorder.isActive()}>
               <A
                 href="/app/workout/record"
-                class="sticky top-2 z-30 mb-4 flex min-h-11 items-center gap-2 rounded-full bg-navy px-4 text-sm font-semibold text-white shadow-md transition-transform duration-150 ease-out active:scale-[0.98]"
+                class="sticky top-2 z-30 mb-4 flex min-h-11 items-center gap-2 rounded-full bg-ink px-4 text-sm font-semibold text-white shadow-md transition-transform duration-150 ease-out active:scale-[0.98]"
               >
-                <span class="size-2 rounded-full bg-scarlet motion-safe:animate-pulse" aria-hidden="true" />
+                <span class="size-2 rounded-full bg-lime motion-safe:animate-pulse" aria-hidden="true" />
                 <span class="tabular">
                   {t(recorder.rec().phase === 'paused' ? 'common.recordingPaused' : 'common.recording', { time: clock(recorder.movingS()) })}
                 </span>

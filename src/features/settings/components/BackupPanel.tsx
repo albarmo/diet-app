@@ -59,13 +59,12 @@ const BackupPanel: Component = () => {
 
   return (
     <div class="flex flex-col gap-4">
-      <p class="text-sm text-muted">{t('settings.backupLead')}</p>
-      <div class="flex flex-wrap gap-2">
-        <Button onClick={exportBackup}>
+      <div class="grid gap-2">
+        <Button class="min-h-12 w-full rounded-full!" onClick={exportBackup}>
           <Download size={18} aria-hidden="true" />
           {t('settings.export')}
         </Button>
-        <label class={buttonClass('secondary', 'cursor-pointer focus-within:outline-2 focus-within:outline-focus')}>
+        <label class={buttonClass('secondary', 'min-h-12 w-full cursor-pointer rounded-full! focus-within:outline-2 focus-within:outline-focus')}>
           <Upload size={18} aria-hidden="true" />
           {t('settings.import')}
           <input type="file" accept="application/json,.json" class="sr-only" onChange={(e) => pick(e.currentTarget)} />

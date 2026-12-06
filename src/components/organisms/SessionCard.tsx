@@ -54,8 +54,8 @@ const SessionCard: Component<Props> = (props) => {
       <div class="flex items-start justify-between gap-2 p-4">
         <span class="rounded-md bg-black/35 px-3 py-1 text-sm font-semibold backdrop-blur-sm">{formatDate(props.date, { weekday: 'long' })}</span>
         <Show when={props.item.doneOnDate}>
-          <span class="inline-flex items-center gap-1 rounded-md bg-white px-3 py-1 text-sm font-semibold text-navy">
-            <Check size={16} class="text-sky-deep" aria-hidden="true" />
+          <span class="inline-flex items-center gap-1 rounded-md bg-white px-3 py-1 text-sm font-semibold text-ink">
+            <Check size={16} class="text-lime-deep" aria-hidden="true" />
             {t('common.done')}
           </span>
         </Show>
@@ -70,7 +70,7 @@ const SessionCard: Component<Props> = (props) => {
             <A
               href={href()!}
               aria-label={ctaLabel()}
-              class="mt-3 inline-flex min-h-10 items-center gap-1 rounded-full bg-white px-4 text-sm font-bold text-navy transition-transform duration-150 ease-out after:absolute after:inset-0 after:content-[''] active:scale-[0.97]"
+              class="mt-3 inline-flex min-h-10 items-center gap-1 rounded-full bg-lime px-4 text-sm font-bold text-ink transition-transform duration-150 ease-out after:absolute after:inset-0 after:content-[''] active:scale-[0.97]"
             >
               {cta()}
               <ChevronRight size={16} aria-hidden="true" />

@@ -2,7 +2,7 @@ import { createSignal } from 'solid-js';
 
 export type Theme = 'light' | 'dark';
 
-const COLORS: Record<Theme, string> = { light: '#f8fafc', dark: '#070f18' };
+const COLORS: Record<Theme, string> = { light: '#f5f5f4', dark: '#0a0a0b' };
 
 const [theme, setSignal] = createSignal<Theme>(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
 
