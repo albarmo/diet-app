@@ -1,6 +1,7 @@
 import type en from './en';
 
 export default {
+  sections: "Bagian pengaturan",
   title: "Pengaturan",
   lead: "Ruangmu, datamu.",
   targetsTitle: "Target pribadi",

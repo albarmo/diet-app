@@ -1,10 +1,13 @@
 import type en from './en';
 
 export default {
-  brand: "ritme",
-  tagline: "Langkah kecil, progres bertahap.",
-  nav: "Navigasi utama",
   appNav: "Navigasi aplikasi",
+  breadcrumb: "Breadcrumb",
+  programName: "Program diet",
+  mainMenu: "Menu utama",
+  preferences: "Preferensi",
+  weekOf: "Minggu {{n}} dari {{total}}",
+  startsOn: "Mulai {{date}}",
   language: "Pilih bahasa",
   darkMode: "Mode gelap",
   navToday: "Hari Ini",
@@ -12,8 +15,6 @@ export default {
   navFood: "Makan",
   navWorkout: "Olahraga",
   navSettings: "Pengaturan",
-  navProgram: "Program",
-  openApp: "Mulai catat",
   save: "Simpan",
   saving: "Menyimpan…",
   cancel: "Batal",
@@ -61,5 +62,4 @@ export default {
     phases: "Setiap fase harus berakhir setelah fase sebelumnya.",
   },
   disclaimer: "Angka adalah target rencana yang kamu tentukan, bukan saran medis.",
-  footer: "Jurnal wellness pribadi. Datamu tetap di perangkat ini.",
 } satisfies typeof en;

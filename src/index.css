@@ -21,15 +21,6 @@ body {
   letter-spacing: 0.005em;
 }
 
-/* Soft cloud bank: fallback (and base layer) for the sky photo. */
-@utility clouds {
-  background-image:
-    radial-gradient(60% 40% at 15% 100%, rgb(255 255 255 / 0.95), transparent 70%),
-    radial-gradient(45% 35% at 55% 105%, rgb(255 255 255 / 0.9), transparent 70%),
-    radial-gradient(50% 40% at 95% 95%, rgb(255 255 255 / 0.85), transparent 70%),
-    radial-gradient(30% 18% at 80% 30%, rgb(255 255 255 / 0.35), transparent 70%);
-}
-
 @utility tabular {
   font-variant-numeric: tabular-nums lining-nums;
 }
@@ -64,37 +55,10 @@ dialog.sheet::backdrop {
   from { opacity: 0; }
 }
 
-/* Rhythm Lines draw-in (paths are < 300 user units long). */
-.draw path {
-  stroke-dasharray: 300;
-  stroke-dashoffset: 300;
-  animation: draw 1.6s var(--ease-out) forwards;
-}
-.draw path:nth-child(2) { animation-delay: 150ms; }
-.draw path:nth-child(3) { animation-delay: 300ms; }
-@keyframes draw {
-  to { stroke-dashoffset: 0; }
-}
-
-/* Scroll reveal: lib/motion.ts `reveal` sets data-in when the element enters the viewport. */
-.reveal {
-  opacity: 0;
-  translate: 0 2rem;
-  transition: opacity 600ms var(--ease-out), translate 600ms var(--ease-out);
-  transition-delay: var(--delay, 0ms);
-}
-.reveal[data-in] {
-  opacity: 1;
-  translate: 0 0;
-}
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;
   }
-  .reveal { opacity: 1; translate: none; }
-  .draw path { stroke-dashoffset: 0; }
-  .animate-marquee, .animate-marquee-reverse { animation: none; }
 }

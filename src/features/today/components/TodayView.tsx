@@ -56,10 +56,10 @@ const TodayView: Component = () => {
       </PageHeader>
 
       <Show when={status()?.status === 'before' && settings.data}>
-        <p class="mb-4 rounded-md bg-surface-muted px-4 py-3 text-sm">{t('today.beforeBody', { date: formatDate(settings.data!.startDate) })}</p>
+        <p class="mb-4 rounded-md bg-surface-muted px-4 py-3 text-sm lg:border lg:border-border lg:bg-surface">{t('today.beforeBody', { date: formatDate(settings.data!.startDate) })}</p>
       </Show>
       <Show when={status()?.status === 'maintenance'}>
-        <p class="mb-4 rounded-md bg-surface-muted px-4 py-3 text-sm">{t('today.maintenanceBody')}</p>
+        <p class="mb-4 rounded-md bg-surface-muted px-4 py-3 text-sm lg:border lg:border-border lg:bg-surface">{t('today.maintenanceBody')}</p>
       </Show>
 
       <div class="grid gap-4 lg:grid-cols-2">

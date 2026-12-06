@@ -1,6 +1,6 @@
 # ritme
 
-**Small steps. Steady progress.** A personal, local-first diet and activity journal built on the Solid + Vite starter: a landing page for the 40-week program (100 → 75 kg) and a five-page tracker (Today, Weight, Food, Workout, Settings). No account, no server: data lives in this browser's `localStorage`, with JSON backup/restore.
+**Small steps. Steady progress.** A personal, local-first diet and activity journal built on the Solid + Vite starter: a five-page tracker for the 40-week program (100 → 75 kg) (Today, Weight, Food, Workout, Settings). No account, no server: data lives in this browser's `localStorage`, with JSON backup/restore.
 
 Stack: [SolidJS](https://www.solidjs.com/), [Vite](https://vite.dev/), Tailwind CSS v4, `@solidjs/router`, `@solid-primitives/i18n`, [TanStack Query](https://tanstack.com/query) (`@tanstack/solid-query`), [TanStack Form](https://tanstack.com/form) (`@tanstack/solid-form`) + [Zod](https://zod.dev), [Lenis](https://lenis.dev/) smooth scroll, `lucide-solid` icons, self-hosted Inter + Anton (condensed display). The weight chart is a small hand-written SVG (Recharts and React Hook Form are React-only).
 
@@ -25,21 +25,21 @@ pnpm dev                     # http://localhost:3000
 public/                 static files (favicon, brand/ illustrations — see docs/ASSETS.md)
 src/
   index.tsx, App.tsx    entry point, QueryClientProvider, Lenis
-  index.css             Tailwind entry, sheet/reveal/motion styles
+  index.css             Tailwind entry, sheet and motion styles
   styles/tokens.css     design tokens for light & dark: Sky Blue, Cloud White, one Scarlet accent
   components/           shared UI, organised by atomic design
     atoms/              Button, IconButton, Input, Select, ProgressBar, Badge, Card, Logo, RhythmLines
     molecules/          FormField, DateSelector, EntryRow, MetricCard, EmptyState, PageHeader, ThemeToggle, LanguageSwitch
-    organisms/          Navbar, Footer, AppNav, BottomSheet, Toast
-    templates/          LandingLayout, AppShell
-  features/             one folder per business feature: landing, today, weight, food, workout, settings
+    organisms/          AppNav (mobile tab bar + desktop sidebar), TopBar, BottomSheet, Toast
+    templates/          AppShell
+  features/             one folder per business feature: today, weight, food, workout, settings
     <feature>/
       components/       UI that belongs to this feature only (<Feature>View is the entry)
       schema.ts         Zod form schemas (if the feature has forms)
       i18n/en.ts, id.ts translations, namespaced as t('<feature>.key')
       index.ts          public API: the only file other code may import
   pages/                thin route components that compose features
-  routes/               router setup ('/' landing, '/app/*' tracker)
+  routes/               router setup ('/app/*' tracker; '/' redirects to '/app')
   services/             data layer: schema.ts (Zod models + CSV defaults), storage.ts (only file touching
                         localStorage), queries.ts (shared TanStack Query hooks)
   store/                global state (activeDate.ts)

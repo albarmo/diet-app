@@ -1,4 +1,5 @@
 export default {
+  sections: "Settings sections",
   title: "Settings",
   lead: "Your space, your data.",
   targetsTitle: "Personal targets",
