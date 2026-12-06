@@ -1,0 +1,23 @@
+{
+  "id": "/",
+  "name": "ritme — Program diet",
+  "short_name": "ritme",
+  "description": "Jurnal diet dan aktivitas pribadi. Data tersimpan di perangkat ini.",
+  "lang": "id",
+  "start_url": "/id/app",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#f8fafc",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Catat makan", "url": "/id/app/food", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Catat berat", "url": "/id/app/weight?add=1", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Catat olahraga", "url": "/id/app/workout", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Rekam aktivitas", "url": "/id/app/workout/record", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

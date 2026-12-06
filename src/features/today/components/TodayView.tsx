@@ -1,21 +1,17 @@
-import { createMemo, For, Show, type Component } from 'solid-js';
-import { A } from '@solidjs/router';
-import { Footprints, Scale, Utensils } from 'lucide-solid';
+import { createMemo, Show, type Component } from 'solid-js';
 
-import Badge from '@/components/atoms/Badge';
-import { buttonClass } from '@/components/atoms/Button';
-import Card from '@/components/atoms/Card';
-import ProgressBar from '@/components/atoms/ProgressBar';
-import DateSelector from '@/components/molecules/DateSelector';
-import EmptyState from '@/components/molecules/EmptyState';
-import MetricCard from '@/components/molecules/MetricCard';
-import PageHeader from '@/components/molecules/PageHeader';
-import { t, tk } from '@/i18n';
-import { dayStatus, goalKg, latestOnOrBefore, nutritionTargets, onDate, percent, totals, weekPlan } from '@/lib/calc';
-import { formatDate, num } from '@/lib/format';
+import MealChecklist from '@/components/organisms/MealChecklist';
+import WorkoutChecklist from '@/components/organisms/WorkoutChecklist';
+import { t } from '@/i18n';
+import { dayPlan, latestOnOrBefore, mealTargets, onDate } from '@/lib/calc';
+import { today } from '@/lib/dates';
+import { formatDate } from '@/lib/format';
 import { useEntries, useSettings } from '@/services/queries';
+import type { Settings } from '@/services/schema';
 import { activeDate, setActiveDate } from '@/store/activeDate';
-import EnergyHero from './EnergyHero';
+import TodayHero from './TodayHero';
+import TodaySummary from './TodaySummary';
+import WeekStrip from './WeekStrip';
 
 const TodayView: Component = () => {
   const settings = useSettings();
@@ -23,123 +19,57 @@ const TodayView: Component = () => {
   const foods = useEntries('foods');
   const workouts = useEntries('workouts');
 
-  const status = createMemo(() => (settings.data ? dayStatus(settings.data, activeDate()) : null));
-  const targets = createMemo(() => (settings.data ? nutritionTargets(settings.data, activeDate()) : null));
-  const dayFoods = createMemo(() => onDate(foods.data ?? [], activeDate()));
-  const sum = createMemo(() => totals(dayFoods()));
-  const lastWeight = createMemo(() => latestOnOrBefore(weights.data ?? [], activeDate()));
-  const dayWorkouts = createMemo(() => onDate(workouts.data ?? [], activeDate()));
-  const plan = createMemo(() => (settings.data ? weekPlan(settings.data, activeDate(), workouts.data ?? []) : []));
-
-  const badge = () => {
-    const s = status();
-    if (!s) return '';
-    if (s.status === 'before') return t('common.beforeStart');
-    if (s.status === 'maintenance') return t('common.maintenance');
-    return `${t('common.week', { n: s.week })} · ${t('common.phase', { n: s.phaseIndex + 1 })}`;
+  // What's planned on a date and how much of it is ticked off.
+  const counts = (s: Settings, date: string) => {
+    const slots = mealTargets(s, date)?.map((m) => m.slot) ?? [];
+    const eaten = new Set(onDate(foods.data ?? [], date).map((f) => f.slot));
+    const plan = dayPlan(s, date, workouts.data ?? []);
+    return {
+      meals: { done: slots.filter((m) => eaten.has(m)).length, total: slots.length },
+      workouts: { done: plan.filter((p) => p.doneOnDate).length, total: plan.length },
+    };
   };
-
-  const quick = [
-    { href: '/app/food?add=1', label: () => t('today.addFood'), Icon: Utensils },
-    { href: '/app/weight?add=1', label: () => t('today.addWeight'), Icon: Scale },
-    { href: '/app/workout?add=1', label: () => t('today.addWorkout'), Icon: Footprints },
-  ];
+  const lastWeight = createMemo(() => latestOnOrBefore(weights.data ?? [], activeDate()));
 
   return (
-    <>
-      <PageHeader
-        title={t('today.title')}
-        eyebrow={<Badge tone="accent">{badge()}</Badge>}
-        action={<DateSelector value={activeDate()} onChange={setActiveDate} />}
-      >
-        <p class="mt-1 text-muted">{t('today.greeting')}</p>
-      </PageHeader>
+    <Show when={settings.data} keyed>
+      {(s) => {
+        const day = () => counts(s, activeDate());
+        const progress = (date: string) => {
+          const c = counts(s, date);
+          const total = c.meals.total + c.workouts.total;
+          return total ? (c.meals.done + c.workouts.done) / total : null;
+        };
+        return (
+          <>
+            <header class="mb-4 flex items-end justify-between gap-3">
+              <div class="min-w-0">
+                <p class="text-sm font-semibold text-muted">{formatDate(activeDate(), activeDate() === today() ? { weekday: 'long', day: 'numeric', month: 'long' } : { day: 'numeric', month: 'long' })}</p>
+                <h1 class="font-display text-4xl leading-none">{activeDate() === today() ? t('today.title') : formatDate(activeDate(), { weekday: 'long' })}</h1>
+              </div>
+              <Show when={activeDate() !== today()}>
+                <button
+                  type="button"
+                  onClick={() => setActiveDate(today())}
+                  class="min-h-11 shrink-0 rounded-full bg-surface px-4 text-sm font-semibold ring-1 ring-border transition-[scale] duration-150 ease-out active:scale-[0.96]"
+                >
+                  {t('common.today')}
+                </button>
+              </Show>
+            </header>
 
-      <Show when={status()?.status === 'before' && settings.data}>
-        <p class="mb-4 rounded-md bg-surface-muted px-4 py-3 text-sm lg:border lg:border-border lg:bg-surface">{t('today.beforeBody', { date: formatDate(settings.data!.startDate) })}</p>
-      </Show>
-      <Show when={status()?.status === 'maintenance'}>
-        <p class="mb-4 rounded-md bg-surface-muted px-4 py-3 text-sm lg:border lg:border-border lg:bg-surface">{t('today.maintenanceBody')}</p>
-      </Show>
+            <WeekStrip startDate={s.startDate} value={activeDate()} onChange={setActiveDate} progress={progress} />
+            <TodayHero settings={s} date={activeDate()} workouts={workouts.data ?? []} onViewFirstDay={() => setActiveDate(s.startDate)} />
+            <TodaySummary meals={day().meals} workouts={day().workouts} weight={lastWeight()} />
 
-      <div class="grid gap-4 lg:grid-cols-2">
-        <EnergyHero kcal={sum().kcal} target={targets()?.kcal} hasFood={dayFoods().length > 0} />
-
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-          <MetricCard
-            label={t('today.protein')}
-            value={num(sum().proteinG, sum().proteinG % 1 ? 1 : 0)}
-            unit={targets() ? `/ ${num(targets()!.proteinG)} ${t('common.g')}` : t('common.g')}
-            sub={targets() ? undefined : t('common.noTarget')}
-          >
-            <div class="mt-3">
-              <ProgressBar
-                percent={percent(sum().proteinG, targets()?.proteinG)}
-                fill="bg-chart-protein"
-                label={targets() ? `${num(sum().proteinG)} / ${num(targets()!.proteinG)} ${t('common.g')}` : t('common.noTarget')}
-              />
+            <div class="grid gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-start">
+              <MealChecklist settings={s} date={activeDate()} foods={onDate(foods.data ?? [], activeDate())} />
+              <WorkoutChecklist settings={s} date={activeDate()} workouts={workouts.data ?? []} />
             </div>
-          </MetricCard>
-
-          <MetricCard
-            label={t('today.lastWeight')}
-            value={lastWeight() ? num(lastWeight()!.kg, 1) : '—'}
-            unit={lastWeight() ? 'kg' : undefined}
-            sub={lastWeight() ? t('today.measuredOn', { date: formatDate(lastWeight()!.date, { day: 'numeric', month: 'short' }) }) : t('today.noWeight')}
-          >
-            <Show when={status()?.status === 'active' && status()} keyed>
-              {(s) => s.status === 'active' && <p class="mt-2 text-sm">{t('today.weekTarget', { kg: num(s.targetKg, 1) })}</p>}
-            </Show>
-            <Show when={lastWeight() && settings.data && lastWeight()!.kg > goalKg(settings.data)}>
-              <p class="mt-1 text-sm text-muted">{t('today.toGoal', { kg: num(lastWeight()!.kg - goalKg(settings.data!), 1) })}</p>
-            </Show>
-          </MetricCard>
-        </div>
-
-        <Card>
-          <h2 class="font-display text-2xl leading-none">{t('today.quick')}</h2>
-          <div class="mt-4 grid grid-cols-3 gap-2">
-            <For each={quick}>
-              {(q) => (
-                <A href={q.href} class={buttonClass('secondary', 'min-h-16 flex-col gap-1 rounded-lg px-1 text-[13px]')}>
-                  <q.Icon size={22} aria-hidden="true" />
-                  <span class="whitespace-nowrap">{q.label()}</span>
-                </A>
-              )}
-            </For>
-          </div>
-        </Card>
-
-        <Card>
-          <h2 class="font-display text-2xl leading-none">{t('today.movement')}</h2>
-          <Show when={dayWorkouts().length} fallback={<div class="mt-3"><EmptyState text={t('today.noWorkout')} /></div>}>
-            <ul class="mt-3 flex flex-col gap-2">
-              <For each={dayWorkouts()}>
-                {(w) => (
-                  <li class="flex items-center justify-between gap-2 text-sm">
-                    <span class="font-medium">{tk(`common.kinds.${w.kind}`)}</span>
-                    <span class="tabular text-muted">{w.minutes} {t('common.min')}</span>
-                  </li>
-                )}
-              </For>
-            </ul>
-          </Show>
-          <Show when={plan().length}>
-            <p class="mt-5 text-[11px] font-bold uppercase tracking-[0.08em] text-muted">{t('today.planWeek')}</p>
-            <ul class="mt-2 flex flex-col gap-1.5">
-              <For each={plan()}>
-                {(p) => (
-                  <li class="flex items-center justify-between gap-2 text-sm">
-                    <span>{tk(`common.kinds.${p.kind}`)}</span>
-                    <span class="tabular font-semibold">{p.doneThisWeek}/{p.perWeek}</span>
-                  </li>
-                )}
-              </For>
-            </ul>
-          </Show>
-        </Card>
-      </div>
-    </>
+          </>
+        );
+      }}
+    </Show>
   );
 };
 

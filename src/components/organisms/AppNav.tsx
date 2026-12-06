@@ -1,5 +1,5 @@
 import { For, Show, type Component } from 'solid-js';
-import { A } from '@solidjs/router';
+import { A, useLocation } from '@solidjs/router';
 import { Footprints, House, Scale, Settings, Utensils } from 'lucide-solid';
 
 import { t } from '@/i18n';
@@ -73,30 +73,70 @@ const ProgramCard: Component = () => {
 };
 
 // Bottom tab bar on mobile; from 1024px a grouped sidebar (brand, menu card, progress card).
-const AppNav: Component = () => (
-  <>
+/** The nav entry for the current route (ignores the /id locale prefix and a trailing slash). */
+export const useActiveLink = () => {
+  const location = useLocation();
+  return () => {
+    const path = location.pathname.replace(/^\/id(?=\/)/, '').replace(/\/$/, '');
+    return LINKS.find((l) => l.href === path) ?? LINKS.find((l) => !l.end && path.startsWith(l.href));
+  };
+};
+
+/** Phone tab bar: four tabs around a raised centre button that opens the weigh-in form. */
+const TabBar: Component = () => {
+  const active = useActiveLink();
+  const [today, weight, food, workout] = MAIN_LINKS;
+  const Tab: Component<{ link: Link }> = (p) => (
+    <li class="flex-1">
+      <A
+        href={p.link.href}
+        end={p.link.end}
+        aria-label={p.link.label()}
+        class="group relative flex h-full flex-col items-center justify-center text-muted transition-[color,scale] duration-150 ease-out hover:text-foreground active:scale-[0.92]"
+        activeClass="is-active text-primary!"
+      >
+        <p.link.Icon size={24} stroke-width={1.9} aria-hidden="true" class="group-[.is-active]:[stroke-width:2.4]" />
+        {/* Selected tab: colour plus a dot, so state never rests on colour alone. */}
+        <span class="absolute bottom-2.5 size-1.5 scale-50 rounded-full bg-primary opacity-0 transition-[scale,opacity] duration-200 ease-out group-[.is-active]:scale-100 group-[.is-active]:opacity-100" />
+      </A>
+    </li>
+  );
+  return (
     <nav
       aria-label={t('common.appNav')}
-      class="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+      class="pointer-events-none fixed inset-x-0 bottom-0 z-30 pr-[max(0.75rem,env(safe-area-inset-right))] pb-[max(0.75rem,env(safe-area-inset-bottom))] pl-[max(0.75rem,env(safe-area-inset-left))] lg:hidden"
     >
-      <ul class="grid grid-cols-5">
-        <For each={LINKS}>
-          {(link) => (
-            <li>
-              <A
-                href={link.href}
-                end={link.end}
-                class="flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-muted transition hover:text-foreground"
-                activeClass="text-primary!"
-              >
-                <link.Icon size={22} stroke-width={1.9} aria-hidden="true" />
-                {link.label()}
-              </A>
-            </li>
-          )}
-        </For>
-      </ul>
+      {/* drop-shadow (not box-shadow) follows the notch; the 1px one doubles as a hairline edge in dark mode. */}
+      <div class="pointer-events-auto relative mx-auto flex h-[68px] max-w-md [filter:drop-shadow(0_0_1px_var(--color-border))_drop-shadow(0_10px_24px_rgb(15_34_54/0.12))]">
+        <ul class="flex flex-1 rounded-l-3xl bg-surface">
+          <Tab link={today} />
+          <Tab link={food} />
+        </ul>
+        {/* Notch: a circle of r=36 around the button centre (68, 6), with rounded shoulders. -mx-px hides seams. */}
+        <svg aria-hidden="true" viewBox="0 0 136 68" class="-mx-px h-full w-[136px] shrink-0 fill-surface">
+          <path d="M0 0H18Q31 0 32.2 10A36 36 0 0 0 103.8 10Q105 0 118 0H136V68H0Z" />
+        </svg>
+        <ul class="flex flex-1 rounded-r-3xl bg-surface">
+          <Tab link={workout} />
+          <Tab link={PREF_LINKS[0]} />
+        </ul>
+        <A
+          href="/app/weight?add=1"
+          aria-label={t('common.logWeight')}
+          aria-current={active() === weight ? 'page' : undefined}
+          class="group absolute -top-6 left-1/2 grid size-15 -translate-x-1/2 place-items-center rounded-full bg-primary text-on-primary shadow-[0_6px_16px_rgb(215_38_43/0.35)] transition-[scale] duration-150 ease-out active:scale-[0.94]"
+        >
+          <Scale size={26} stroke-width={2.2} aria-hidden="true" />
+          <span class="absolute -bottom-[34px] size-1.5 scale-50 rounded-full bg-primary opacity-0 transition-[scale,opacity] duration-200 ease-out group-aria-[current=page]:scale-100 group-aria-[current=page]:opacity-100" />
+        </A>
+      </div>
     </nav>
+  );
+};
+
+const AppNav: Component = () => (
+  <>
+    <TabBar />
 
     <aside class="sticky top-2 hidden h-[calc(100dvh-1rem)] w-60 shrink-0 flex-col gap-2 rounded-xl bg-surface-muted p-2 lg:flex">
       <A href="/app" class="flex items-center gap-2.5 rounded-lg p-2 hover:bg-surface/60">

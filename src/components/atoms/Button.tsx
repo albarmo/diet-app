@@ -14,7 +14,7 @@ const variants: Record<ButtonVariant, string> = {
 
 /** Shared so links (<A>) can look like buttons. */
 export const buttonClass = (variant: ButtonVariant = 'primary', extra = '') =>
-  `inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 font-semibold whitespace-nowrap transition duration-150 ease-out active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 ${variants[variant]} ${extra}`;
+  `inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 font-semibold whitespace-nowrap transition duration-150 ease-out active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 ${variants[variant]} ${extra}`;
 
 type Props = JSX.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: ButtonVariant };
 

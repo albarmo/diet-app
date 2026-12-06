@@ -1,5 +1,5 @@
 import { For, Show, type Component, type JSX } from 'solid-js';
-import { Archive, Flag, Palette, Target } from 'lucide-solid';
+import { Archive, Flag, Palette, Target, Utensils } from 'lucide-solid';
 
 import Card from '@/components/atoms/Card';
 import LanguageSwitch from '@/components/molecules/LanguageSwitch';
@@ -8,17 +8,19 @@ import ThemeToggle from '@/components/molecules/ThemeToggle';
 import { t } from '@/i18n';
 import { useSettings } from '@/services/queries';
 import BackupPanel from './BackupPanel';
+import MealsForm from './MealsForm';
 import PhasesForm from './PhasesForm';
 import TargetsForm from './TargetsForm';
 
 const SECTIONS = [
   { id: 'targets', label: () => t('settings.targetsTitle'), Icon: Target },
+  { id: 'meals', label: () => t('settings.mealsTitle'), Icon: Utensils },
   { id: 'phases', label: () => t('settings.phasesTitle'), Icon: Flag },
   { id: 'backup', label: () => t('settings.backupTitle'), Icon: Archive },
   { id: 'appearance', label: () => t('settings.appearanceTitle'), Icon: Palette },
 ];
 
-// Router and Lenis both grab hash clicks and stop short of the target, so scroll directly.
+// The router intercepts hash clicks without reaching the target, so scroll directly.
 const jump = (id: string) => (e: MouseEvent) => {
   e.preventDefault();
   const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -68,6 +70,9 @@ const SettingsView: Component = () => {
               <>
                 <Section id="targets" title={t('settings.targetsTitle')}>
                   <TargetsForm settings={s} />
+                </Section>
+                <Section id="meals" title={t('settings.mealsTitle')} lead={t('settings.mealsLead')}>
+                  <MealsForm settings={s} />
                 </Section>
                 <Section id="phases" title={t('settings.phasesTitle')} lead={t('settings.phasesLead')}>
                   <PhasesForm settings={s} />

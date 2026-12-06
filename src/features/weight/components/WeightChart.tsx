@@ -119,7 +119,7 @@ const WeightChart: Component<{ settings: Settings; weights: WeightEntry[] }> = (
               type="button"
               aria-pressed={range() === r}
               onClick={() => setRange(r)}
-              class={`min-h-9 rounded-sm px-3 text-sm font-semibold transition ${range() === r ? 'bg-surface text-foreground shadow-sm' : 'text-muted'}`}
+              class={`min-h-11 rounded-sm px-3 text-sm font-semibold transition active:scale-[0.97] ${range() === r ? 'bg-surface text-foreground shadow-sm' : 'text-muted'}`}
             >
               {r === 'all' ? t('weight.rangeAll') : t(r === '4' ? 'weight.range4' : 'weight.range12')}
             </button>
@@ -170,19 +170,26 @@ const WeightChart: Component<{ settings: Settings; weights: WeightEntry[] }> = (
 
           <For each={visibleWeights()}>
             {(w) => (
-              <circle
-                cx={x(w.date)}
-                cy={y(w.kg)}
-                r={selected() === w.id ? 7 : 5}
+              // 44px transparent hit area around a 10px dot; the ring circle is the keyboard focus indicator.
+              <g
                 tabindex="0"
                 role="button"
                 aria-label={t('weight.pointLabel', { date: formatDate(w.date), kg: num(w.kg, 1) })}
                 aria-pressed={selected() === w.id}
-                class="cursor-pointer fill-surface stroke-chart-actual transition-[r] focus-visible:outline-none"
-                stroke-width="2.5"
+                class="group cursor-pointer outline-none"
                 onClick={() => pick(w.id)}
                 onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), pick(w.id))}
-              />
+              >
+                <circle cx={x(w.date)} cy={y(w.kg)} r="22" fill="transparent" />
+                <circle cx={x(w.date)} cy={y(w.kg)} r="11" fill="none" stroke-width="2" class="stroke-focus opacity-0 group-focus-visible:opacity-100" />
+                <circle
+                  cx={x(w.date)}
+                  cy={y(w.kg)}
+                  r={selected() === w.id ? 7 : 5}
+                  class="fill-surface stroke-chart-actual transition-[r] duration-150 ease-out"
+                  stroke-width="2.5"
+                />
+              </g>
             )}
           </For>
 

@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
 import { DEFAULT_SETTINGS as s, type WorkoutEntry } from '@/services/schema';
-import { dayStatus, percent, targetKgAtWeek, targetSeries, totals, weekPlan } from './calc';
+import { addDays } from './dates';
+import { dayPlan, dayStatus, mealTargets, scheduledDays, targetKgAtWeek, targetSeries, weekPlan } from './calc';
 
 describe('weekly weight targets match the CSV plan', () => {
   it.each([
@@ -31,28 +32,55 @@ describe('dayStatus', () => {
   });
 });
 
-describe('nutrition', () => {
-  it('sums calories and protein', () => {
-    const f = { id: '1', date: '2026-12-07', slot: 'lunch' as const, name: 'x' };
-    expect(totals([{ ...f, kcal: 300, proteinG: 12.5 }, { ...f, kcal: 450, proteinG: 30 }])).toEqual({ kcal: 750, proteinG: 42.5 });
-  });
-
-  it('never fakes a percentage without a target', () => {
-    expect(percent(500, undefined)).toBeNull();
-    expect(percent(500, 0)).toBeNull();
-    expect(percent(2500, 1900)).toBe(100);
-  });
-});
-
 describe('weekPlan', () => {
   const walk = (date: string): WorkoutEntry => ({ id: date, date, kind: 'walk', minutes: 35 });
 
   it('counts logged sessions inside the program week only', () => {
     const plan = weekPlan(s, '2026-12-09', [walk('2026-12-07'), walk('2026-12-09'), walk('2026-12-14')]);
-    expect(plan).toEqual([{ kind: 'walk', perWeek: 5, minutes: 35, doneThisWeek: 2, doneOnDate: true }]);
+    expect(plan[0]).toEqual({ kind: 'walk', perWeek: 5, minutes: 35, doneThisWeek: 2, doneOnDate: true });
   });
 
-  it('adds strength training from week 5 in phase 1', () => {
-    expect(weekPlan(s, '2027-01-04', []).map((p) => p.kind)).toEqual(['walk', 'strength']);
+  it('includes strength training from week 1 in phase 1', () => {
+    expect(weekPlan(s, '2026-12-07', []).map((p) => p.kind)).toEqual(['walk', 'strength']);
+  });
+
+  it('holds back an item until its fromWeek', () => {
+    const phases = s.phases.map((p, i) => (i === 0 ? { ...p, plan: [p.plan[0], { ...p.plan[1], fromWeek: 5 }] } : p));
+    expect(weekPlan({ ...s, phases }, '2026-12-07', []).map((p) => p.kind)).toEqual(['walk']);
+    expect(weekPlan({ ...s, phases }, '2027-01-04', []).map((p) => p.kind)).toEqual(['walk', 'strength']);
+  });
+});
+
+describe('daily meal targets', () => {
+  it('splits the phase target across all five slots', () => {
+    const slots = mealTargets({ ...s, meals: ['breakfast', 'snack_am', 'lunch', 'snack_pm', 'dinner'] }, '2026-12-07')!;
+    expect(slots.map((m) => m.slot)).toEqual(['breakfast', 'snack_am', 'lunch', 'snack_pm', 'dinner']);
+    expect(slots.find((m) => m.slot === 'lunch')).toEqual({ slot: 'lunch', kcal: 570, proteinG: 39 });
+    expect(Math.abs(slots.reduce((n, m) => n + m.kcal, 0) - 1900)).toBeLessThanOrEqual(20);
+  });
+  it('moves a skipped meal into the others (default: no dinner)', () => {
+    const slots = mealTargets(s, '2026-12-07')!;
+    expect(slots.map((m) => m.slot)).toEqual(['breakfast', 'snack_am', 'lunch', 'snack_pm']);
+    expect(slots.find((m) => m.slot === 'lunch')).toEqual({ slot: 'lunch', kcal: 760, proteinG: 52 });
+    expect(Math.abs(slots.reduce((n, m) => n + m.kcal, 0) - 1900)).toBeLessThanOrEqual(20);
+  });
+  it('has no targets before the start', () => expect(mealTargets(s, '2026-12-06')).toBeNull());
+});
+
+describe('daily workout schedule', () => {
+  it('schedules each activity exactly perWeek times per program week', () => {
+    const start = '2027-03-08'; // first day of week 14 (phase 2)
+    const days = Array.from({ length: 7 }, (_, i) => dayPlan(s, addDays(start, i), []));
+    for (const item of weekPlan(s, start, [])) {
+      expect(days.filter((d) => d.some((p) => p.kind === item.kind)).length).toBe(item.perWeek);
+    }
+  });
+  it('spreads strength away from day 0', () => expect(scheduledDays('strength', 3)).toEqual([1, 3, 5]));
+  it('puts walk and strength on day 2 of week 1 and marks logged items done', () => {
+    const day1 = dayPlan(s, '2026-12-08', [{ id: 'a', date: '2026-12-08', kind: 'walk', minutes: 35 } as WorkoutEntry]);
+    expect(day1).toEqual([
+      expect.objectContaining({ kind: 'walk', doneOnDate: true }),
+      expect.objectContaining({ kind: 'strength', doneOnDate: false }),
+    ]);
   });
 });

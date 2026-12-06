@@ -19,7 +19,7 @@ export const integer = (min: number, max: number) => z.string().transform(toInt)
 export const optionalInteger = (min: number, max: number) => z.string().transform(toInt).pipe(num(min, max, true).optional());
 
 export const MEAL_SLOTS = ['breakfast', 'snack_am', 'lunch', 'snack_pm', 'dinner'] as const;
-export const WORKOUT_KINDS = ['walk', 'strength', 'cardio', 'other'] as const;
+export const WORKOUT_KINDS = ['walk', 'run', 'strength', 'cardio', 'other'] as const;
 
 const planItemSchema = z.object({
   kind: z.enum(WORKOUT_KINDS),
@@ -45,6 +45,8 @@ export const settingsSchema = z.object({
     .min(1)
     .max(8)
     .refine((ps) => ps.every((p, i) => i === 0 || p.endWeek > ps[i - 1].endWeek), { error: 'common.errors.phases' }),
+  /** Meals the user eats; daily targets are split across these. Older data without the field gets the default. */
+  meals: z.array(z.enum(MEAL_SLOTS)).min(1).default(['breakfast', 'snack_am', 'lunch', 'snack_pm']),
 });
 
 const id = z.string().min(1);
@@ -56,8 +58,9 @@ export const foodEntrySchema = z.object({
   date: isoDate,
   slot: z.enum(MEAL_SLOTS),
   name: z.string().trim().min(1).max(80),
-  kcal: num(0, 6000, true),
-  proteinG: num(0, 400),
+  // Meals are only marked eaten or not. Older entries may still carry numbers.
+  kcal: num(0, 6000, true).optional(),
+  proteinG: num(0, 400).optional(),
 });
 
 export const workoutEntrySchema = z.object({
@@ -67,6 +70,17 @@ export const workoutEntrySchema = z.object({
   minutes: num(1, 600, true),
   steps: num(0, 200_000, true).optional(),
   note: z.string().max(200).optional(),
+  /** GPS recording (walk or run). Manual ticks have none. */
+  track: z
+    .object({
+      startedAt: z.string(), // ISO datetime
+      distanceM: num(0, 500_000),
+      movingS: num(0, 86_400, true), // the timer, without pauses
+      elapsedS: num(0, 86_400, true),
+      route: z.string().max(300_000), // encoded polyline segments, see lib/geo
+      splitsS: z.array(num(0, 86_400, true)), // seconds per full km
+    })
+    .optional(),
 });
 
 export const dataSchema = z.object({
@@ -97,6 +111,7 @@ export const DEFAULT_SETTINGS: Settings = {
   startKg: 100,
   startDate: '2026-12-07',
   proteinG: 130,
+  meals: ['breakfast', 'snack_am', 'lunch', 'snack_pm'], // no dinner, by the user's choice
   phases: [
     {
       endWeek: 12,
@@ -104,7 +119,7 @@ export const DEFAULT_SETTINGS: Settings = {
       kcal: 1900,
       plan: [
         { kind: 'walk', perWeek: 5, minutes: 35 },
-        { kind: 'strength', perWeek: 2, minutes: 30, fromWeek: 5 },
+        { kind: 'strength', perWeek: 2, minutes: 30 }, // from week 1 by the user's choice (CSV: week 5)
       ],
     },
     {

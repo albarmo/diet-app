@@ -2,6 +2,8 @@ import { dataSchema, DEFAULT_SETTINGS, type AppData, type EntryKind, type EntryO
 
 // The only module that touches localStorage. Async so it can move to IndexedDB without touching callers.
 const KEY = 'ritme:v1';
+// An unfinished GPS recording, apart from the main document: saved every few seconds while recording.
+const DRAFT_KEY = 'ritme:run-draft';
 
 export class StorageError extends Error {}
 
@@ -74,6 +76,29 @@ export const storage = {
   exportJson: () => JSON.stringify(read(), null, 2),
 
   restore: async (data: AppData) => write(data),
+
+  // Best effort: a lost draft only loses an unfinished recording, never saved data.
+  loadDraft: (): unknown => {
+    try {
+      return JSON.parse(localStorage.getItem(DRAFT_KEY) ?? 'null');
+    } catch {
+      return null;
+    }
+  },
+  saveDraft: (draft: unknown) => {
+    try {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+    } catch {
+      // Full or blocked storage: keep recording in memory.
+    }
+  },
+  clearDraft: () => {
+    try {
+      localStorage.removeItem(DRAFT_KEY);
+    } catch {
+      // Nothing to clear.
+    }
+  },
 
   /** Ask the browser not to evict our data. Returns null where the API is missing. */
   persist: async () => (navigator.storage?.persist ? navigator.storage.persist() : null),

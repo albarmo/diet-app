@@ -6,8 +6,7 @@ import { t } from '@/i18n';
 
 type Props = { open: boolean; title: string; onClose: () => void; children: JSX.Element };
 
-// Native <dialog>: focus trap, Escape and focus return come from the browser.
-// data-lenis-prevent lets the sheet scroll natively while Lenis runs on the page.
+// Native <dialog>: focus trap, Escape and focus return come from the browser. Motion lives in index.css.
 const BottomSheet: Component<Props> = (props) => {
   let dialog!: HTMLDialogElement;
   const titleId = createUniqueId();
@@ -22,7 +21,6 @@ const BottomSheet: Component<Props> = (props) => {
       ref={dialog}
       class="sheet border-0 bg-surface p-0 text-foreground"
       aria-labelledby={titleId}
-      data-lenis-prevent
       onClose={() => props.onClose()}
       onClick={(e) => e.target === dialog && dialog.close()}
     >

@@ -16,7 +16,7 @@ const DateSelector: Component<{ value: string; onChange: (iso: string) => void }
       type="date"
       value={props.value}
       onChange={(e) => e.currentTarget.value && props.onChange(e.currentTarget.value)}
-      class="tabular min-h-11 rounded-full border border-control bg-surface px-4 text-sm font-semibold"
+      class="tabular min-h-11 rounded-full border border-control bg-surface px-4 text-base font-semibold"
     />
     <IconButton label={t('common.nextDay')} onClick={() => props.onChange(addDays(props.value, 1))}>
       <ChevronRight size={20} />

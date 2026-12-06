@@ -3,7 +3,9 @@ import { Navigate, Route, Router } from '@solidjs/router';
 import { locale } from '@/i18n';
 
 import AppShell from '@/components/templates/AppShell';
+import ActivityPage from '@/pages/ActivityPage';
 import FoodPage from '@/pages/FoodPage';
+import RecordPage from '@/pages/RecordPage';
 import SettingsPage from '@/pages/SettingsPage';
 import TodayPage from '@/pages/TodayPage';
 import WeightPage from '@/pages/WeightPage';
@@ -11,11 +13,14 @@ import WorkoutPage from '@/pages/WorkoutPage';
 
 const AppRoutes: Component = () => (
   <Router base={locale === 'id' ? '/id' : '/'}>
+    {/* Full screen, outside the shell: no tab bar while recording. */}
+    <Route path="/app/workout/record" component={RecordPage} />
     <Route path="/app" component={AppShell}>
       <Route path="/" component={TodayPage} />
       <Route path="/weight" component={WeightPage} />
       <Route path="/food" component={FoodPage} />
       <Route path="/workout" component={WorkoutPage} />
+      <Route path="/workout/activity/:id" component={ActivityPage} />
       <Route path="/settings" component={SettingsPage} />
     </Route>
     <Route path="*" component={() => <Navigate href="/app" />} />

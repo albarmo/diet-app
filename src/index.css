@@ -1,11 +1,16 @@
 @import 'tailwindcss';
 @import './styles/tokens.css';
-@import 'lenis/dist/lenis.css';
 
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
+html {
+  -webkit-tap-highlight-color: transparent; /* press feedback comes from :active styles */
+}
+
 body {
   @apply bg-background font-sans text-foreground antialiased;
+  /* viewport-fit=cover: keep content clear of the notch in landscape. */
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
 }
 
 :focus-visible {
@@ -41,24 +46,82 @@ dialog.sheet {
     border-radius: var(--radius-xl);
   }
 }
+
+/*
+ * Sheet motion: transitions (interruptible) with @starting-style for the entry; allow-discrete keeps the
+ * dialog painted while it leaves. Browsers without support simply open and close instantly.
+ * Phone: slides up from its own bottom edge (enter 400ms, exit 250ms). Desktop: centered modal, scale + fade.
+ */
+dialog.sheet {
+  translate: 0 100%;
+  transition-property: translate, scale, opacity, display, overlay;
+  transition-duration: 250ms;
+  transition-timing-function: var(--ease-drawer);
+  transition-behavior: allow-discrete;
+}
 dialog.sheet[open] {
-  animation: sheet-in 260ms var(--ease-out);
+  translate: 0 0;
+  transition-duration: 400ms;
+}
+@starting-style {
+  dialog.sheet[open] { translate: 0 100%; }
 }
 dialog.sheet::backdrop {
-  background: rgb(15 34 54 / 0.5);
-  animation: fade-in 200ms ease-out;
+  background-color: rgb(15 34 54 / 0);
+  transition-property: background-color, display, overlay;
+  transition-duration: 250ms;
+  transition-behavior: allow-discrete;
 }
-@keyframes sheet-in {
-  from { transform: translateY(24px); opacity: 0; }
+dialog.sheet[open]::backdrop {
+  background-color: rgb(15 34 54 / 0.5);
+  transition-duration: 400ms;
 }
-@keyframes fade-in {
-  from { opacity: 0; }
+@starting-style {
+  dialog.sheet[open]::backdrop { background-color: rgb(15 34 54 / 0); }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 1ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 1ms !important;
+@media (min-width: 1024px) {
+  dialog.sheet {
+    translate: none;
+    scale: 0.96;
+    opacity: 0;
+    transition-duration: 200ms;
+    transition-timing-function: var(--ease-out);
+  }
+  dialog.sheet[open] {
+    translate: none;
+    scale: 1;
+    opacity: 1;
+    transition-duration: 250ms;
+  }
+  @starting-style {
+    dialog.sheet[open] { scale: 0.96; opacity: 0; }
   }
 }
+
+/* Reduced motion means no movement, not no feedback: the sheet only fades. */
+@media (prefers-reduced-motion: reduce) {
+  dialog.sheet,
+  dialog.sheet[open] {
+    translate: none;
+    scale: none;
+  }
+  dialog.sheet { opacity: 0; }
+  dialog.sheet[open] { opacity: 1; }
+  @starting-style {
+    dialog.sheet[open] { opacity: 0; }
+  }
+}
+
+/* Leaflet maps (features/workout RouteMap). Route colors come from tokens so they follow the theme. */
+.leaflet-container {
+  font: inherit;
+  background: var(--surface-muted);
+}
+.route-line { stroke: var(--primary); }
+.route-dot { stroke: var(--surface); fill: var(--chart-actual); }
+.route-accuracy { fill: var(--chart-actual); fill-opacity: 0.15; }
+.route-start { stroke: var(--surface); fill: var(--text); }
+/* OSM only serves light tiles: invert them for dark mode. */
+[data-theme='dark'] .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9); }
+[data-theme='dark'] .leaflet-control-attribution { background: rgb(18 33 47 / 0.8); color: var(--text-muted); }
+[data-theme='dark'] .leaflet-control-attribution a { color: var(--text); }

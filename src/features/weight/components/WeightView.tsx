@@ -1,4 +1,4 @@
-import { createSignal, onMount, Show, type Component } from 'solid-js';
+import { createEffect, createSignal, Show, type Component } from 'solid-js';
 import { useSearchParams } from '@solidjs/router';
 import { Plus } from 'lucide-solid';
 
@@ -24,8 +24,8 @@ const WeightView: Component = () => {
   const [sheet, setSheet] = createSignal<{ entry?: WeightEntry } | null>(null);
   const [params, setParams] = useSearchParams();
 
-  // Quick actions link here with ?add=1.
-  onMount(() => {
+  // The tab bar's centre button links here with ?add=1, also while this page is already open.
+  createEffect(() => {
     if (!params.add) return;
     setSheet({});
     setParams({ add: undefined }, { replace: true });

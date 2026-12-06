@@ -14,6 +14,7 @@
   "license": "MIT",
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.13",
+    "@types/leaflet": "^1.9.23",
     "@types/node": "^26.6.6",
     "solid-devtools": "^0.34.3",
     "tailwindcss": "^4.1.13",
@@ -29,7 +30,7 @@
     "@solidjs/router": "^1.0.3",
     "@tanstack/solid-form": "^1.33.6",
     "@tanstack/solid-query": "^5.108.4",
-    "lenis": "^1.3.30",
+    "leaflet": "^1.9.4",
     "lucide-solid": "^1.88.0",
     "solid-js": "^1.9.9",
     "zod": "^4.6.7"

@@ -1,17 +1,4 @@
 export default {
   title: "Food",
-  calories: "Calories",
-  protein: "Protein",
-  add: "Add",
-  addTo: "Add to {{slot}}",
-  empty: "No entries yet.",
-  over: "Logged intake is {{n}} kcal above the plan target.",
-  formTitle: "Add food",
-  editTitle: "Edit food",
-  slot: "Meal",
-  name: "Food name",
-  kcal: "Calories (kcal)",
-  proteinG: "Protein (g)",
-  recent: "Recent foods",
-  note: "Numbers are estimates — you can edit them anytime.",
+  weekTitle: "Meals this week",
 };

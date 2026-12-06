@@ -14,11 +14,22 @@ const valid = {
 describe('parseBackup', () => {
   it('accepts a valid backup', () => expect(parseBackup(JSON.stringify(valid)).weights[0].kg).toBe(100));
 
+  it('accepts a GPS-recorded workout', () => {
+    const track = { startedAt: '2026-12-07T06:00:00.000Z', distanceM: 2010, movingS: 900, elapsedS: 960, route: '_p~iF~ps|U_ulLnnqC', splitsS: [450, 440] };
+    const data = parseBackup(JSON.stringify({ ...valid, workouts: [{ ...valid.workouts[0], track }] }));
+    expect(data.workouts[0].track?.distanceM).toBe(2010);
+  });
+
   it('rejects broken JSON', () => expect(() => parseBackup('{oops')).toThrow(new StorageError('invalid-json')));
 
   it('rejects the wrong shape', () => {
     const bad = { ...valid, foods: [{ ...valid.foods[0], kcal: 'lots' }] };
     expect(() => parseBackup(JSON.stringify(bad))).toThrow(new StorageError('invalid-backup'));
+  });
+
+  it('gives older data without a meals list the default meals', () => {
+    const { meals: _, ...old } = DEFAULT_SETTINGS;
+    expect(parseBackup(JSON.stringify({ ...valid, settings: old })).settings.meals).toEqual(['breakfast', 'snack_am', 'lunch', 'snack_pm']);
   });
 
   it('rejects phases out of order', () => {

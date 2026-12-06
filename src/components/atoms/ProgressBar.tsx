@@ -19,9 +19,10 @@ const ProgressBar: Component<Props> = (props) => (
     aria-valuetext={props.label}
     class={`h-2.5 overflow-hidden rounded-full ${props.track ?? 'bg-surface-muted'}`}
   >
+    {/* Full-width fill slid left (transform, not width: no layout per frame); the track clips it. */}
     <div
-      class={`h-full rounded-full transition-[width] duration-300 ease-out ${props.fill ?? 'bg-primary'}`}
-      style={{ width: `${props.percent ?? 0}%` }}
+      class={`h-full w-full rounded-full transition-transform duration-300 ease-out motion-reduce:transition-none ${props.fill ?? 'bg-primary'}`}
+      style={{ transform: `translateX(${(props.percent ?? 0) - 100}%)` }}
     />
   </div>
 );

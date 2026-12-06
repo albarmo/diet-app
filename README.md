@@ -2,7 +2,7 @@
 
 **Small steps. Steady progress.** A personal, local-first diet and activity journal built on the Solid + Vite starter: a five-page tracker for the 40-week program (100 → 75 kg) (Today, Weight, Food, Workout, Settings). No account, no server: data lives in this browser's `localStorage`, with JSON backup/restore.
 
-Stack: [SolidJS](https://www.solidjs.com/), [Vite](https://vite.dev/), Tailwind CSS v4, `@solidjs/router`, `@solid-primitives/i18n`, [TanStack Query](https://tanstack.com/query) (`@tanstack/solid-query`), [TanStack Form](https://tanstack.com/form) (`@tanstack/solid-form`) + [Zod](https://zod.dev), [Lenis](https://lenis.dev/) smooth scroll, `lucide-solid` icons, self-hosted Inter + Anton (condensed display). The weight chart is a small hand-written SVG (Recharts and React Hook Form are React-only).
+Stack: [SolidJS](https://www.solidjs.com/), [Vite](https://vite.dev/), Tailwind CSS v4, `@solidjs/router`, `@solid-primitives/i18n`, [TanStack Query](https://tanstack.com/query) (`@tanstack/solid-query`), [TanStack Form](https://tanstack.com/form) (`@tanstack/solid-form`) + [Zod](https://zod.dev), `lucide-solid` icons, self-hosted Inter + Anton (condensed display). The weight chart is a small hand-written SVG (Recharts and React Hook Form are React-only).
 
 ## Getting started
 
@@ -24,7 +24,7 @@ pnpm dev                     # http://localhost:3000
 ```
 public/                 static files (favicon, brand/ illustrations — see docs/ASSETS.md)
 src/
-  index.tsx, App.tsx    entry point, QueryClientProvider, Lenis
+  index.tsx, App.tsx    entry point, QueryClientProvider
   index.css             Tailwind entry, sheet and motion styles
   styles/tokens.css     design tokens for light & dark: Sky Blue, Cloud White, one Scarlet accent
   components/           shared UI, organised by atomic design
@@ -54,7 +54,9 @@ src/
 - **Atomic direction.** Atoms import nothing from the other levels. Molecules import atoms, organisms import molecules and atoms, and templates import organisms.
 - **Use tokens, not raw colors.** Write `bg-background`, `text-muted`, `bg-primary` and similar classes. The values switch with `data-theme` on `<html>`.
 - **Data goes through services.** Components never touch `localStorage`; they use the hooks in `services/queries.ts`. Every number shown (targets, phases, totals) comes from `lib/calc.ts`.
-- **Missing is not zero.** No target → "target not set"; no steps logged → "not logged".
+- **Missing is not zero.** No target → "target not set".
+- **Done or not done.** Meals and workout sessions are only ticked off (tap again to undo); nothing asks for calories, minutes or steps. Per-meal calorie targets stay as guidance.
+- **GPS recordings stay on the device.** Walks and runs recorded on the Workout page store a compressed route (`lib/geo.ts`) on the workout entry; maps use Leaflet with OpenStreetMap tiles (attribution required, light personal use only). A web app only gets GPS while the screen is on, so the recorder holds a screen wake lock and keeps a draft (`ritme:run-draft`) to resume after a reload. Unticking a session never deletes a recording; that happens on the activity page.
 
 ### Adding a feature
 
@@ -72,6 +74,15 @@ The plan from `Pelacak Diet 100 ke 75 kg.csv` is the default configuration (`DEF
 
 Export a JSON backup from Settings regularly (browser storage can be cleared). Import validates the file and shows what will be replaced before anything changes.
 
+## Installable app (PWA)
+
+The production build is a Progressive Web App: `public/manifest.webmanifest` (name, icons, standalone display, start URL `/id/app`, shortcuts for logging food, weight and workouts) and a service worker that keeps the whole app usable offline after the first visit.
+
+- `src/pwa/sw.js` is the worker template. The `ritme-sw` plugin in `vite.config.ts` writes `dist/sw.js` with every built file plus `public/` (except `og-image.png`) as the precache list, and a cache name hashed from that list and the worker code, so each deploy replaces the old cache.
+- Pages are network-first (new deploys show up on the next load) and fall back to the cached app shell offline. Assets are cache-first.
+- The worker is registered only in production builds (`src/index.tsx`). To try it locally: `pnpm build && pnpm serve`, then open http://localhost:4173/id/app.
+- Install: Chrome/Edge show an install button in the address bar; on iPhone use Share → Add to Home Screen.
+
 ## Deployment
 
-Deploy `dist/` to any static host, with an SPA fallback to `index.html`.
+Deploy `dist/` to any static host over HTTPS (service workers need it; localhost is the exception), with an SPA fallback to `index.html`. Serve `sw.js` with `Cache-Control: no-cache` so browsers pick up new versions promptly.
