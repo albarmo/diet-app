@@ -1,19 +1,19 @@
 import type { Component } from 'solid-js';
+import { Moon, Sun } from 'lucide-solid';
 
-import Button from '@/components/atoms/Button';
+import IconButton from '@/components/atoms/IconButton';
 import { t } from '@/i18n';
 import { setTheme, theme } from '@/lib/theme';
 
 const ThemeToggle: Component = () => (
-  <Button
-    variant="ghost"
+  <IconButton
     role="switch"
     aria-checked={theme() === 'dark'}
-    aria-label={t('common.darkMode')}
+    label={t('common.darkMode')}
     onClick={() => setTheme(theme() === 'dark' ? 'light' : 'dark')}
   >
-    <span aria-hidden="true">{theme() === 'dark' ? '☾' : '☀'}</span>
-  </Button>
+    {theme() === 'dark' ? <Moon size={20} /> : <Sun size={20} />}
+  </IconButton>
 );
 
 export default ThemeToggle;

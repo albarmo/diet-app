@@ -1,41 +1,98 @@
 /*
- * Design tokens. Every variable in @theme becomes a Tailwind utility:
- *   --color-accent -> bg-accent, text-accent, border-accent
- *   --radius-card  -> rounded-card
- * Components use these semantic tokens only; values switch per [data-theme].
+ * RITME design tokens (brand doc §6). Every variable in @theme becomes a Tailwind utility:
+ *   --color-primary -> bg-primary, text-primary ; --radius-lg -> rounded-lg ; --shadow-pop -> shadow-pop
+ * Components use these semantic tokens only; values switch per [data-theme] on <html>.
  */
 @theme {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-surface: var(--surface);
-  --color-border: var(--border);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-danger: var(--danger);
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-display: 'Manrope Variable', system-ui, sans-serif;
 
-  --radius-card: 0.75rem;
+  --color-background: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-foreground: var(--text);
+  --color-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-control: var(--control-border);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-lime: #d7f46b;
+  --color-on-lime: #202b24;
+  --color-forest: #173d2b;
+  --color-ivory: #f7f6ef;
+  --color-ink: #202b24;
+  --color-pop: var(--pop);
+  --color-focus: var(--focus);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-on-danger: var(--on-danger);
+  --color-chart-actual: var(--chart-actual);
+  --color-chart-target: var(--chart-target);
+  --color-chart-calories: var(--chart-calories);
+  --color-chart-protein: var(--chart-protein);
+  --color-chart-waist: var(--chart-waist);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  /* Soft-brutalist accent: used sparingly (landing stickers, primary CTA), never on every card. */
+  --shadow-pop: 4px 4px 0 0 var(--pop);
+  --shadow-pop-lg: 8px 8px 0 0 var(--pop);
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-marquee-reverse: marquee 32s linear infinite reverse;
+
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
 }
 
 :root,
 [data-theme='light'] {
-  --background: #ffffff;
-  --foreground: #111827;
-  --muted: #6b7280;
-  --surface: #f3f4f6;
-  --border: #e5e7eb;
-  --accent: #2c4f7c;
-  --accent-foreground: #ffffff;
-  --danger: #b91c1c;
+  color-scheme: light;
+  --bg: #f7f6ef;
+  --surface: #ffffff;
+  --surface-muted: #e5ece1;
+  --text: #202b24;
+  --text-muted: #59665c;
+  --border: #d9ded5;
+  --control-border: #78857a;
+  --primary: #173d2b;
+  --on-primary: #ffffff;
+  --focus: #26734d;
+  --warning: #b45336;
+  --danger: #a32f37;
+  --on-danger: #ffffff;
+  --chart-actual: #26734d;
+  --chart-target: #69746b;
+  --chart-calories: #a14f30;
+  --chart-protein: #35659a;
+  --chart-waist: #7653a3;
+  --pop: #202b24;
 }
 
 [data-theme='dark'] {
-  --background: #0b0b0f;
-  --foreground: #f3f4f6;
-  --muted: #9ca3af;
-  --surface: #17171d;
-  --border: #2a2a33;
-  --accent: #7aa2d6;
-  --accent-foreground: #0b0b0f;
-  --danger: #f87171;
+  color-scheme: dark;
+  --bg: #151d18;
+  --surface: #202b24;
+  --surface-muted: #2a382e;
+  --text: #f7f6ef;
+  --text-muted: #b7c4b9;
+  --border: #3e4e43;
+  --control-border: #849688;
+  --primary: #d7f46b;
+  --on-primary: #202b24;
+  --focus: #d7f46b;
+  --warning: #f2ad89;
+  --danger: #f4a1a7;
+  --on-danger: #202b24;
+  --chart-actual: #90d6a9;
+  --chart-target: #b7c4b9;
+  --chart-calories: #f2ad89;
+  --chart-protein: #a5c9fa;
+  --chart-waist: #d4b7f5;
+  --pop: #f7f6ef;
 }

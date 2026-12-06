@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { localeOf, localizedPath } from './paths';
 
 describe('language URLs', () => {
-  it.each(['/', '/login', '/dashboard'])('round-trips %s', page => {
+  it.each(['/', '/app', '/app/weight'])('round-trips %s', page => {
     const id = localizedPath(page, 'id');
     expect(localeOf(id)).toBe('id');
     expect(localizedPath(id + '/', 'en')).toBe(page);

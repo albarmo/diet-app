@@ -1,0 +1,7 @@
+import type { Component, JSX } from 'solid-js';
+
+const Card: Component<{ class?: string; children: JSX.Element }> = (props) => (
+  <section class={`min-w-0 rounded-lg border border-border bg-surface p-5 ${props.class ?? ''}`}>{props.children}</section>
+);
+
+export default Card;

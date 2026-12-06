@@ -1,0 +1,14 @@
+import { locale } from '@/i18n';
+import { parseISODate } from './dates';
+
+const tag = locale === 'id' ? 'id-ID' : 'en-US';
+
+/** Locale number: 99,3 / 1.900 in Indonesian, 99.3 / 1,900 in English. */
+export const num = (n: number, digits = 0) =>
+  new Intl.NumberFormat(tag, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(n);
+
+export const formatDate = (iso: string, opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short', year: 'numeric' }) =>
+  new Intl.DateTimeFormat(tag, opts).format(parseISODate(iso));
+
+/** Value as typed into a form field, in the user's decimal style. */
+export const inputNum = (n: number | undefined) => (n === undefined ? '' : String(n).replace('.', locale === 'id' ? ',' : '.'));

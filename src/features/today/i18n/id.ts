@@ -1,0 +1,26 @@
+import type en from './en';
+
+export default {
+  title: "Hari ini",
+  greeting: "Selamat datang. Apa yang ingin kamu catat hari ini?",
+  energy: "Asupan energi",
+  ofTarget: "dari target {{target}} kkal",
+  remaining: "Selisih dari target: {{n}} kkal",
+  over: "Asupan tercatat {{n}} kkal di atas target rencana.",
+  noFood: "Belum ada catatan makan hari ini.",
+  protein: "Protein",
+  lastWeight: "Berat terakhir",
+  measuredOn: "Diukur {{date}}",
+  noWeight: "Belum ada pengukuran.",
+  weekTarget: "Target minggu ini {{kg}} kg",
+  toGoal: "{{kg}} kg lagi ke target rencana",
+  quick: "Catat aktivitas",
+  addFood: "Makan",
+  addWeight: "Berat",
+  addWorkout: "Olahraga",
+  movement: "Olahraga hari ini",
+  noWorkout: "Belum ada aktivitas yang dicatat.",
+  planWeek: "Rencana minggu ini",
+  beforeBody: "Program dimulai {{date}}.",
+  maintenanceBody: "Rencana selesai. Naikkan kalori bertahap ke ±2.300 kkal.",
+} satisfies typeof en;

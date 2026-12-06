@@ -1,0 +1,130 @@
+import { z } from 'zod';
+
+// Error messages are i18n keys; FormField translates them.
+export const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, { error: 'common.errors.date' });
+
+// Form helpers. Inputs are strings: accept "99,3" and "99.3"; empty stays undefined (never 0).
+const toDecimal = (v: string) => (v.trim() === '' ? undefined : Number(v.trim().replace(',', '.')));
+// Whole numbers may carry thousand separators: "1.900" / "1,900" -> 1900.
+const toInt = (v: string) => (v.trim() === '' ? undefined : Number(v.replace(/[.,\s]/g, '')));
+
+const num = (min: number, max: number, int = false) => {
+  const n = z.number({ error: 'common.errors.number' }).min(min, { error: 'common.errors.range' }).max(max, { error: 'common.errors.range' });
+  return int ? n.int({ error: 'common.errors.number' }) : n;
+};
+
+export const decimal = (min: number, max: number) => z.string().transform(toDecimal).pipe(num(min, max));
+export const optionalDecimal = (min: number, max: number) => z.string().transform(toDecimal).pipe(num(min, max).optional());
+export const integer = (min: number, max: number) => z.string().transform(toInt).pipe(num(min, max, true));
+export const optionalInteger = (min: number, max: number) => z.string().transform(toInt).pipe(num(min, max, true).optional());
+
+export const MEAL_SLOTS = ['breakfast', 'snack_am', 'lunch', 'snack_pm', 'dinner'] as const;
+export const WORKOUT_KINDS = ['walk', 'strength', 'cardio', 'other'] as const;
+
+const planItemSchema = z.object({
+  kind: z.enum(WORKOUT_KINDS),
+  perWeek: num(1, 14, true),
+  minutes: num(5, 300, true),
+  fromWeek: num(1, 104, true).optional(),
+});
+
+export const phaseSchema = z.object({
+  endWeek: num(1, 104, true),
+  endKg: num(30, 300),
+  kcal: num(800, 6000, true),
+  plan: z.array(planItemSchema).default([]),
+});
+
+export const settingsSchema = z.object({
+  startKg: num(30, 300),
+  startDate: isoDate,
+  heightCm: num(100, 250).optional(),
+  proteinG: num(20, 400),
+  phases: z
+    .array(phaseSchema)
+    .min(1)
+    .max(8)
+    .refine((ps) => ps.every((p, i) => i === 0 || p.endWeek > ps[i - 1].endWeek), { error: 'common.errors.phases' }),
+});
+
+const id = z.string().min(1);
+
+export const weightEntrySchema = z.object({ id, date: isoDate, kg: num(30, 300), waistCm: num(40, 250).optional() });
+
+export const foodEntrySchema = z.object({
+  id,
+  date: isoDate,
+  slot: z.enum(MEAL_SLOTS),
+  name: z.string().trim().min(1).max(80),
+  kcal: num(0, 6000, true),
+  proteinG: num(0, 400),
+});
+
+export const workoutEntrySchema = z.object({
+  id,
+  date: isoDate,
+  kind: z.enum(WORKOUT_KINDS),
+  minutes: num(1, 600, true),
+  steps: num(0, 200_000, true).optional(),
+  note: z.string().max(200).optional(),
+});
+
+export const dataSchema = z.object({
+  version: z.literal(1),
+  settings: settingsSchema,
+  weights: z.array(weightEntrySchema),
+  foods: z.array(foodEntrySchema),
+  workouts: z.array(workoutEntrySchema),
+});
+
+export type MealSlot = (typeof MEAL_SLOTS)[number];
+export type WorkoutKind = (typeof WORKOUT_KINDS)[number];
+export type PlanItem = z.infer<typeof planItemSchema>;
+export type Phase = z.infer<typeof phaseSchema>;
+export type Settings = z.infer<typeof settingsSchema>;
+export type WeightEntry = z.infer<typeof weightEntrySchema>;
+export type FoodEntry = z.infer<typeof foodEntrySchema>;
+export type WorkoutEntry = z.infer<typeof workoutEntrySchema>;
+export type AppData = z.infer<typeof dataSchema>;
+export type EntryKind = 'weights' | 'foods' | 'workouts';
+export type EntryOf<K extends EntryKind> = AppData[K][number];
+
+/**
+ * Initial configuration from "Pelacak Diet 100 ke 75 kg" (editable in Settings).
+ * Activity frequencies the CSV leaves open (phase 2/3 walking, light cardio) are assumptions.
+ */
+export const DEFAULT_SETTINGS: Settings = {
+  startKg: 100,
+  startDate: '2026-12-07',
+  proteinG: 130,
+  phases: [
+    {
+      endWeek: 12,
+      endKg: 92,
+      kcal: 1900,
+      plan: [
+        { kind: 'walk', perWeek: 5, minutes: 35 },
+        { kind: 'strength', perWeek: 2, minutes: 30, fromWeek: 5 },
+      ],
+    },
+    {
+      endWeek: 26,
+      endKg: 85,
+      kcal: 1850,
+      plan: [
+        { kind: 'walk', perWeek: 5, minutes: 45 },
+        { kind: 'strength', perWeek: 3, minutes: 40 },
+        { kind: 'cardio', perWeek: 1, minutes: 20 },
+      ],
+    },
+    {
+      endWeek: 40,
+      endKg: 75,
+      kcal: 1800,
+      plan: [
+        { kind: 'walk', perWeek: 5, minutes: 45 },
+        { kind: 'strength', perWeek: 3, minutes: 45 },
+      ],
+    },
+  ],
+};

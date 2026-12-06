@@ -1,6 +1,86 @@
 @import 'tailwindcss';
 @import './styles/tokens.css';
+@import 'lenis/dist/lenis.css';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
 body {
   @apply bg-background font-sans text-foreground antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Bottom sheet: native <dialog>; bottom-anchored on mobile, centered on desktop. */
+dialog.sheet {
+  margin: auto 0 0;
+  width: 100%;
+  max-width: 100%;
+  max-height: 90dvh;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+@media (min-width: 1024px) {
+  dialog.sheet {
+    margin: auto;
+    max-width: 32rem;
+    border-radius: var(--radius-xl);
+  }
+}
+dialog.sheet[open] {
+  animation: sheet-in 260ms var(--ease-out);
+}
+dialog.sheet::backdrop {
+  background: rgb(21 29 24 / 0.5);
+  animation: fade-in 200ms ease-out;
+}
+@keyframes sheet-in {
+  from { transform: translateY(24px); opacity: 0; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+/* Rhythm Lines draw-in (paths are < 300 user units long). */
+.draw path {
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+  animation: draw 1.6s var(--ease-out) forwards;
+}
+.draw path:nth-child(2) { animation-delay: 150ms; }
+.draw path:nth-child(3) { animation-delay: 300ms; }
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes float {
+  50% { translate: 0 -8px; }
+}
+
+/* Scroll reveal: lib/motion.ts `reveal` sets data-in when the element enters the viewport. */
+.reveal {
+  opacity: 0;
+  translate: 0 2rem;
+  transition: opacity 600ms var(--ease-out), translate 600ms var(--ease-out);
+  transition-delay: var(--delay, 0ms);
+}
+.reveal[data-in] {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+  .reveal { opacity: 1; translate: none; }
+  .draw path { stroke-dashoffset: 0; }
+  .animate-marquee, .animate-marquee-reverse { animation: none; }
 }

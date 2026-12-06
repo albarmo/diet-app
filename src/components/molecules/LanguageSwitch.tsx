@@ -10,14 +10,14 @@ const LOCALES: Locale[] = ['en', 'id'];
 const LanguageSwitch: Component = () => {
   const location = useLocation();
   return (
-    <nav aria-label={t('common.language')} class="flex gap-2 text-sm uppercase">
+    <nav aria-label={t('common.language')} class="flex gap-1 text-sm uppercase">
       <For each={LOCALES}>
         {(code) => (
           <a
             href={localizedPath(location.pathname, code) + location.search + location.hash}
             hreflang={code}
             aria-current={code === locale ? 'true' : undefined}
-            class={code === locale ? 'font-bold text-accent' : 'text-muted hover:text-foreground'}
+            class={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-full font-bold ${code === locale ? 'bg-surface-muted text-foreground' : 'text-muted hover:text-foreground'}`}
           >
             {code}
           </a>
