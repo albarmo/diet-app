@@ -3,6 +3,7 @@ import { A, useNavigate, useSearchParams } from '@solidjs/router';
 import { ChevronLeft } from 'lucide-solid';
 
 import Button from '@/components/atoms/Button';
+import { askConfirm } from '@/components/organisms/ConfirmDialog';
 import { showToast, Toaster } from '@/components/organisms/Toast';
 import { t, tk } from '@/i18n';
 import { clock, MAX_ACCURACY_M, pace } from '@/lib/geo';
@@ -38,9 +39,9 @@ const RecordView: Component = () => {
     if (params.kind === 'run' || params.kind === 'walk') recorder.setKind(params.kind);
   });
 
-  const finish = () => confirm(t('workout.confirmFinish')) && recorder.finish();
-  const discard = () => {
-    if (!confirm(t('workout.confirmDiscard'))) return;
+  const finish = async () => (await askConfirm({ message: t('workout.confirmFinish'), confirmLabel: t('workout.finish') })) && recorder.finish();
+  const discard = async () => {
+    if (!(await askConfirm({ message: t('workout.confirmDiscard'), confirmLabel: t('workout.discard'), danger: true }))) return;
     recorder.reset();
     navigate('/app/workout', { replace: true });
   };

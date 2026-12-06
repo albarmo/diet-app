@@ -3,6 +3,7 @@ import { A, useNavigate, useParams } from '@solidjs/router';
 import { ChevronLeft, Trash2 } from 'lucide-solid';
 
 import Button from '@/components/atoms/Button';
+import { askConfirm } from '@/components/organisms/ConfirmDialog';
 import { showToast } from '@/components/organisms/Toast';
 import { t, tk } from '@/i18n';
 import { formatDate, formatTime, num } from '@/lib/format';
@@ -18,8 +19,8 @@ const ActivityDetail: Component = () => {
   const remove = useDeleteEntry('workouts');
   const entry = () => workouts.data?.find((w) => w.id === params.id && w.track);
 
-  const del = (id: string) => {
-    if (!confirm(t('workout.confirmDeleteActivity'))) return;
+  const del = async (id: string) => {
+    if (!(await askConfirm({ message: t('workout.confirmDeleteActivity'), confirmLabel: t('common.delete'), danger: true }))) return;
     remove.mutateAsync(id).then(
       () => {
         showToast(t('workout.deleted'));

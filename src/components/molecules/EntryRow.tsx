@@ -2,6 +2,7 @@ import { Show, type Component, type JSX } from 'solid-js';
 import { Pencil, Trash2 } from 'lucide-solid';
 
 import IconButton from '@/components/atoms/IconButton';
+import { askConfirm } from '@/components/organisms/ConfirmDialog';
 import { t } from '@/i18n';
 
 type Props = { title: JSX.Element; meta?: JSX.Element; value: JSX.Element; onEdit: () => void; onDelete: () => void };
@@ -18,7 +19,7 @@ const EntryRow: Component<Props> = (props) => (
     <IconButton label={t('common.edit')} onClick={props.onEdit}>
       <Pencil size={18} />
     </IconButton>
-    <IconButton label={t('common.delete')} class="text-danger" onClick={() => confirm(t('common.confirmDelete')) && props.onDelete()}>
+    <IconButton label={t('common.delete')} class="text-danger" onClick={async () => (await askConfirm({ message: t('common.confirmDelete'), confirmLabel: t('common.delete'), danger: true })) && props.onDelete()}>
       <Trash2 size={18} />
     </IconButton>
   </li>

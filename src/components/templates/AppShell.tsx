@@ -4,6 +4,7 @@ import { ChevronRight } from 'lucide-solid';
 
 import Button, { buttonClass } from '@/components/atoms/Button';
 import AppNav from '@/components/organisms/AppNav';
+import { askConfirm } from '@/components/organisms/ConfirmDialog';
 import { Toaster } from '@/components/organisms/Toast';
 import TopBar from '@/components/organisms/TopBar';
 import { t } from '@/i18n';
@@ -42,7 +43,7 @@ const AppShell: Component<RouteSectionProps> = (props) => {
               <div role="alert" class="mb-6 flex flex-wrap items-center gap-3 rounded-2xl bg-surface p-4 ring-1 ring-border">
                 <p class="min-w-48 flex-1 text-sm font-medium">{t('common.draftFound')}</p>
                 <div class="ml-auto flex gap-2">
-                  <Button variant="ghost" class="min-h-10 text-danger!" onClick={() => confirm(t('workout.confirmDiscard')) && recorder.reset()}>
+                  <Button variant="ghost" class="min-h-10 text-danger!" onClick={async () => (await askConfirm({ message: t('workout.confirmDiscard'), confirmLabel: t('workout.discard'), danger: true })) && recorder.reset()}>
                     {t('common.draftDiscard')}
                   </Button>
                   <A href="/app/workout/record" class={buttonClass('primary', 'min-h-10')}>

@@ -20,6 +20,8 @@ export const optionalInteger = (min: number, max: number) => z.string().transfor
 
 export const MEAL_SLOTS = ['breakfast', 'snack_am', 'lunch', 'snack_pm', 'dinner'] as const;
 export const WORKOUT_KINDS = ['walk', 'run', 'strength', 'cardio', 'other'] as const;
+/** Time-restricted eating: fasting hours : eating hours. */
+export const FASTING_METHODS = ['off', '14:10', '16:8'] as const;
 
 const planItemSchema = z.object({
   kind: z.enum(WORKOUT_KINDS),
@@ -47,6 +49,10 @@ export const settingsSchema = z.object({
     .refine((ps) => ps.every((p, i) => i === 0 || p.endWeek > ps[i - 1].endWeek), { error: 'common.errors.phases' }),
   /** Meals the user eats; daily targets are split across these. Older data without the field gets the default. */
   meals: z.array(z.enum(MEAL_SLOTS)).min(1).default(['breakfast', 'snack_am', 'lunch', 'snack_pm']),
+  /** Daily eating window; `opensAt` is local "HH:MM". Older data without the field gets "off". */
+  fasting: z
+    .object({ method: z.enum(FASTING_METHODS), opensAt: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, { error: 'common.errors.time' }) })
+    .default({ method: 'off', opensAt: '10:00' }),
 });
 
 const id = z.string().min(1);
@@ -83,12 +89,16 @@ export const workoutEntrySchema = z.object({
     .optional(),
 });
 
+/** One logged fast. `date` is the local day it started (for sorting); open while `endedAt` is missing. */
+export const fastEntrySchema = z.object({ id, date: isoDate, startedAt: z.iso.datetime(), endedAt: z.iso.datetime().optional() });
+
 export const dataSchema = z.object({
   version: z.literal(1),
   settings: settingsSchema,
   weights: z.array(weightEntrySchema),
   foods: z.array(foodEntrySchema),
   workouts: z.array(workoutEntrySchema),
+  fasts: z.array(fastEntrySchema).default([]), // added later: older data and backups have none
 });
 
 export type MealSlot = (typeof MEAL_SLOTS)[number];
@@ -99,8 +109,10 @@ export type Settings = z.infer<typeof settingsSchema>;
 export type WeightEntry = z.infer<typeof weightEntrySchema>;
 export type FoodEntry = z.infer<typeof foodEntrySchema>;
 export type WorkoutEntry = z.infer<typeof workoutEntrySchema>;
+export type FastEntry = z.infer<typeof fastEntrySchema>;
+export type FastingMethod = (typeof FASTING_METHODS)[number];
 export type AppData = z.infer<typeof dataSchema>;
-export type EntryKind = 'weights' | 'foods' | 'workouts';
+export type EntryKind = 'weights' | 'foods' | 'workouts' | 'fasts';
 export type EntryOf<K extends EntryKind> = AppData[K][number];
 
 /**
@@ -109,10 +121,11 @@ export type EntryOf<K extends EntryKind> = AppData[K][number];
  */
 export const DEFAULT_SETTINGS: Settings = {
   startKg: 100,
-  // shortcut: started a day early for testing, so 6 Dec (day 2: walk + strength) shows everything; set back to '2026-12-07' for real use.
-  startDate: '2026-12-05',
+  // shortcut: started a day early for testing, so today, 6 Dec, is day 1 (walk + strength); set back to '2026-12-07' for real use.
+  startDate: '2026-12-06',
   proteinG: 130,
   meals: ['breakfast', 'snack_am', 'lunch', 'snack_pm'], // no dinner, by the user's choice
+  fasting: { method: 'off', opensAt: '10:00' },
   phases: [
     {
       endWeek: 12,

@@ -14,6 +14,13 @@ const valid = {
 describe('parseBackup', () => {
   it('accepts a valid backup', () => expect(parseBackup(JSON.stringify(valid)).weights[0].kg).toBe(100));
 
+  it('fills in fasting for backups made before it existed', () => {
+    const { fasting: _, ...settings } = DEFAULT_SETTINGS;
+    const data = parseBackup(JSON.stringify({ ...valid, settings }));
+    expect(data.fasts).toEqual([]);
+    expect(data.settings.fasting.method).toBe('off');
+  });
+
   it('accepts a GPS-recorded workout', () => {
     const track = { startedAt: '2026-12-07T06:00:00.000Z', distanceM: 2010, movingS: 900, elapsedS: 960, route: '_p~iF~ps|U_ulLnnqC', splitsS: [450, 440] };
     const data = parseBackup(JSON.stringify({ ...valid, workouts: [{ ...valid.workouts[0], track }] }));

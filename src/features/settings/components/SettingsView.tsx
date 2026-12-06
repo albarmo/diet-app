@@ -1,13 +1,13 @@
 import { createSignal, For, Show, type Component, type JSX } from 'solid-js';
 import { A } from '@solidjs/router';
-import { Archive, ChevronRight, Flag, Languages, Moon, Search, Utensils } from 'lucide-solid';
+import { Archive, ChevronRight, Flag, Languages, Moon, Search, Timer, Utensils } from 'lucide-solid';
 
 import Switch from '@/components/atoms/Switch';
 import PageHeader from '@/components/molecules/PageHeader';
 import { locale, t } from '@/i18n';
 import { dayStatus, goalKg } from '@/lib/calc';
 import { today } from '@/lib/dates';
-import { formatDate, num } from '@/lib/format';
+import { formatDate, formatTime, num } from '@/lib/format';
 import { setTheme, theme } from '@/lib/theme';
 import { useSettings } from '@/services/queries';
 import type { Settings } from '@/services/schema';
@@ -47,6 +47,17 @@ const SettingsView: Component = () => {
   const groups = (s: Settings): Item[][] => [
     [
       { label: t('settings.mealsTitle'), row: () => <LinkRow href="/app/settings/meals" label={t('settings.mealsTitle')} value={t('settings.mealsActive', { n: s.meals.length })} Icon={Utensils} /> },
+      {
+        label: t('settings.fastingTitle'),
+        row: () => (
+          <LinkRow
+            href="/app/settings/fasting"
+            label={t('settings.fastingTitle')}
+            value={s.fasting.method === 'off' ? t('settings.fastingMethods.off') : `${s.fasting.method} · ${formatTime(`${today()}T${s.fasting.opensAt}`)}`}
+            Icon={Timer}
+          />
+        ),
+      },
       { label: t('settings.backupTitle'), row: () => <LinkRow href="/app/settings/backup" label={t('settings.backupTitle')} Icon={Archive} /> },
       { label: t('settings.language'), row: () => <LinkRow href="/app/settings/language" label={t('settings.language')} value={LANGUAGE_NAMES[locale]} Icon={Languages} /> },
     ],

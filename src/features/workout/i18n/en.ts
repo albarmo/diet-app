@@ -19,6 +19,7 @@ export default {
   setOf: "Set {{set}} of {{sets}}",
   perSide: "per side",
   secondsShort: "{{n}} sec",
+  quit: "Stop",
   confirmQuit: "Stop this workout? This session won't be saved.",
   finishedTitle: "Session done",
   finishedBody: "Save it to tick off today's strength training.",

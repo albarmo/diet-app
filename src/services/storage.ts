@@ -9,7 +9,7 @@ export class StorageError extends Error {}
 
 let cache: AppData | null = null;
 
-const empty = (): AppData => ({ version: 1, settings: structuredClone(DEFAULT_SETTINGS), weights: [], foods: [], workouts: [] });
+const empty = (): AppData => ({ version: 1, settings: structuredClone(DEFAULT_SETTINGS), weights: [], foods: [], workouts: [], fasts: [] });
 
 function read(): AppData {
   if (cache) return cache;

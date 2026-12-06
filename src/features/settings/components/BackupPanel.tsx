@@ -14,6 +14,7 @@ const BackupPanel: Component = () => {
   const weights = useEntries('weights');
   const foods = useEntries('foods');
   const workouts = useEntries('workouts');
+  const fasts = useEntries('fasts');
   const [pending, setPending] = createSignal<AppData | null>(null);
   const [error, setError] = createSignal<string | null>(null);
   const [persisted, setPersisted] = createSignal<boolean | null>(null);
@@ -83,9 +84,11 @@ const BackupPanel: Component = () => {
                 w: data.weights.length,
                 f: data.foods.length,
                 x: data.workouts.length,
+                q: data.fasts.length,
                 cw: weights.data?.length ?? 0,
                 cf: foods.data?.length ?? 0,
                 cx: workouts.data?.length ?? 0,
+                cq: fasts.data?.length ?? 0,
               })}
             </p>
             <div class="mt-3 flex gap-2">

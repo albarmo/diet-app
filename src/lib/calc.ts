@@ -84,8 +84,8 @@ export function mealTargets(s: Settings, date: string) {
   }));
 }
 
-// Offsets keep different kinds off the same days where possible (walk 0, strength 1, …).
-const KIND_OFFSET: Record<WorkoutKind, number> = { walk: 0, run: 2, strength: 1, cardio: 6, other: 3 };
+// Offsets shift each kind's days in the week. Walk and strength both start on day 1 (offset 0), by the user's choice.
+const KIND_OFFSET: Record<WorkoutKind, number> = { walk: 0, run: 2, strength: 0, cardio: 6, other: 3 };
 
 /** Days of the 7-day program week (0 = same weekday as the start date) for `perWeek` sessions, spread evenly. */
 export const scheduledDays = (kind: WorkoutKind, perWeek: number) =>

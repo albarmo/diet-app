@@ -112,6 +112,34 @@ dialog.sheet[open]::backdrop {
   }
 }
 
+/* Confirm modal (ConfirmDialog): centered, scale + fade; exit faster than enter. Reduced motion: fade only. */
+dialog.confirm {
+  margin: auto;
+  scale: 0.96;
+  opacity: 0;
+  transition-property: scale, opacity, display, overlay;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-out);
+  transition-behavior: allow-discrete;
+}
+dialog.confirm[open] { scale: 1; opacity: 1; transition-duration: 200ms; }
+@starting-style {
+  dialog.confirm[open] { scale: 0.96; opacity: 0; }
+}
+dialog.confirm::backdrop {
+  background-color: rgb(0 0 0 / 0);
+  transition-property: background-color, display, overlay;
+  transition-duration: 150ms;
+  transition-behavior: allow-discrete;
+}
+dialog.confirm[open]::backdrop { background-color: rgb(0 0 0 / 0.6); transition-duration: 200ms; }
+@starting-style {
+  dialog.confirm[open]::backdrop { background-color: rgb(0 0 0 / 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.confirm, dialog.confirm[open] { scale: none; }
+}
+
 /* Leaflet maps (features/workout RouteMap). Route colors come from tokens so they follow the theme. */
 .leaflet-container {
   font: inherit;

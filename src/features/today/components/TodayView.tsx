@@ -2,6 +2,7 @@ import { createMemo, Show, type Component } from 'solid-js';
 
 import DateHeader from '@/components/molecules/DateHeader';
 import WeekStrip from '@/components/molecules/WeekStrip';
+import FastingCard from '@/components/organisms/FastingCard';
 import MealChecklist from '@/components/organisms/MealChecklist';
 import WorkoutChecklist from '@/components/organisms/WorkoutChecklist';
 import { t } from '@/i18n';
@@ -56,6 +57,11 @@ const TodayView: Component = () => {
             </div>
             <TodayHero settings={s} date={activeDate()} workouts={workouts.data ?? []} onViewFirstDay={() => setActiveDate(s.startDate)} />
             <TodaySummary meals={day().meals} workouts={day().workouts} weight={lastWeight()} />
+            <Show when={s.fasting.method !== 'off'}>
+              <div class="mb-5">
+                <FastingCard settings={s} />
+              </div>
+            </Show>
             <MealChecklist settings={s} date={activeDate()} foods={onDate(foods.data ?? [], activeDate())} />
           </>
         );

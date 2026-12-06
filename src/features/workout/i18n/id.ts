@@ -21,6 +21,7 @@ export default {
   setOf: "Set {{set}} dari {{sets}}",
   perSide: "per sisi",
   secondsShort: "{{n}} dtk",
+  quit: "Hentikan",
   confirmQuit: "Hentikan latihan ini? Sesi ini tidak akan disimpan.",
   finishedTitle: "Sesi selesai",
   finishedBody: "Simpan untuk mencentang latihan kekuatan hari ini.",

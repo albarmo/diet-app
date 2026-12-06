@@ -2,6 +2,7 @@ import { Show, type Component } from 'solid-js';
 
 import DateHeader from '@/components/molecules/DateHeader';
 import WeekStrip from '@/components/molecules/WeekStrip';
+import FastingCard from '@/components/organisms/FastingCard';
 import MealChecklist from '@/components/organisms/MealChecklist';
 import { t } from '@/i18n';
 import { mealTargets, onDate } from '@/lib/calc';
@@ -27,6 +28,9 @@ const FoodView: Component = () => {
           return (
             <div class="lg:max-w-3xl">
               <WeekStrip startDate={s.startDate} value={activeDate()} onChange={setActiveDate} progress={progress} />
+              <div class="mb-5">
+                <FastingCard settings={s} />
+              </div>
               <MealChecklist settings={s} date={activeDate()} foods={onDate(foods.data ?? [], activeDate())} />
             </div>
           );

@@ -7,6 +7,7 @@ import { locale, t } from '@/i18n';
 import { localizedPath, type Locale } from '@/i18n/paths';
 import { useSettings } from '@/services/queries';
 import BackupPanel from './BackupPanel';
+import FastingForm from './FastingForm';
 import MealsForm from './MealsForm';
 import PhasesForm from './PhasesForm';
 import { groupClass, LANGUAGE_NAMES } from './SettingsView';
@@ -16,6 +17,7 @@ const SECTIONS = {
   targets: { title: () => t('settings.targetsTitle'), lead: () => undefined },
   phases: { title: () => t('settings.phasesTitle'), lead: () => t('settings.phasesLead') },
   meals: { title: () => t('settings.mealsTitle'), lead: () => t('settings.mealsLead') },
+  fasting: { title: () => t('settings.fastingTitle'), lead: () => t('settings.fastingLead') },
   backup: { title: () => t('settings.backupTitle'), lead: () => t('settings.backupLead') },
   language: { title: () => t('settings.language'), lead: () => undefined },
 } as const;
@@ -93,6 +95,9 @@ const SettingsDetail: Component = () => {
                 </Match>
                 <Match when={id() === 'meals'}>
                   <MealsForm settings={s} />
+                </Match>
+                <Match when={id() === 'fasting'}>
+                  <FastingForm settings={s} />
                 </Match>
               </Case>
             )}

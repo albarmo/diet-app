@@ -78,9 +78,9 @@ describe('daily workout schedule', () => {
       expect(days.filter((d) => d.some((p) => p.kind === item.kind)).length).toBe(item.perWeek);
     }
   });
-  it('spreads strength away from day 0', () => expect(scheduledDays('strength', 3)).toEqual([1, 3, 5]));
-  it('puts walk and strength on day 2 of week 1 and marks logged items done', () => {
-    const day1 = dayPlan(s, '2026-12-08', [{ id: 'a', date: '2026-12-08', kind: 'walk', minutes: 35 } as WorkoutEntry]);
+  it('starts strength on day 1', () => expect(scheduledDays('strength', 3)).toEqual([0, 2, 4]));
+  it('puts walk and strength on day 1 of week 1 and marks logged items done', () => {
+    const day1 = dayPlan(s, '2026-12-07', [{ id: 'a', date: '2026-12-07', kind: 'walk', minutes: 35 } as WorkoutEntry]);
     expect(day1).toEqual([
       expect.objectContaining({ kind: 'walk', doneOnDate: true }),
       expect.objectContaining({ kind: 'strength', doneOnDate: false }),

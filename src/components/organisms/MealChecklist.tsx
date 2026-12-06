@@ -4,7 +4,8 @@ import { Circle, CircleCheck } from 'lucide-solid';
 import { showToast } from '@/components/organisms/Toast';
 import { t, tk } from '@/i18n';
 import { dayStatus, mealTargets, nutritionTargets } from '@/lib/calc';
-import { formatDate, num } from '@/lib/format';
+import { mealTimes } from '@/lib/fasting';
+import { formatDate, formatTime, num } from '@/lib/format';
 import { menuFor } from '@/lib/menus';
 import { useDeleteEntry, useSaveEntry } from '@/services/queries';
 import type { FoodEntry, MealSlot, Settings } from '@/services/schema';
@@ -18,6 +19,12 @@ const MealChecklist: Component<Props> = (props) => {
   const slots = () => mealTargets(props.settings, props.date);
   const day = () => nutritionTargets(props.settings, props.date);
   const busy = () => save.isPending || remove.isPending;
+  // Suggested clock times inside the eating window, one per meal slot; none when the window is off.
+  const times = () => {
+    const f = props.settings.fasting;
+    const n = slots()?.length ?? 0;
+    return f.method === 'off' || !n ? [] : mealTimes({ ...f, method: f.method }, n).map((hhmm) => formatTime(`${props.date}T${hhmm}`));
+  };
 
   const toggle = (slot: MealSlot, done: FoodEntry[]) => {
     const run = done.length
@@ -52,7 +59,7 @@ const MealChecklist: Component<Props> = (props) => {
           <>
             <ul class="divide-y divide-border overflow-hidden rounded-2xl bg-surface ring-1 ring-border">
               <For each={list()}>
-                {(m) => {
+                {(m, i) => {
                   const done = () => props.foods.filter((f) => f.slot === m.slot);
                   return (
                     <li>
@@ -68,6 +75,9 @@ const MealChecklist: Component<Props> = (props) => {
                         </Show>
                         <span class="min-w-0 flex-1">
                           <span class="flex flex-wrap items-baseline gap-x-2">
+                            <Show when={times()[i()]}>
+                              <span class="tabular text-xs font-semibold text-chart-actual">{times()[i()]}</span>
+                            </Show>
                             <span class="font-semibold">{tk(`common.slots.${m.slot}`)}</span>
                             <span class="tabular text-xs text-muted">{t('common.mealTarget', { kcal: num(m.kcal), protein: m.proteinG })}</span>
                           </span>

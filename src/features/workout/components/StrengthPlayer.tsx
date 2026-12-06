@@ -4,6 +4,7 @@ import { Pause, Play, SkipForward, X } from 'lucide-solid';
 
 import Button from '@/components/atoms/Button';
 import Photo from '@/components/atoms/Photo';
+import { askConfirm } from '@/components/organisms/ConfirmDialog';
 import { showToast } from '@/components/organisms/Toast';
 import { t, tk } from '@/i18n';
 import { today } from '@/lib/dates';
@@ -95,7 +96,9 @@ const StrengthPlayer: Component = () => {
     }
   });
 
-  const quit = () => (endMs() !== null || confirm(t('workout.confirmQuit'))) && navigate('/app/workout/strength', { replace: true });
+  const quit = async () =>
+    (endMs() !== null || (await askConfirm({ message: t('workout.confirmQuit'), confirmLabel: t('workout.quit'), danger: true }))) &&
+    navigate('/app/workout/strength', { replace: true });
   const saveSession = () =>
     save.mutateAsync({ date: today(), kind: 'strength', minutes: Math.max(1, Math.round((endMs() ?? 0) / 60_000)) }).then(
       () => {
