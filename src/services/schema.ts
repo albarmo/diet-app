@@ -121,8 +121,7 @@ export type EntryOf<K extends EntryKind> = AppData[K][number];
  */
 export const DEFAULT_SETTINGS: Settings = {
   startKg: 100,
-  // shortcut: started a day early for testing, so today, 6 Dec, is day 1 (walk + strength); set back to '2026-12-07' for real use.
-  startDate: '2026-12-06',
+  startDate: '2026-12-07', // day 1: walk + strength
   proteinG: 130,
   meals: ['breakfast', 'snack_am', 'lunch', 'snack_pm'], // no dinner, by the user's choice
   fasting: { method: 'off', opensAt: '10:00' },
