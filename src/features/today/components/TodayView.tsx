@@ -51,13 +51,12 @@ const TodayView: Component = () => {
             />
 
             <WeekStrip startDate={s.startDate} value={activeDate()} onChange={setActiveDate} progress={progress} />
-            <TodayHero settings={s} date={activeDate()} workouts={workouts.data ?? []} onViewFirstDay={() => setActiveDate(s.startDate)} />
-            <TodaySummary meals={day().meals} workouts={day().workouts} weight={lastWeight()} />
-
-            <div class="grid gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-start">
-              <MealChecklist settings={s} date={activeDate()} foods={onDate(foods.data ?? [], activeDate())} />
+            <div class="mb-5">
               <WorkoutChecklist settings={s} date={activeDate()} workouts={workouts.data ?? []} />
             </div>
+            <TodayHero settings={s} date={activeDate()} workouts={workouts.data ?? []} onViewFirstDay={() => setActiveDate(s.startDate)} />
+            <TodaySummary meals={day().meals} workouts={day().workouts} weight={lastWeight()} />
+            <MealChecklist settings={s} date={activeDate()} foods={onDate(foods.data ?? [], activeDate())} />
           </>
         );
       }}

@@ -3,12 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#0b1622" />
+    <meta name="theme-color" content="#070f18" />
     <meta name="description" content="RITME — small steps, steady progress. A personal, local-first diet and activity journal." />
     <title>ritme — Small steps. Steady progress.</title>
     <script>
       try { var stored = localStorage.getItem('theme'); } catch (e) {}
-      document.documentElement.dataset.theme = stored === 'light' || stored === 'dark' ? stored : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      // Dark by default (the app is designed dark-first); light only when chosen in Settings.
+      document.documentElement.dataset.theme = stored === 'light' ? 'light' : 'dark';
     </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />

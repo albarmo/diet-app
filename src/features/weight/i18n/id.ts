@@ -23,13 +23,9 @@ export default {
   phasesTitle: "Fase rencana",
   phaseNow: "sekarang",
   waistTitle: "Lingkar pinggang",
-  waistEmpty: "Belum ada pengukuran.",
-  waistChange: "{{diff}} cm sejak {{date}}",
   historyTitle: "Riwayat",
   change: "{{diff}} kg dari pengukuran sebelumnya",
   formTitle: "Catat berat",
   editTitle: "Ubah berat",
   kg: "Berat (kg)",
-  waist: "Lingkar pinggang (cm, opsional)",
-  waistHint: "Catatan rencana: target < 90 cm.",
 } satisfies typeof en;

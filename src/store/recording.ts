@@ -4,6 +4,9 @@ import { toISODate } from '@/lib/dates';
 import { accept, encodeRoute, MAX_ACCURACY_M, summarize, thin, type Fix } from '@/lib/geo';
 import type { WorkoutEntry } from '@/services/schema';
 import { storage } from '@/services/storage';
+import { holdScreen, releaseScreen } from '@/lib/wakeLock';
+
+export { wakeLockSupported } from '@/lib/wakeLock';
 
 /**
  * The GPS recorder. Module-level so a recording keeps going while the user moves between pages.
@@ -81,26 +84,6 @@ export function resumeDraft() {
 let watchId: number | null = null;
 let lastRawT = 0;
 let ticker: ReturnType<typeof setInterval> | undefined;
-let lock: WakeLockSentinel | null = null;
-
-export const wakeLockSupported = typeof navigator !== 'undefined' && 'wakeLock' in navigator;
-
-const holdScreen = async () => {
-  try {
-    lock = (await navigator.wakeLock?.request('screen')) ?? null;
-  } catch {
-    lock = null; // refused (low battery, not visible): the banner already asks to keep the screen on
-  }
-};
-const releaseScreen = () => {
-  void lock?.release();
-  lock = null;
-};
-// The lock drops whenever the page is hidden; take it again on return.
-if (typeof document !== 'undefined')
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible' && isActive()) void holdScreen();
-  });
 
 function onFix(p: GeolocationPosition) {
   const fix: Fix = { lat: p.coords.latitude, lng: p.coords.longitude, t: p.timestamp, acc: p.coords.accuracy };
@@ -164,7 +147,7 @@ export function start() {
   setRec((r) => ({ ...fresh(r.kind), phase: 'recording', startedAt: Date.now(), segments: [first] }));
   startWatch();
   tick(true);
-  void holdScreen();
+  holdScreen();
   persist(true);
 }
 
@@ -179,7 +162,7 @@ export function resume() {
   lastRawT = 0;
   startWatch();
   tick(true);
-  void holdScreen();
+  holdScreen();
   persist(true);
 }
 

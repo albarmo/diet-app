@@ -72,19 +72,19 @@
 
 [data-theme='dark'] {
   color-scheme: dark;
-  --bg: #0b1622;
-  --surface: #12212f;
-  --surface-muted: #1a2c3d;
+  --bg: #070f18;
+  --surface: #0f1c29;
+  --surface-muted: #172838;
   --text: #f8fafc;
   --text-muted: #94a3b8;
-  --border: #24384b;
+  --border: #1f3346;
   --control-border: #6b8197;
   --primary: #f25a5d;
-  --on-primary: #0b1622;
+  --on-primary: #070f18;
   --focus: #4fb0e6;
   --warning: #fbbf77;
   --danger: #fca5a5;
-  --on-danger: #0b1622;
+  --on-danger: #070f18;
   --chart-actual: #4fb0e6;
   --chart-target: #94a3b8;
   --chart-calories: #4fb0e6;

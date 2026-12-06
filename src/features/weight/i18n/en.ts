@@ -21,13 +21,9 @@ export default {
   phasesTitle: "Plan phases",
   phaseNow: "now",
   waistTitle: "Waist",
-  waistEmpty: "No measurement yet.",
-  waistChange: "{{diff}} cm since {{date}}",
   historyTitle: "History",
   change: "{{diff}} kg from previous",
   formTitle: "Log weight",
   editTitle: "Edit weight",
   kg: "Weight (kg)",
-  waist: "Waist (cm, optional)",
-  waistHint: "Plan note: aim below 90 cm.",
 };

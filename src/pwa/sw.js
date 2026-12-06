@@ -21,6 +21,8 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+  // Videos go straight to the network: their range requests can't be answered from this cache.
+  if (/\.(mp4|webm)$/.test(new URL(request.url).pathname)) return;
 
   // Pages: network first so a new deploy shows up; offline, every route gets the app shell (client-side routing).
   if (request.mode === 'navigate') {

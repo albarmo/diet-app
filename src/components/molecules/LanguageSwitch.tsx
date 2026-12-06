@@ -6,7 +6,8 @@ import { localizedPath, type Locale } from '@/i18n/paths';
 
 const LOCALES: Locale[] = ['en', 'id'];
 
-// Plain <a> on purpose: the locale is read once at startup, so switching needs a full page load.
+// The locale is read once at startup, so switching needs a full page load. rel="external" stops the router
+// from catching the click: in English its base is "/", so it would treat /id/... as its own (unknown) route.
 const LanguageSwitch: Component = () => {
   const location = useLocation();
   return (
@@ -16,6 +17,7 @@ const LanguageSwitch: Component = () => {
           <a
             href={localizedPath(location.pathname, code) + location.search + location.hash}
             hreflang={code}
+            rel="external"
             aria-current={code === locale ? 'true' : undefined}
             class={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-md font-bold ${code === locale ? 'bg-surface-muted text-foreground' : 'text-muted hover:text-foreground'}`}
           >

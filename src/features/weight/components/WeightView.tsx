@@ -15,7 +15,6 @@ import { useEntries, useSettings } from '@/services/queries';
 import type { WeightEntry } from '@/services/schema';
 import { activeDate } from '@/store/activeDate';
 import PhaseTimeline from './PhaseTimeline';
-import WaistCard from './WaistCard';
 import WeightChart from './WeightChart';
 import WeightForm from './WeightForm';
 import WeightHero from './WeightHero';
@@ -66,18 +65,11 @@ const WeightView: Component = () => {
                   <WeightChart settings={s} weights={list()} />
                 </Card>
               </Section>
-              <div class="grid gap-5">
-                <Section title={t('weight.phasesTitle')}>
-                  <Card>
-                    <PhaseTimeline settings={s} date={activeDate()} />
-                  </Card>
-                </Section>
-                <Section title={t('weight.waistTitle')}>
-                  <Card>
-                    <WaistCard weights={list()} />
-                  </Card>
-                </Section>
-              </div>
+              <Section title={t('weight.phasesTitle')}>
+                <Card>
+                  <PhaseTimeline settings={s} date={activeDate()} />
+                </Card>
+              </Section>
               <Section title={t('weight.historyTitle')} class="lg:col-span-3">
                 <Show when={list().length} fallback={<Card><EmptyState text={t('weight.empty')} art="/brand/empty-weight.svg" /></Card>}>
                   <WeightHistory weights={list()} onEdit={(entry) => setSheet({ entry })} />
@@ -90,7 +82,7 @@ const WeightView: Component = () => {
 
       <BottomSheet open={!!sheet()} title={sheet()?.entry ? t('weight.editTitle') : t('weight.formTitle')} onClose={() => setSheet(null)}>
         <Show when={sheet()} keyed>
-          {(s) => <WeightForm entry={s.entry} date={activeDate()} onDone={() => setSheet(null)} />}
+          {(s) => <WeightForm entry={s.entry} onDone={() => setSheet(null)} />}
         </Show>
       </BottomSheet>
     </>

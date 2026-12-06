@@ -125,3 +125,8 @@ dialog.sheet[open]::backdrop {
 [data-theme='dark'] .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9); }
 [data-theme='dark'] .leaflet-control-attribution { background: rgb(18 33 47 / 0.8); color: var(--text-muted); }
 [data-theme='dark'] .leaflet-control-attribution a { color: var(--text); }
+
+/* Legibility layer for text over photos: transparent at the top, near-black at the bottom. */
+@utility scrim {
+  background-image: linear-gradient(to bottom, rgb(7 15 24 / 0) 0%, rgb(7 15 24 / 0.35) 45%, rgb(7 15 24 / 0.92) 100%);
+}

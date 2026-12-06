@@ -1,5 +1,5 @@
 import { For, type Component } from 'solid-js';
-import { CalendarDays, ChevronLeft, ChevronRight } from 'lucide-solid';
+import { CalendarDays, Check, ChevronLeft, ChevronRight } from 'lucide-solid';
 
 import IconButton from '@/components/atoms/IconButton';
 import { t } from '@/i18n';
@@ -66,11 +66,16 @@ const WeekStrip: Component<Props> = (props) => {
               >
                 <span class={`text-[11px] font-semibold uppercase ${selected() ? '' : 'text-muted'}`}>{formatDate(iso, { weekday: 'short' })}</span>
                 <span class={`tabular text-lg leading-none font-bold ${!selected() && iso === today() ? 'text-primary' : ''}`}>{formatDate(iso, { day: 'numeric' })}</span>
-                {/* Progress dot: full when everything planned is done, faint when partly done. */}
-                <span
-                  aria-hidden="true"
-                  class={`mt-1 size-1.5 rounded-full ${p() === null || p() === 0 ? 'bg-transparent' : p() === 1 ? 'bg-chart-actual' : 'bg-chart-actual/40'}`}
-                />
+                {/* Everything planned done: a check in a ring. Partly done: a faint dot. */}
+                <span aria-hidden="true" class="mt-1 grid h-4 place-items-center">
+                  {p() === 1 ? (
+                    <span class="grid size-4 place-items-center rounded-full ring-[1.5px] ring-chart-actual">
+                      <Check size={10} stroke-width={3.5} class="text-chart-actual" />
+                    </span>
+                  ) : (
+                    <span class={`size-1.5 rounded-full ${p() ? 'bg-chart-actual/50' : 'bg-transparent'}`} />
+                  )}
+                </span>
               </button>
             );
           }}

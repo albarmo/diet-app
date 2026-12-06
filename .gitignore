@@ -21,6 +21,7 @@ app.config.timestamp_*.js
 .settings/
 
 # Temp
+/tmp
 gitignore
 
 # System Files

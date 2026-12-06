@@ -15,6 +15,8 @@ import { localeOf } from './paths';
 
 // Register each feature's dictionary under its own namespace: t('weight.title'), t('food.add').
 export const locale = localeOf(window.location.pathname);
+// Screen readers pick their voice from this; index.html ships "en".
+document.documentElement.lang = locale;
 const dictionary = flatten(locale === 'id'
   ? { common: commonId, today: todayId, weight: weightId, food: foodId, workout: workoutId, settings: settingsId }
   : { common: commonEn, today: todayEn, weight: weightEn, food: foodEn, workout: workoutEn, settings: settingsEn });

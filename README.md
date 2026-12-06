@@ -22,11 +22,11 @@ pnpm dev                     # http://localhost:3000
 ## Folder structure
 
 ```
-public/                 static files (favicon, brand/ illustrations — see docs/ASSETS.md)
+public/                 static files (favicon, brand/ illustrations, media/ photos & loops — see docs/ASSETS.md)
 src/
   index.tsx, App.tsx    entry point, QueryClientProvider
   index.css             Tailwind entry, sheet and motion styles
-  styles/tokens.css     design tokens for light & dark: Sky Blue, Cloud White, one Scarlet accent
+  styles/tokens.css     design tokens for dark (default) & light: Navy, Sky Blue, one Scarlet accent
   components/           shared UI, organised by atomic design
     atoms/              Button, IconButton, Input, Select, ProgressBar, Badge, Card, Logo, RhythmLines
     molecules/          FormField, DateSelector, EntryRow, MetricCard, EmptyState, PageHeader, ThemeToggle, LanguageSwitch

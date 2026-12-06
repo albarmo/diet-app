@@ -9,7 +9,7 @@ import devtools from 'solid-devtools/vite';
 
 /**
  * Emits dist/sw.js from src/pwa/sw.js with the list of files to precache (every bundle output plus
- * public/, minus the social preview image) and a version derived from that list and the worker code,
+ * public/, minus the social preview image and videos) and a version derived from that list and the worker code,
  * so any change gets a fresh cache. Build only: in dev no service worker is registered.
  */
 const serviceWorker = (): Plugin => ({
@@ -18,7 +18,8 @@ const serviceWorker = (): Plugin => ({
   enforce: 'post', // after Vite's HTML plugin, so index.html is in the bundle
   generateBundle(_, bundle) {
     const publicFiles = readdirSync('public', { recursive: true, withFileTypes: true })
-      .filter((f) => f.isFile() && f.name !== 'og-image.png')
+      // Videos stay out: they are large and Safari plays them through range requests the cache can't answer.
+      .filter((f) => f.isFile() && f.name !== 'og-image.png' && !/\.(mp4|webm)$/.test(f.name))
       .map((f) => `${f.parentPath.replace(/^public/, '')}/${f.name}`);
     const files = [...Object.keys(bundle).map((f) => `/${f}`), ...publicFiles].sort();
     const template = readFileSync('src/pwa/sw.js', 'utf8');

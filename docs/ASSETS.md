@@ -54,3 +54,93 @@ Every SVG below already exists as a **simple placeholder**, so the app works tod
 
 **14 · Empty states (`empty-food.svg`, `empty-weight.svg`, `empty-workout.svg`, `empty-generic.svg`)**
 > Four tiny, quiet spot illustrations, 160×120, transparent background, Slate #64748B outlines with white and #EEF4F9 fills and one small Sky Blue accent. An empty bowl; a simple bathroom-scale shape with no numbers; a resting running shoe; a blank notebook page. Friendly, never scolding. Each sits on a soft #EEF4F9 ground ellipse.
+
+---
+
+## Photos & video (`public/media/`)
+
+The dark, photo-led screens (session cards, the strength workout intro and player) load these files by path. **None exist yet:** every slot falls back to a navy gradient with the stride lines, so the app works without them. Drop a file at its path and it shows up; no code changes. Paths come from `src/lib/media.ts`. **Ready-made Codex prompt for the 16 photos:** [`docs/codex-image-prompt.md`](codex-image-prompt.md).
+
+**Visual direction:** a dark navy studio (`#0F2236` backdrop, falling off to near-black `#070F18` at the edges) with soft, directional light from one side. One recurring coach, the character in the face reference below, in modest sportswear in navy, grey or white (a T-shirt or long sleeves, track pants or shorts to the knee). **One** small Scarlet `#EB2F33` accent per frame: a wristband, shoelaces or a towel. Calm, capable, focused on the movement.
+
+**Rules for every photo and loop**
+
+- **Every photo or loop with a person uses the face reference** (next section). No other people, no crowds.
+- Never: logos, text or brand marks (including on clothing and shoes), before/after or body comparisons, close-ups of bellies/waists, scales, measuring tapes, sweaty "punishment" imagery, gyms full of machines. The moves need no equipment, so neither does the photo (a mat is fine).
+- The bottom ~40% sits under a dark scrim with white text on it: keep faces and the key part of the move in the **upper 60%**, and the bottom calm.
+- Full body in frame for exercises, with some floor visible. Shot straight on or at a slight angle, camera at hip height.
+- Photos are decorative (`alt=""`): the screen already names the move, so a photo must never be the only place a detail lives.
+- Loops are silent, start and end on the same frame so they repeat without a jump, and show **one clean rep** at a steady tempo. The still photo is the loop's first frame (it is the poster, the offline view and the reduced-motion view).
+
+### Face reference (every image with a person)
+
+**Reference:** `docs/reference/albar-character.png` (kept out of `public/` on purpose: anything there is published with the app and downloaded by the offline cache). Every image or loop that shows a person (15–17 and all 13 exercises, so 16 photos and 13 loops) must show this same person.
+
+- Pass the file as the **face / character reference** in the generator (image prompt, "character reference", face swap or IP-Adapter, whatever the tool offers), not only as a text description, and keep it on for every image in the set.
+- Keep the face as it is: an Indonesian man in his 30s with short black hair and a fringe falling over the forehead, dark-brown eyes, a light moustache and goatee stubble, and a calm, neutral expression. Don't beautify, slim, age or change the skin tone.
+- Only the face and hair come from the reference. Pose, outfit, light and background follow the prompt: drop the grey backdrop and the plain black T-shirt from the source photo.
+- The same face, hair and outfit across the whole set, so it reads as one coach. For the hero shots the face may be a little larger in frame; in the exercise shots full body comes first, with the face recognisable but not a close-up.
+- Check every result side by side with the reference before saving. Redo it if the face drifts (different jaw, hair or age), the hands or limbs are malformed, or the result looks like a different person.
+- Add this sentence to every people prompt: *"Use the attached reference image for the face and hair; same person in every image."*
+
+### Checklist
+
+| # | File | Size / format | Limit | Used in |
+|---|------|---------------|-------|---------|
+| 15 | `public/media/heroes/strength.webp` | 1080×1350 (4:5) WebP | ≤ 180 KB | Strength session card, workout intro, finish screen |
+| 16 | `public/media/heroes/walk.webp` | 1080×1350 WebP | ≤ 180 KB | Brisk walk session card (also cardio/other) |
+| 17 | `public/media/heroes/run.webp` | 1080×1350 WebP | ≤ 180 KB | Run session card |
+| 18 | `public/media/exercises/<key>.webp` × 13 | 1080×1350 WebP | ≤ 120 KB each | Workout intro rows, player poster |
+| 19 | `public/media/exercises/<key>.mp4` × 13 | 720×900 H.264, no audio, 3–5 s | ≤ 1.5 MB each | Player background (Safari) |
+| 20 | `public/media/exercises/<key>.webm` × 13 | 720×900 VP9, no audio, 3–5 s | ≤ 1.5 MB each | Player background (Chrome, Firefox, Android) |
+
+In total: 16 photos and 13 loops (26 video files). Videos are left out of the offline precache on purpose (`vite.config.ts`, `src/pwa/sw.js`); photos are cached.
+
+### Prompts — heroes
+
+Shared prefix for 15–17: *"Editorial fitness photograph, dark navy studio backdrop #0F2236 fading to near-black, soft side light, 4:5 portrait, the man from the attached face reference (same face and hair) in modest navy or grey sportswear, one small scarlet #EB2F33 accent, no logos or text, subject in the upper 60% of the frame, calm empty space at the bottom."*
+
+| # | File | Prompt (after the prefix) |
+|---|------|---------------------------|
+| 15 | `heroes/strength.webp` | The coach holding a steady low squat on a dark mat, arms forward, looking ahead, quietly determined. |
+| 16 | `heroes/walk.webp` | The coach mid-stride in a brisk walk, arms swinging naturally, shot from a slight front angle; a hint of a dark path under his feet. |
+| 17 | `heroes/run.webp` | The coach jogging at an easy pace, both feet near the ground, relaxed shoulders, motion in the arms. |
+
+### Prompts — exercises
+
+Use the same prefix plus: *"full body in frame, plain dark floor or a dark mat, same person (from the face reference), outfit and light across the whole set"* so the 13 files read as one series. Every move shows the same coach. For the loop, describe one rep from the start position back to the start position.
+
+| Key (file name) | Move (ID) | Still = start position | Loop (one rep) |
+|-----------------|-----------|------------------------|----------------|
+| `pushup` | Push up | High plank on hands, body in a straight line (knees down is fine) | Lower the chest to just above the floor, press back up |
+| `situp` | Sit up | Lying on the back, knees bent, feet flat, hands lightly at the temples | Curl up to sitting, lower back down with control |
+| `squat` | Squat | Standing, feet shoulder-width, arms relaxed | Sit back to thighs near parallel with arms forward, stand up |
+| `glute_bridge` | Glute bridge | Lying on the back, knees bent, arms by the sides | Lift the hips to a straight line from knees to shoulders, lower |
+| `plank` | Plank | Forearm plank, side view, straight line head to heels | Hold still with steady breathing; only a slow breath moves (a 4 s held loop) |
+| `lunge` | Lunge | Standing tall, hands on hips | Step forward, lower until both knees are about 90°, push back to standing |
+| `superman` | Superman | Lying face down, arms stretched forward | Lift arms, chest and legs a little off the floor, hold a beat, lower |
+| `mountain_climber` | Mountain climber | High plank | Drive the right knee then the left knee toward the chest at an easy pace |
+| `march` | Jalan di tempat | Standing tall, arms relaxed | March on the spot, knees to hip height, arms swinging (2 steps) |
+| `arm_circles` | Putar lengan | Standing, arms out to the sides at shoulder height | One full slow circle forward with both arms |
+| `hip_circles` | Putar pinggul | Standing, feet hip-width, hands on hips | One slow full circle of the hips |
+| `hamstring_stretch` | Peregangan paha belakang | Standing, one heel forward on the floor, toes up, hands on the thigh | Hinge forward gently into the stretch, breathe, return (slow) |
+| `chest_stretch` | Peregangan dada | Standing, hands clasped behind the back | Open the chest and lift the hands slightly, breathe, release (slow) |
+
+### Producing the files
+
+```bash
+# Photo: resize to 1080×1350 (crop to 4:5 first) and compress to WebP.
+cwebp -q 78 -resize 1080 1350 in.jpg -o public/media/exercises/squat.webp
+
+# Loop: trim to one rep, scale, drop audio. H.264 for Safari…
+ffmpeg -i in.mov -ss 0 -t 4 -vf "scale=720:900:force_original_aspect_ratio=increase,crop=720:900,fps=30" -an \
+  -c:v libx264 -profile:v main -pix_fmt yuv420p -crf 26 -movflags +faststart public/media/exercises/squat.mp4
+# …and VP9 for everyone else.
+ffmpeg -i in.mov -ss 0 -t 4 -vf "scale=720:900:force_original_aspect_ratio=increase,crop=720:900,fps=30" -an \
+  -c:v libvpx-vp9 -b:v 0 -crf 36 -row-mt 1 public/media/exercises/squat.webm
+
+# Poster = the loop's first frame, so the still and the video line up.
+ffmpeg -i public/media/exercises/squat.mp4 -frames:v 1 -q:v 2 first.png && cwebp -q 78 first.png -o public/media/exercises/squat.webp
+```
+
+Check every file on the dark theme in the app: the title must stay readable over the bottom of the photo, and a loop must not jump when it repeats. Keep each file under its limit; raise `-crf` (video) or lower `-q` (photo) if it is too big.
