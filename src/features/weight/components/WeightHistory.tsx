@@ -12,7 +12,7 @@ const WeightHistory: Component<{ weights: WeightEntry[]; onEdit: (entry: WeightE
   const newestFirst = () => props.weights.map((w, i) => ({ w, prev: props.weights[i - 1] })).reverse();
 
   return (
-    <ul class="divide-y divide-border">
+    <ul class="divide-y divide-border overflow-hidden rounded-2xl bg-surface ring-1 ring-border">
       <For each={newestFirst()}>
         {({ w, prev }) => {
           const diff = prev ? w.kg - prev.kg : null;

@@ -7,7 +7,7 @@ import { t } from '@/i18n';
 type Props = { title: JSX.Element; meta?: JSX.Element; value: JSX.Element; onEdit: () => void; onDelete: () => void };
 
 const EntryRow: Component<Props> = (props) => (
-  <li class="flex items-center gap-2 py-2">
+  <li class="flex min-h-14 items-center gap-1 py-1.5 pr-1 pl-4">
     <div class="min-w-0 flex-1">
       <p class="truncate font-medium">{props.title}</p>
       <Show when={props.meta}>

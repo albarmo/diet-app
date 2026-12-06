@@ -6,9 +6,11 @@ import Button from '@/components/atoms/Button';
 import Card from '@/components/atoms/Card';
 import EmptyState from '@/components/molecules/EmptyState';
 import PageHeader from '@/components/molecules/PageHeader';
+import Section from '@/components/molecules/Section';
 import BottomSheet from '@/components/organisms/BottomSheet';
 import { t } from '@/i18n';
-import { formatDate, num } from '@/lib/format';
+import { dayStatus, lastWeek } from '@/lib/calc';
+import { today } from '@/lib/dates';
 import { useEntries, useSettings } from '@/services/queries';
 import type { WeightEntry } from '@/services/schema';
 import { activeDate } from '@/store/activeDate';
@@ -16,6 +18,7 @@ import PhaseTimeline from './PhaseTimeline';
 import WaistCard from './WaistCard';
 import WeightChart from './WeightChart';
 import WeightForm from './WeightForm';
+import WeightHero from './WeightHero';
 import WeightHistory from './WeightHistory';
 
 const WeightView: Component = () => {
@@ -32,56 +35,56 @@ const WeightView: Component = () => {
   });
 
   const list = () => weights.data ?? [];
-  const latest = () => list().at(-1);
+  // Where the plan is today: "Week 3 of 40", before the start, or maintenance.
+  const status = () => {
+    const s = settings.data;
+    if (!s) return undefined;
+    const d = dayStatus(s, today());
+    return d.status === 'active' ? t('common.weekOf', { n: d.week, total: lastWeek(s) }) : d.status === 'before' ? t('common.beforeStart') : t('common.maintenance');
+  };
 
   return (
     <>
       <PageHeader
         title={t('weight.title')}
+        eyebrow={status()}
         action={
-          <Button onClick={() => setSheet({})}>
+          <Button class="rounded-full px-4" onClick={() => setSheet({})}>
             <Plus size={18} aria-hidden="true" />
             {t('weight.add')}
           </Button>
         }
-      >
-        <Show when={latest()} keyed>
-          {(w) => (
-            <>
-              <p class="tabular mt-3 font-display text-[64px] leading-none lg:text-[88px]">
-                {num(w.kg, 1)}
-                <span class="ml-1 font-sans text-xl font-bold normal-case text-muted">kg</span>
-              </p>
-              <p class="mt-2 text-sm text-muted">{t('weight.last', { date: formatDate(w.date) })}</p>
-            </>
-          )}
-        </Show>
-      </PageHeader>
+      />
 
       <Show when={settings.data} keyed>
         {(s) => (
-          <div class="grid gap-4 lg:grid-cols-3">
-            <Card class="lg:col-span-2">
-              <h2 class="mb-3 font-display text-2xl leading-none">{t('weight.chartTitle')}</h2>
-              <WeightChart settings={s} weights={list()} />
-            </Card>
-            <div class="flex flex-col gap-4">
-              <Card>
-                <h2 class="mb-4 font-display text-2xl leading-none">{t('weight.phasesTitle')}</h2>
-                <PhaseTimeline settings={s} date={activeDate()} />
-              </Card>
-              <Card>
-                <h2 class="mb-3 font-display text-2xl leading-none">{t('weight.waistTitle')}</h2>
-                <WaistCard weights={list()} />
-              </Card>
+          <>
+            <WeightHero settings={s} latest={list().at(-1)} />
+            <div class="grid gap-5 lg:grid-cols-3 lg:items-start">
+              <Section title={t('weight.chartTitle')} class="lg:col-span-2">
+                <Card>
+                  <WeightChart settings={s} weights={list()} />
+                </Card>
+              </Section>
+              <div class="grid gap-5">
+                <Section title={t('weight.phasesTitle')}>
+                  <Card>
+                    <PhaseTimeline settings={s} date={activeDate()} />
+                  </Card>
+                </Section>
+                <Section title={t('weight.waistTitle')}>
+                  <Card>
+                    <WaistCard weights={list()} />
+                  </Card>
+                </Section>
+              </div>
+              <Section title={t('weight.historyTitle')} class="lg:col-span-3">
+                <Show when={list().length} fallback={<Card><EmptyState text={t('weight.empty')} art="/brand/empty-weight.svg" /></Card>}>
+                  <WeightHistory weights={list()} onEdit={(entry) => setSheet({ entry })} />
+                </Show>
+              </Section>
             </div>
-            <Card class="lg:col-span-3">
-              <h2 class="mb-2 font-display text-2xl leading-none">{t('weight.historyTitle')}</h2>
-              <Show when={list().length} fallback={<EmptyState text={t('weight.empty')} art="/brand/empty-weight.svg" />}>
-                <WeightHistory weights={list()} onEdit={(entry) => setSheet({ entry })} />
-              </Show>
-            </Card>
-          </div>
+          </>
         )}
       </Show>
 

@@ -1,7 +1,12 @@
 export default {
   title: "Weight",
   add: "Log",
-  last: "Last logged {{date}}",
+  latestOn: "Latest · {{date}}",
+  startWeight: "Start weight",
+  sinceStart: "Since start",
+  toGoal: "To {{goal}} kg",
+  weekTarget: "Week target",
+  progressLabel: "{{lost}} of {{total}} kg lost",
   empty: "No weigh-ins yet. Log your first weight to start the journey line.",
   chartTitle: "Weight journey",
   range: "Chart range",

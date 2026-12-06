@@ -1,6 +1,5 @@
 export default {
   title: "Workout",
-  weekTitle: "Sessions this week",
   activities: "Activities",
   record: "Record activity",
   noActivities: "No recorded activities yet. Record a walk or run with GPS to see the route here.",

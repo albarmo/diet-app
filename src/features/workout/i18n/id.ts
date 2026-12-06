@@ -2,7 +2,6 @@ import type en from './en';
 
 export default {
   title: "Olahraga",
-  weekTitle: "Sesi minggu ini",
   activities: "Aktivitas",
   record: "Rekam aktivitas",
   noActivities: "Belum ada aktivitas terekam. Rekam jalan atau lari dengan GPS untuk melihat rutenya di sini.",

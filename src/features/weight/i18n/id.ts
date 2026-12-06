@@ -3,7 +3,12 @@ import type en from './en';
 export default {
   title: "Berat",
   add: "Catat",
-  last: "Terakhir dicatat {{date}}",
+  latestOn: "Terakhir · {{date}}",
+  startWeight: "Berat awal",
+  sinceStart: "Sejak awal",
+  toGoal: "Ke {{goal}} kg",
+  weekTarget: "Target minggu",
+  progressLabel: "Turun {{lost}} dari {{total}} kg",
   empty: "Belum ada pengukuran. Catat berat pertamamu untuk memulai garis perjalanan.",
   chartTitle: "Perjalanan berat",
   range: "Rentang grafik",

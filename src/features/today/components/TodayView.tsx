@@ -1,5 +1,7 @@
 import { createMemo, Show, type Component } from 'solid-js';
 
+import DateHeader from '@/components/molecules/DateHeader';
+import WeekStrip from '@/components/molecules/WeekStrip';
 import MealChecklist from '@/components/organisms/MealChecklist';
 import WorkoutChecklist from '@/components/organisms/WorkoutChecklist';
 import { t } from '@/i18n';
@@ -11,7 +13,6 @@ import type { Settings } from '@/services/schema';
 import { activeDate, setActiveDate } from '@/store/activeDate';
 import TodayHero from './TodayHero';
 import TodaySummary from './TodaySummary';
-import WeekStrip from './WeekStrip';
 
 const TodayView: Component = () => {
   const settings = useSettings();
@@ -42,21 +43,12 @@ const TodayView: Component = () => {
         };
         return (
           <>
-            <header class="mb-4 flex items-end justify-between gap-3">
-              <div class="min-w-0">
-                <p class="text-sm font-semibold text-muted">{formatDate(activeDate(), activeDate() === today() ? { weekday: 'long', day: 'numeric', month: 'long' } : { day: 'numeric', month: 'long' })}</p>
-                <h1 class="font-display text-4xl leading-none">{activeDate() === today() ? t('today.title') : formatDate(activeDate(), { weekday: 'long' })}</h1>
-              </div>
-              <Show when={activeDate() !== today()}>
-                <button
-                  type="button"
-                  onClick={() => setActiveDate(today())}
-                  class="min-h-11 shrink-0 rounded-full bg-surface px-4 text-sm font-semibold ring-1 ring-border transition-[scale] duration-150 ease-out active:scale-[0.96]"
-                >
-                  {t('common.today')}
-                </button>
-              </Show>
-            </header>
+            <DateHeader
+              title={activeDate() === today() ? t('today.title') : formatDate(activeDate(), { weekday: 'long' })}
+              eyebrow={formatDate(activeDate(), activeDate() === today() ? { weekday: 'long', day: 'numeric', month: 'long' } : { day: 'numeric', month: 'long' })}
+              value={activeDate()}
+              onChange={setActiveDate}
+            />
 
             <WeekStrip startDate={s.startDate} value={activeDate()} onChange={setActiveDate} progress={progress} />
             <TodayHero settings={s} date={activeDate()} workouts={workouts.data ?? []} onViewFirstDay={() => setActiveDate(s.startDate)} />
