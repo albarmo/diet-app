@@ -1,14 +1,13 @@
 import { createSignal, Show, type Component } from 'solid-js';
 
-import type { Loop } from '@/lib/media';
 import RhythmLines from './RhythmLines';
 
-type Props = { src: string; loop?: Loop; class?: string };
+type Props = { src: string; loop?: string; class?: string };
 
 const reduce = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /**
- * Decorative photo (or silent looping video with the photo as poster), always aria-hidden.
+ * Decorative photo, optionally with an animated GIF loop drawn over it once loaded; always aria-hidden.
  * Until the file exists it shows a dark gradient with the brand lines, never a broken image.
  * `class` replaces the default `relative`, so pass a position (e.g. `absolute inset-0`) with it.
  */
@@ -30,19 +29,16 @@ const Photo: Component<Props> = (props) => {
           class={`absolute inset-0 size-full object-cover transition-opacity duration-300 ease-out ${loaded() ? 'opacity-100' : 'opacity-0'}`}
         />
       </Show>
-      {/* Reduced motion: the still photo only. A video stays invisible until it has a frame, so a missing file never covers the photo. */}
+      {/* Reduced motion: the still photo only. The loop stays invisible until it loads, so a missing file never covers the photo. */}
       <Show when={props.loop && !reduce()}>
-        <video
-          autoplay
-          muted
-          loop
-          playsinline
-          onLoadedData={() => setPlaying(true)}
+        <img
+          src={props.loop}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          onLoad={() => setPlaying(true)}
           class={`absolute inset-0 size-full object-cover transition-opacity duration-300 ease-out ${playing() ? 'opacity-100' : 'opacity-0'}`}
-        >
-          <source src={props.loop!.webm} type="video/webm" />
-          <source src={props.loop!.mp4} type="video/mp4" />
-        </video>
+        />
       </Show>
     </div>
   );

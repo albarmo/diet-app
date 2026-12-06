@@ -10,7 +10,7 @@ import { t, tk } from '@/i18n';
 import { today } from '@/lib/dates';
 import { SECTIONS, sessionSteps, type Step } from '@/lib/exercises';
 import { clock } from '@/lib/geo';
-import { exerciseLoop, exercisePhoto, heroPhoto } from '@/lib/media';
+import { exerciseLoop, exercisePhoto, heroLoop, heroPhoto } from '@/lib/media';
 import { holdScreen, releaseScreen } from '@/lib/wakeLock';
 import { useSaveEntry } from '@/services/queries';
 import { usePhaseIndex } from './StrengthDetail';
@@ -128,7 +128,7 @@ const StrengthPlayer: Component = () => {
   return (
     <div class="fixed inset-0 overflow-hidden bg-black text-white">
       <Show when={endMs() === null ? mediaKey() : 'hero'} keyed>
-        {(key) => (key === 'hero' ? <Photo src={heroPhoto('strength')} class="absolute inset-0" /> : <Photo src={exercisePhoto(key)} loop={exerciseLoop(key)} class="absolute inset-0" />)}
+        {(key) => (key === 'hero' ? <Photo src={heroPhoto('strength')} loop={heroLoop('strength')} class="absolute inset-0" /> : <Photo src={exercisePhoto(key)} loop={exerciseLoop(key)} class="absolute inset-0" />)}
       </Show>
       <div class="absolute inset-0 bg-linear-to-b from-black/80 via-black/25 to-black/90" />
 

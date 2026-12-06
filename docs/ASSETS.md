@@ -93,10 +93,10 @@ The dark, photo-led screens (session cards, the strength workout intro and playe
 | 16 | `public/media/heroes/walk.webp` | 1080×1350 WebP | ≤ 180 KB | Brisk walk session card (also cardio/other) |
 | 17 | `public/media/heroes/run.webp` | 1080×1350 WebP | ≤ 180 KB | Run session card |
 | 18 | `public/media/exercises/<key>.webp` × 13 | 1080×1350 WebP | ≤ 120 KB each | Workout intro rows, player poster |
-| 19 | `public/media/exercises/<key>.mp4` × 13 | 720×900 H.264, no audio, 3–5 s | ≤ 1.5 MB each | Player background (Safari) |
-| 20 | `public/media/exercises/<key>.webm` × 13 | 720×900 VP9, no audio, 3–5 s | ≤ 1.5 MB each | Player background (Chrome, Firefox, Android) |
+| 19 | `public/media/exercises/<key>.gif` × 13 | 400×500 animated GIF, loops | ≤ 900 KB each | Player background over the still |
+| 20 | `public/media/heroes/<kind>.gif` × 3 | 400×500 animated GIF, loops | ≤ 900 KB each | Session cards, workout intro and player hero |
 
-In total: 16 photos and 13 loops (26 video files). Videos are left out of the offline precache on purpose (`vite.config.ts`, `src/pwa/sw.js`); photos are cached.
+In total: 16 photos and 16 GIF loops. GIFs are left out of the offline precache on purpose (`vite.config.ts`); offline, the still photo under each loop shows. Reduced motion shows only the still.
 
 ### Prompts — heroes
 

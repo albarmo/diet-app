@@ -8,7 +8,7 @@ import Section from '@/components/molecules/Section';
 import { t, tk } from '@/i18n';
 import { dayStatus } from '@/lib/calc';
 import { SECTIONS, sessionMinutes, sessionSteps, strengthRoutine, type Step } from '@/lib/exercises';
-import { exercisePhoto, heroPhoto } from '@/lib/media';
+import { exercisePhoto, heroLoop, heroPhoto } from '@/lib/media';
 import { useSettings } from '@/services/queries';
 import { activeDate } from '@/store/activeDate';
 
@@ -44,7 +44,7 @@ const StrengthDetail: Component = () => {
   return (
     <div class="min-h-dvh bg-background pb-[calc(104px+env(safe-area-inset-bottom))]">
       <div class="relative h-[58dvh] min-h-80 lg:h-[460px]">
-        <Photo src={heroPhoto('strength')} class="absolute inset-0" />
+        <Photo src={heroPhoto('strength')} loop={heroLoop('strength')} class="absolute inset-0" />
         <div class="scrim absolute inset-0" />
         <A
           href="/app/workout"

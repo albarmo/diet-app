@@ -7,7 +7,7 @@ import { t, tk } from '@/i18n';
 import type { PlanProgress } from '@/lib/calc';
 import { strengthRoutine } from '@/lib/exercises';
 import { formatDate, num } from '@/lib/format';
-import { heroPhoto } from '@/lib/media';
+import { heroLoop, heroPhoto, type HeroKind } from '@/lib/media';
 import type { WorkoutEntry } from '@/services/schema';
 
 type Props = {
@@ -29,6 +29,7 @@ const SessionCard: Component<Props> = (props) => {
   const kind = () => props.item.kind;
   const name = () => tk(`common.kinds.${kind()}`);
   const gps = () => kind() === 'walk' || kind() === 'run';
+  const hero = (): HeroKind => (kind() === 'strength' || kind() === 'run' ? kind() as HeroKind : 'walk'); // cardio/other use the walk photo
   const href = () =>
     props.recorded
       ? `/app/workout/activity/${props.recorded.id}`
@@ -48,7 +49,7 @@ const SessionCard: Component<Props> = (props) => {
 
   return (
     <article class={`relative isolate flex aspect-[4/5] max-h-[440px] flex-col overflow-hidden rounded-3xl text-white ${props.class ?? ''}`}>
-      <Photo src={heroPhoto(kind() === 'strength' ? 'strength' : kind() === 'run' ? 'run' : 'walk')} class="absolute inset-0 -z-10" />
+      <Photo src={heroPhoto(hero())} loop={heroLoop(hero())} class="absolute inset-0 -z-10" />
       <div class="scrim absolute inset-0 -z-10" />
 
       <div class="flex items-start justify-between gap-2 p-4">
