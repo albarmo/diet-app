@@ -20,7 +20,7 @@ const MealGroup: Component<Props> = (props) => {
   return (
     <Card class="py-4">
       <div class="flex items-center gap-2">
-        <h2 class="min-w-0 flex-1 font-display text-lg font-bold">{label()}</h2>
+        <h2 class="min-w-0 flex-1 font-display text-2xl leading-none">{label()}</h2>
         <Show when={props.entries.length}>
           <span class="tabular text-sm text-muted">
             {num(sub().kcal)} {t('common.kcal')} · {num(sub().proteinG, sub().proteinG % 1 ? 1 : 0)} {t('common.g')}

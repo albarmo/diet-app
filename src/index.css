@@ -13,6 +13,23 @@ body {
   outline-offset: 2px;
 }
 
+/* Condensed sport-editorial display type. Anton ships one weight: never synthesise bold. */
+.font-display {
+  text-transform: uppercase;
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: 0.005em;
+}
+
+/* Soft cloud bank: fallback (and base layer) for the sky photo. */
+@utility clouds {
+  background-image:
+    radial-gradient(60% 40% at 15% 100%, rgb(255 255 255 / 0.95), transparent 70%),
+    radial-gradient(45% 35% at 55% 105%, rgb(255 255 255 / 0.9), transparent 70%),
+    radial-gradient(50% 40% at 95% 95%, rgb(255 255 255 / 0.85), transparent 70%),
+    radial-gradient(30% 18% at 80% 30%, rgb(255 255 255 / 0.35), transparent 70%);
+}
+
 @utility tabular {
   font-variant-numeric: tabular-nums lining-nums;
 }
@@ -37,7 +54,7 @@ dialog.sheet[open] {
   animation: sheet-in 260ms var(--ease-out);
 }
 dialog.sheet::backdrop {
-  background: rgb(21 29 24 / 0.5);
+  background: rgb(15 34 54 / 0.5);
   animation: fade-in 200ms ease-out;
 }
 @keyframes sheet-in {
@@ -57,9 +74,6 @@ dialog.sheet::backdrop {
 .draw path:nth-child(3) { animation-delay: 300ms; }
 @keyframes draw {
   to { stroke-dashoffset: 0; }
-}
-@keyframes float {
-  50% { translate: 0 -8px; }
 }
 
 /* Scroll reveal: lib/motion.ts `reveal` sets data-in when the element enters the viewport. */

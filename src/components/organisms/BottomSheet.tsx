@@ -27,7 +27,7 @@ const BottomSheet: Component<Props> = (props) => {
       onClick={(e) => e.target === dialog && dialog.close()}
     >
       <div class="flex items-center justify-between border-b border-border px-5 py-3">
-        <h2 id={titleId} class="font-display text-lg font-bold">{props.title}</h2>
+        <h2 id={titleId} class="font-display text-2xl leading-none">{props.title}</h2>
         <IconButton label={t('common.close')} onClick={() => dialog.close()}>
           <X size={20} />
         </IconButton>

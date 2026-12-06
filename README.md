@@ -2,7 +2,7 @@
 
 **Small steps. Steady progress.** A personal, local-first diet and activity journal built on the Solid + Vite starter: a landing page for the 40-week program (100 → 75 kg) and a five-page tracker (Today, Weight, Food, Workout, Settings). No account, no server: data lives in this browser's `localStorage`, with JSON backup/restore.
 
-Stack: [SolidJS](https://www.solidjs.com/), [Vite](https://vite.dev/), Tailwind CSS v4, `@solidjs/router`, `@solid-primitives/i18n`, [TanStack Query](https://tanstack.com/query) (`@tanstack/solid-query`), [TanStack Form](https://tanstack.com/form) (`@tanstack/solid-form`) + [Zod](https://zod.dev), [Lenis](https://lenis.dev/) smooth scroll, `lucide-solid` icons, self-hosted Inter + Manrope. The weight chart is a small hand-written SVG (Recharts and React Hook Form are React-only).
+Stack: [SolidJS](https://www.solidjs.com/), [Vite](https://vite.dev/), Tailwind CSS v4, `@solidjs/router`, `@solid-primitives/i18n`, [TanStack Query](https://tanstack.com/query) (`@tanstack/solid-query`), [TanStack Form](https://tanstack.com/form) (`@tanstack/solid-form`) + [Zod](https://zod.dev), [Lenis](https://lenis.dev/) smooth scroll, `lucide-solid` icons, self-hosted Inter + Anton (condensed display). The weight chart is a small hand-written SVG (Recharts and React Hook Form are React-only).
 
 ## Getting started
 
@@ -26,7 +26,7 @@ public/                 static files (favicon, brand/ illustrations — see docs
 src/
   index.tsx, App.tsx    entry point, QueryClientProvider, Lenis
   index.css             Tailwind entry, sheet/reveal/motion styles
-  styles/tokens.css     RITME design tokens (brand doc §6) for light & dark
+  styles/tokens.css     design tokens for light & dark: Sky Blue, Cloud White, one Scarlet accent
   components/           shared UI, organised by atomic design
     atoms/              Button, IconButton, Input, Select, ProgressBar, Badge, Card, Logo, RhythmLines
     molecules/          FormField, DateSelector, EntryRow, MetricCard, EmptyState, PageHeader, ThemeToggle, LanguageSwitch

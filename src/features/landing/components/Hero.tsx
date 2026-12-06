@@ -1,19 +1,21 @@
 import { onMount, type Component } from 'solid-js';
 import { A } from '@solidjs/router';
-import { ArrowRight } from 'lucide-solid';
+import { ArrowUpRight } from 'lucide-solid';
 
 import Badge from '@/components/atoms/Badge';
 import { buttonClass } from '@/components/atoms/Button';
-import RhythmLines from '@/components/atoms/RhythmLines';
 import { t } from '@/i18n';
 import { goalKg, lastWeek } from '@/lib/calc';
 import { num } from '@/lib/format';
 import { scrollProgress } from '@/lib/motion';
 import type { Settings } from '@/services/schema';
 
+// Missing generated assets (docs/ASSETS.md) fall back to the sky colour + CSS clouds.
+const dropOnError = (e: Event) => (e.currentTarget as HTMLElement).remove();
+
 const Hero: Component<{ settings: Settings }> = (props) => {
   let section!: HTMLElement;
-  // --p (0..1) drives a light parallax as the hero scrolls away.
+  // --p (0..1) drives the parallax as the hero scrolls away: sky drifts down, athlete rises.
   onMount(() => scrollProgress(section, (p) => section.style.setProperty('--p', p.toFixed(3))));
 
   const stats = () => [
@@ -23,51 +25,57 @@ const Hero: Component<{ settings: Settings }> = (props) => {
   ];
 
   return (
-    <section ref={section} class="relative mx-auto grid max-w-6xl gap-12 px-4 pt-10 pb-16 sm:px-6 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:pt-20 lg:pb-28">
-      <div class="relative z-10 min-w-0" style={{ translate: '0 calc(var(--p, 0) * -48px)' }}>
-        <Badge tone="outline">{t('landing.eyebrow')}</Badge>
-        <h1 class="mt-6 font-display text-[clamp(2.75rem,9vw,6.75rem)] leading-[0.95] font-extrabold tracking-[-0.04em]">
+    <section ref={section} class="relative isolate overflow-hidden bg-sky text-white">
+      <div aria-hidden="true" class="clouds absolute inset-0 -z-10" />
+      <img
+        src="/brand/hero-sky.jpg"
+        alt=""
+        aria-hidden="true"
+        onError={dropOnError}
+        class="absolute inset-0 -z-10 size-full scale-110 object-cover"
+        style={{ translate: '0 calc(var(--p, 0) * 80px)' }}
+      />
+
+      <div class="relative mx-auto min-h-[calc(100dvh-60px)] max-w-6xl px-4 pt-10 pb-12 sm:px-6 lg:pt-14">
+        <Badge tone="accent">{t('landing.eyebrow')}</Badge>
+        <h1 class="mt-4 font-display text-[clamp(5.5rem,24vw,15rem)] leading-[0.82]">
           <span class="block">{t('landing.title')}</span>
-          <span class="mt-3 inline-block max-w-full -rotate-2 rounded-lg border-2 border-pop bg-lime px-3 pb-1 text-on-lime shadow-pop">
+          <span class="block">
             {t('landing.titleAccent')}
+            <span class="text-scarlet">.</span>
           </span>
         </h1>
-        <p class="mt-8 max-w-xl text-lg text-muted">
-          {t('landing.lead', { start: num(props.settings.startKg), goal: num(goalKg(props.settings)) })}
-        </p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <A href="/app" class={buttonClass('pop', 'px-6 text-base')}>
-            {t('common.openApp')}
-            <ArrowRight size={18} aria-hidden="true" />
-          </A>
-          <a href="#program" class={buttonClass('secondary', 'px-6 text-base')}>{t('landing.ctaProgram')}</a>
+
+        {/* The cutout overlaps the headline, like a cover shot; text below stays above it. */}
+        <img
+          src="/brand/hero-athlete.png"
+          alt={t('landing.heroArt')}
+          onError={dropOnError}
+          class="pointer-events-none absolute right-[-12%] bottom-0 z-10 h-[62%] w-auto max-w-none object-contain sm:right-0 lg:right-[2%] lg:h-[88%]"
+          style={{ translate: '0 calc(var(--p, 0) * -60px)' }}
+        />
+
+        <div class="relative z-20 mt-8 max-w-md">
+          <span aria-hidden="true" class="block h-1 w-14 bg-scarlet" />
+          <p class="mt-4 text-xl leading-snug font-bold sm:text-2xl">{t('landing.subline')}</p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <A href="/app" class={buttonClass('primary', 'px-6')}>
+              {t('common.openApp')}
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </A>
+            <a href="#program" class={buttonClass('light', 'px-6')}>{t('landing.ctaProgram')}</a>
+          </div>
         </div>
-        <dl class="mt-10 flex flex-wrap gap-2">
+
+        <dl class="relative z-20 mt-10 flex flex-wrap gap-2">
           {stats().map((s) => (
-            <div class="flex items-baseline gap-2 rounded-full border border-border bg-surface px-4 py-2">
+            <div class="flex items-baseline gap-2 rounded-md bg-white px-4 py-2 text-navy">
               <dt class="sr-only">{s.label}</dt>
-              <dd class="tabular font-display text-lg font-extrabold">{s.value}</dd>
-              <dd class="text-sm text-muted" aria-hidden="true">{s.label}</dd>
+              <dd class="tabular font-display text-2xl leading-none">{s.value}</dd>
+              <dd class="text-sm font-medium text-slate-600" aria-hidden="true">{s.label}</dd>
             </div>
           ))}
         </dl>
-      </div>
-
-      <div class="relative mx-auto aspect-square w-full max-w-md" aria-hidden="true">
-        <div class="absolute inset-[6%] rounded-[44%_56%_52%_48%/48%_44%_56%_52%] bg-surface-muted" />
-        <RhythmLines draw stroke={9} class="absolute inset-0 size-full text-forest/80 dark:text-lime/70" />
-        <img
-          src="/brand/illus-hero.svg"
-          alt=""
-          class="absolute inset-[14%] size-[72%] object-contain"
-          style={{ translate: '0 calc(var(--p, 0) * 64px)' }}
-        />
-        <span class="absolute top-[8%] left-0 rotate-[-8deg] rounded-full border-2 border-pop bg-surface px-4 py-2 font-display font-extrabold shadow-pop [animation:float_5s_ease-in-out_infinite]">
-          &lt; 2 {t('common.min')}
-        </span>
-        <span class="absolute right-0 bottom-[10%] rotate-[6deg] rounded-full border-2 border-pop bg-forest px-4 py-2 font-display font-extrabold text-lime shadow-pop [animation:float_6s_ease-in-out_1s_infinite]">
-          {num(goalKg(props.settings))} kg
-        </span>
       </div>
     </section>
   );

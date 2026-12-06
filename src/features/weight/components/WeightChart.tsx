@@ -112,14 +112,14 @@ const WeightChart: Component<{ settings: Settings; weights: WeightEntry[] }> = (
 
   return (
     <div>
-      <div role="group" aria-label={t('weight.range')} class="mb-3 inline-flex rounded-full bg-surface-muted p-1">
+      <div role="group" aria-label={t('weight.range')} class="mb-3 inline-flex rounded-md bg-surface-muted p-1">
         <For each={RANGES}>
           {(r) => (
             <button
               type="button"
               aria-pressed={range() === r}
               onClick={() => setRange(r)}
-              class={`min-h-9 rounded-full px-3 text-sm font-semibold transition ${range() === r ? 'bg-surface shadow-sm' : 'text-muted'}`}
+              class={`min-h-9 rounded-sm px-3 text-sm font-semibold transition ${range() === r ? 'bg-surface text-foreground shadow-sm' : 'text-muted'}`}
             >
               {r === 'all' ? t('weight.rangeAll') : t(r === '4' ? 'weight.range4' : 'weight.range12')}
             </button>
@@ -194,8 +194,8 @@ const WeightChart: Component<{ settings: Settings; weights: WeightEntry[] }> = (
               const bx = () => Math.min(Math.max(x(w.date) - bw / 2, PAD.l), width() - PAD.r - bw);
               return (
                 <g aria-hidden="true" class="pointer-events-none">
-                  <rect x={bx()} y={y(w.kg) - 38} width={bw} height={24} rx={12} class="fill-ink dark:fill-ivory" />
-                  <text x={bx() + bw / 2} y={y(w.kg) - 26} dy="0.32em" text-anchor="middle" class="tabular fill-ivory font-semibold dark:fill-ink">{label}</text>
+                  <rect x={bx()} y={y(w.kg) - 38} width={bw} height={24} rx={6} class="fill-navy dark:fill-cloud" />
+                  <text x={bx() + bw / 2} y={y(w.kg) - 26} dy="0.32em" text-anchor="middle" class="tabular fill-white font-semibold dark:fill-navy">{label}</text>
                 </g>
               );
             }}

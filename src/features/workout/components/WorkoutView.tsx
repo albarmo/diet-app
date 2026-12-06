@@ -62,12 +62,12 @@ const WorkoutView: Component = () => {
           />
         </div>
         <Card class="lg:row-span-2">
-          <h2 class="mb-3 font-display text-xl font-bold">{t('workout.planTitle')}</h2>
+          <h2 class="mb-3 font-display text-2xl leading-none">{t('workout.planTitle')}</h2>
           <WeeklyPlan plan={plan()} onQuickLog={quickLog} busy={save.isPending} />
         </Card>
         <Card>
           <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
-            <h2 class="font-display text-xl font-bold">{t('workout.listTitle')}</h2>
+            <h2 class="font-display text-2xl leading-none">{t('workout.listTitle')}</h2>
             <Button variant="secondary" onClick={() => setSheet({})}>
               <Plus size={18} aria-hidden="true" />
               {t('workout.add')}

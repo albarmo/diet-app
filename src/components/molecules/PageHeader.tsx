@@ -6,7 +6,7 @@ const PageHeader: Component<{ title: string; eyebrow?: JSX.Element; action?: JSX
       <Show when={props.eyebrow}>
         <div class="mb-2">{props.eyebrow}</div>
       </Show>
-      <h1 class="font-display text-[28px] font-extrabold leading-tight tracking-tight lg:text-4xl">{props.title}</h1>
+      <h1 class="font-display text-4xl leading-none lg:text-6xl">{props.title}</h1>
       {props.children}
     </div>
     {props.action}

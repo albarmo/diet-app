@@ -12,7 +12,7 @@ import TargetsForm from './TargetsForm';
 
 const Section: Component<{ title: string; lead?: string; children: JSX.Element }> = (props) => (
   <Card>
-    <h2 class="font-display text-xl font-bold">{props.title}</h2>
+    <h2 class="font-display text-2xl leading-none">{props.title}</h2>
     <Show when={props.lead}>
       <p class="mt-1 text-sm text-muted">{props.lead}</p>
     </Show>

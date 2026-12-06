@@ -1,11 +1,15 @@
 /*
- * RITME design tokens (brand doc §6). Every variable in @theme becomes a Tailwind utility:
- *   --color-primary -> bg-primary, text-primary ; --radius-lg -> rounded-lg ; --shadow-pop -> shadow-pop
+ * RITME design tokens — sport-editorial palette: Sky Blue, Cloud White, one Scarlet accent.
+ * Every variable in @theme becomes a Tailwind utility (--color-primary -> bg-primary, --radius-lg -> rounded-lg).
  * Components use these semantic tokens only; values switch per [data-theme] on <html>.
+ *
+ * Accent rule: scarlet marks the one thing to do (CTA, active state, key highlight). Never decoration everywhere.
+ * Contrast: white on #2C99D6 is 3.2:1, so sky surfaces carry large/bold text only; small text sits on --sky-deep.
+ * #EB2F33 is the swatch (decorative, large); --primary is a slightly deeper scarlet so button text passes AA.
  */
 @theme {
   --font-sans: 'Inter Variable', system-ui, sans-serif;
-  --font-display: 'Manrope Variable', system-ui, sans-serif;
+  --font-display: 'Anton', 'Impact', 'Arial Narrow', system-ui, sans-serif;
 
   --color-background: var(--bg);
   --color-surface: var(--surface);
@@ -16,30 +20,28 @@
   --color-control: var(--control-border);
   --color-primary: var(--primary);
   --color-on-primary: var(--on-primary);
-  --color-lime: #d7f46b;
-  --color-on-lime: #202b24;
-  --color-forest: #173d2b;
-  --color-ivory: #f7f6ef;
-  --color-ink: #202b24;
-  --color-pop: var(--pop);
   --color-focus: var(--focus);
   --color-warning: var(--warning);
   --color-danger: var(--danger);
   --color-on-danger: var(--on-danger);
+
+  /* Brand swatches (fixed across themes). */
+  --color-sky: #2c99d6;
+  --color-sky-deep: #1a73ab;
+  --color-cloud: #f8fafc;
+  --color-scarlet: #eb2f33;
+  --color-navy: #0f2236;
+
   --color-chart-actual: var(--chart-actual);
   --color-chart-target: var(--chart-target);
   --color-chart-calories: var(--chart-calories);
   --color-chart-protein: var(--chart-protein);
   --color-chart-waist: var(--chart-waist);
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
-  --radius-xl: 28px;
-
-  /* Soft-brutalist accent: used sparingly (landing stickers, primary CTA), never on every card. */
-  --shadow-pop: 4px 4px 0 0 var(--pop);
-  --shadow-pop-lg: 8px 8px 0 0 var(--pop);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
 
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --animate-marquee: marquee 32s linear infinite;
@@ -53,46 +55,44 @@
 :root,
 [data-theme='light'] {
   color-scheme: light;
-  --bg: #f7f6ef;
+  --bg: #f8fafc;
   --surface: #ffffff;
-  --surface-muted: #e5ece1;
-  --text: #202b24;
-  --text-muted: #59665c;
-  --border: #d9ded5;
-  --control-border: #78857a;
-  --primary: #173d2b;
+  --surface-muted: #eef4f9;
+  --text: #0f2236;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+  --control-border: #64748b;
+  --primary: #d7262b;
   --on-primary: #ffffff;
-  --focus: #26734d;
-  --warning: #b45336;
-  --danger: #a32f37;
+  --focus: #1a73ab;
+  --warning: #b45309;
+  --danger: #b91c1c;
   --on-danger: #ffffff;
-  --chart-actual: #26734d;
-  --chart-target: #69746b;
-  --chart-calories: #a14f30;
-  --chart-protein: #35659a;
-  --chart-waist: #7653a3;
-  --pop: #202b24;
+  --chart-actual: #1a73ab;
+  --chart-target: #64748b;
+  --chart-calories: #1a73ab;
+  --chart-protein: #0f2236;
+  --chart-waist: #64748b;
 }
 
 [data-theme='dark'] {
   color-scheme: dark;
-  --bg: #151d18;
-  --surface: #202b24;
-  --surface-muted: #2a382e;
-  --text: #f7f6ef;
-  --text-muted: #b7c4b9;
-  --border: #3e4e43;
-  --control-border: #849688;
-  --primary: #d7f46b;
-  --on-primary: #202b24;
-  --focus: #d7f46b;
-  --warning: #f2ad89;
-  --danger: #f4a1a7;
-  --on-danger: #202b24;
-  --chart-actual: #90d6a9;
-  --chart-target: #b7c4b9;
-  --chart-calories: #f2ad89;
-  --chart-protein: #a5c9fa;
-  --chart-waist: #d4b7f5;
-  --pop: #f7f6ef;
+  --bg: #0b1622;
+  --surface: #12212f;
+  --surface-muted: #1a2c3d;
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --border: #24384b;
+  --control-border: #6b8197;
+  --primary: #f25a5d;
+  --on-primary: #0b1622;
+  --focus: #4fb0e6;
+  --warning: #fbbf77;
+  --danger: #fca5a5;
+  --on-danger: #0b1622;
+  --chart-actual: #4fb0e6;
+  --chart-target: #94a3b8;
+  --chart-calories: #4fb0e6;
+  --chart-protein: #e2e8f0;
+  --chart-waist: #94a3b8;
 }

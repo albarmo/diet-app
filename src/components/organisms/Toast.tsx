@@ -21,7 +21,7 @@ export const Toaster: Component = () => (
     <Show when={toast()} keyed>
       {(item) => (
         <p
-          class={`rounded-full px-4 py-2.5 text-sm font-semibold shadow-lg [animation:fade-in_150ms_ease-out] ${item.tone === 'error' ? 'bg-danger text-on-danger' : 'bg-ink text-ivory dark:bg-ivory dark:text-ink'}`}
+          class={`rounded-full px-4 py-2.5 text-sm font-semibold shadow-lg [animation:fade-in_150ms_ease-out] ${item.tone === 'error' ? 'bg-danger text-on-danger' : 'bg-navy text-white dark:bg-cloud dark:text-navy'}`}
         >
           {item.text}
         </p>

@@ -31,8 +31,8 @@ const AppNav: Component = () => (
             <A
               href={link.href}
               end={link.end}
-              class="flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-muted transition hover:text-foreground lg:min-h-11 lg:flex-row lg:justify-start lg:gap-3 lg:rounded-full lg:px-4 lg:text-sm"
-              activeClass="text-foreground! lg:bg-surface-muted"
+              class="flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-muted transition hover:text-foreground lg:min-h-11 lg:flex-row lg:justify-start lg:gap-3 lg:rounded-md lg:px-4 lg:text-sm"
+              activeClass="text-primary! lg:bg-surface-muted lg:shadow-[inset_3px_0_0_var(--primary)]"
             >
               <link.Icon size={22} stroke-width={1.9} aria-hidden="true" />
               {link.label()}

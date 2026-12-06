@@ -10,9 +10,9 @@ type Props = { kcal: number; proteinG: number; kcalTarget?: number; proteinTarge
 const Metric: Component<{ label: string; value: number; target?: number; unit: string; digits?: number; fill: string }> = (props) => (
   <div class="min-w-0">
     <p class="text-[11px] font-bold uppercase tracking-[0.08em] text-muted">{props.label}</p>
-    <p class="tabular mt-1 font-display text-2xl font-extrabold">
+    <p class="tabular mt-2 font-display text-4xl leading-none">
       {num(props.value, props.digits)}
-      <span class="text-base font-semibold text-muted">
+      <span class="font-sans text-base font-semibold normal-case text-muted">
         {props.target ? ` / ${num(props.target)}` : ''} {props.unit}
       </span>
     </p>

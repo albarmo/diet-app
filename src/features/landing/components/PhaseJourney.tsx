@@ -47,24 +47,24 @@ const PhaseJourney: Component<{ settings: Settings }> = (props) => {
   const phase = () => props.settings.phases[active()];
 
   return (
-    <section id="program" aria-labelledby="journey-title" class="relative bg-surface-muted/50">
+    <section id="program" aria-labelledby="journey-title" class="relative bg-background">
       <div ref={track} class="relative h-[240vh] lg:h-[300vh]">
         <div class="sticky top-0 flex min-h-dvh items-center py-20">
           <div class="mx-auto grid w-full max-w-6xl items-center gap-6 px-4 sm:px-6 lg:grid-cols-[1fr_1.2fr] lg:gap-12">
             <div class="min-w-0">
-              <Badge tone="lime">{t('landing.journeyEyebrow')}</Badge>
-              <h2 id="journey-title" class="mt-4 font-display text-[clamp(2rem,6vw,4rem)] leading-none font-extrabold tracking-[-0.03em]">
+              <Badge tone="accent">{t('landing.journeyEyebrow')}</Badge>
+              <h2 id="journey-title" class="mt-4 font-display text-[clamp(3rem,8vw,6rem)] leading-[0.88]">
                 {t('landing.journeyTitle')}
               </h2>
               <p class="mt-4 hidden max-w-md text-muted sm:block">{t('landing.journeyBody')}</p>
 
               <Show when={phase()} keyed>
                 {(p) => (
-                  <div class="mt-6 rounded-xl border-2 border-pop bg-surface p-5 shadow-pop [animation:fade-in_300ms_ease-out]" aria-live="polite">
+                  <div class="mt-6 rounded-lg border border-border bg-surface p-5 shadow-sm [animation:fade-in_300ms_ease-out]" aria-live="polite">
                     <div class="flex items-baseline gap-3">
-                      <span class="tabular font-display text-5xl font-extrabold text-focus">0{active() + 1}</span>
+                      <span class="tabular font-display text-6xl leading-none text-scarlet">0{active() + 1}</span>
                       <div>
-                        <p class="font-display text-xl font-bold">{active() < 3 ? tk(`landing.phase${active() + 1}Title`) : t('common.phase', { n: active() + 1 })}</p>
+                        <p class="font-display text-2xl leading-none">{active() < 3 ? tk(`landing.phase${active() + 1}Title`) : t('common.phase', { n: active() + 1 })}</p>
                         <p class="text-sm text-muted">
                           {t('landing.phaseWeeks', { from: phaseStartWeek(props.settings, active()) + 1, to: p.endWeek })} ·{' '}
                           {t('landing.phaseEnds', { date: formatDate(addDays(props.settings.startDate, p.endWeek * 7)) })}
@@ -89,15 +89,15 @@ const PhaseJourney: Component<{ settings: Settings }> = (props) => {
                 stroke-linecap="round"
                 stroke-dasharray={String(length() || 1)}
                 stroke-dashoffset={length() ? length() * (1 - progress()) : 1}
-                class="stroke-forest dark:stroke-lime"
+                class="stroke-sky"
               />
               <For each={stops()}>
                 {(s, i) => {
                   const lit = () => progress() >= i() / (stops().length - 1) - 0.01;
                   return (
                     <g>
-                      <circle cx={x(i())} cy={y(s.kg)} r="10" stroke-width="4" class={`transition-colors duration-300 ${lit() ? 'fill-lime stroke-pop' : 'fill-surface stroke-control'}`} />
-                      <text x={x(i())} y={y(s.kg) - 24} text-anchor="middle" class="tabular fill-foreground font-display text-[22px] font-extrabold">
+                      <circle cx={x(i())} cy={y(s.kg)} r="10" stroke-width="4" class={`transition-colors duration-300 ${lit() ? 'fill-scarlet stroke-surface' : 'fill-surface stroke-control'}`} />
+                      <text x={x(i())} y={y(s.kg) - 24} text-anchor="middle" class="tabular fill-foreground font-display text-[30px]">
                         {num(s.kg)}
                       </text>
                       <text x={x(i())} y={y(s.kg) + 34} text-anchor="middle" class="fill-muted text-[14px] font-semibold">
@@ -107,7 +107,7 @@ const PhaseJourney: Component<{ settings: Settings }> = (props) => {
                   );
                 }}
               </For>
-              <circle cx={marker().x} cy={marker().y} r="14" class="fill-lime stroke-pop" stroke-width="4" />
+              <circle cx={marker().x} cy={marker().y} r="14" class="fill-scarlet stroke-surface" stroke-width="5" />
             </svg>
           </div>
         </div>

@@ -1,8 +1,9 @@
 export default {
-  eyebrow: "Personal wellness journal",
-  title: "Small steps.",
-  titleAccent: "Steady progress.",
-  lead: "A 40-week plan from {{start}} to {{goal}} kg, logged in under two minutes a day. Your data stays on your device.",
+  eyebrow: "40-week program",
+  title: "Small",
+  titleAccent: "steps",
+  subline: "Steady progress, on the scale and off it.",
+  heroArt: "Person mid-stride in white sportswear against a blue sky",
   ctaProgram: "See the program",
   statWeeks: "weeks",
   statPhases: "phases",

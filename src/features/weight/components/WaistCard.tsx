@@ -15,9 +15,9 @@ const WaistCard: Component<{ weights: WeightEntry[] }> = (props) => {
         const diff = last.waistCm! - first.waistCm!;
         return (
           <>
-            <p class="tabular font-display text-4xl font-extrabold">
+            <p class="tabular font-display text-5xl leading-none">
               {num(last.waistCm!, last.waistCm! % 1 ? 1 : 0)}
-              <span class="ml-1 text-base font-semibold text-muted">cm</span>
+              <span class="ml-1 font-sans text-base font-semibold normal-case text-muted">cm</span>
             </p>
             <p class="mt-1 text-sm text-muted">{formatDate(last.date)}</p>
             <Show when={measured().length > 1}>

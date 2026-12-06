@@ -1,6 +1,6 @@
 /* @refresh reload */
 import '@fontsource-variable/inter';
-import '@fontsource-variable/manrope';
+import '@fontsource/anton';
 import './index.css';
 import { render } from 'solid-js/web';
 import 'solid-devtools';

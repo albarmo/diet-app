@@ -14,7 +14,7 @@ const Navbar: Component = () => (
         <Logo />
       </A>
       <nav aria-label={t('common.nav')} class="hidden items-center sm:flex">
-        <a href="#program" class="rounded-full px-3 py-2 text-sm font-semibold text-muted hover:text-foreground">{t('common.navProgram')}</a>
+        <a href="#program" class="px-3 py-2 text-sm font-semibold text-muted underline-offset-[10px] hover:text-foreground hover:underline hover:decoration-scarlet hover:decoration-2">{t('common.navProgram')}</a>
       </nav>
       <LanguageSwitch />
       <ThemeToggle />

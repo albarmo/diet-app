@@ -49,7 +49,7 @@ const TodayView: Component = () => {
     <>
       <PageHeader
         title={t('today.title')}
-        eyebrow={<Badge tone="lime">{badge()}</Badge>}
+        eyebrow={<Badge tone="accent">{badge()}</Badge>}
         action={<DateSelector value={activeDate()} onChange={setActiveDate} />}
       >
         <p class="mt-1 text-muted">{t('today.greeting')}</p>
@@ -97,7 +97,7 @@ const TodayView: Component = () => {
         </div>
 
         <Card>
-          <h2 class="font-display text-xl font-bold">{t('today.quick')}</h2>
+          <h2 class="font-display text-2xl leading-none">{t('today.quick')}</h2>
           <div class="mt-4 grid grid-cols-3 gap-2">
             <For each={quick}>
               {(q) => (
@@ -111,7 +111,7 @@ const TodayView: Component = () => {
         </Card>
 
         <Card>
-          <h2 class="font-display text-xl font-bold">{t('today.movement')}</h2>
+          <h2 class="font-display text-2xl leading-none">{t('today.movement')}</h2>
           <Show when={dayWorkouts().length} fallback={<div class="mt-3"><EmptyState text={t('today.noWorkout')} /></div>}>
             <ul class="mt-3 flex flex-col gap-2">
               <For each={dayWorkouts()}>

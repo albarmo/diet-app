@@ -7,10 +7,10 @@ type Props = { label: string; value: JSX.Element; unit?: string; sub?: JSX.Eleme
 const MetricCard: Component<Props> = (props) => (
   <Card class={props.class}>
     <p class="text-[11px] font-bold uppercase tracking-[0.08em] text-muted">{props.label}</p>
-    <p class="tabular mt-1 font-display text-2xl font-extrabold">
+    <p class="tabular mt-2 font-display text-4xl leading-none">
       {props.value}
       <Show when={props.unit}>
-        <span class="ml-1 text-base font-semibold text-muted">{props.unit}</span>
+        <span class="ml-1 font-sans text-base font-semibold normal-case text-muted">{props.unit}</span>
       </Show>
     </p>
     <Show when={props.sub}>

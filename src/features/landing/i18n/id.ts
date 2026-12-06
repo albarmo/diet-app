@@ -1,10 +1,11 @@
 import type en from './en';
 
 export default {
-  eyebrow: "Jurnal wellness pribadi",
-  title: "Langkah kecil,",
-  titleAccent: "progres bertahap.",
-  lead: "Rencana 40 minggu dari {{start}} ke {{goal}} kg, dicatat kurang dari dua menit sehari. Datamu tetap di perangkatmu.",
+  eyebrow: "Program 40 minggu",
+  title: "Langkah",
+  titleAccent: "kecil",
+  subline: "Progres bertahap, di atas timbangan maupun di luarnya.",
+  heroArt: "Orang melangkah lebar dengan pakaian olahraga putih berlatar langit biru",
   ctaProgram: "Lihat program",
   statWeeks: "minggu",
   statPhases: "fase",

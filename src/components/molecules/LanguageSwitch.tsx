@@ -17,7 +17,7 @@ const LanguageSwitch: Component = () => {
             href={localizedPath(location.pathname, code) + location.search + location.hash}
             hreflang={code}
             aria-current={code === locale ? 'true' : undefined}
-            class={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-full font-bold ${code === locale ? 'bg-surface-muted text-foreground' : 'text-muted hover:text-foreground'}`}
+            class={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-md font-bold ${code === locale ? 'bg-surface-muted text-foreground' : 'text-muted hover:text-foreground'}`}
           >
             {code}
           </a>

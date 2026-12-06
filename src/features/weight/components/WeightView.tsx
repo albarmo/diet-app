@@ -48,9 +48,9 @@ const WeightView: Component = () => {
         <Show when={latest()} keyed>
           {(w) => (
             <>
-              <p class="tabular mt-3 font-display text-[44px] leading-none font-extrabold lg:text-[56px]">
+              <p class="tabular mt-3 font-display text-[64px] leading-none lg:text-[88px]">
                 {num(w.kg, 1)}
-                <span class="ml-1 text-xl font-bold text-muted">kg</span>
+                <span class="ml-1 font-sans text-xl font-bold normal-case text-muted">kg</span>
               </p>
               <p class="mt-2 text-sm text-muted">{t('weight.last', { date: formatDate(w.date) })}</p>
             </>
@@ -62,21 +62,21 @@ const WeightView: Component = () => {
         {(s) => (
           <div class="grid gap-4 lg:grid-cols-3">
             <Card class="lg:col-span-2">
-              <h2 class="mb-3 font-display text-xl font-bold">{t('weight.chartTitle')}</h2>
+              <h2 class="mb-3 font-display text-2xl leading-none">{t('weight.chartTitle')}</h2>
               <WeightChart settings={s} weights={list()} />
             </Card>
             <div class="flex flex-col gap-4">
               <Card>
-                <h2 class="mb-4 font-display text-xl font-bold">{t('weight.phasesTitle')}</h2>
+                <h2 class="mb-4 font-display text-2xl leading-none">{t('weight.phasesTitle')}</h2>
                 <PhaseTimeline settings={s} date={activeDate()} />
               </Card>
               <Card>
-                <h2 class="mb-3 font-display text-xl font-bold">{t('weight.waistTitle')}</h2>
+                <h2 class="mb-3 font-display text-2xl leading-none">{t('weight.waistTitle')}</h2>
                 <WaistCard weights={list()} />
               </Card>
             </div>
             <Card class="lg:col-span-3">
-              <h2 class="mb-2 font-display text-xl font-bold">{t('weight.historyTitle')}</h2>
+              <h2 class="mb-2 font-display text-2xl leading-none">{t('weight.historyTitle')}</h2>
               <Show when={list().length} fallback={<EmptyState text={t('weight.empty')} art="/brand/empty-weight.svg" />}>
                 <WeightHistory weights={list()} onEdit={(entry) => setSheet({ entry })} />
               </Show>
