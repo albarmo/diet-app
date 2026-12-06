@@ -26,7 +26,8 @@ const Photo: Component<Props> = (props) => {
           decoding="async"
           onLoad={() => setLoaded(true)}
           onError={() => setFailed(true)}
-          class={`absolute inset-0 size-full object-cover transition-opacity duration-300 ease-out ${loaded() ? 'opacity-100' : 'opacity-0'}`}
+          // Once the loop plays, the still drops out at once: the two are framed differently, so a crossfade shows a double image.
+          class={`absolute inset-0 size-full object-cover ${playing() ? 'opacity-0' : `transition-opacity duration-300 ease-out ${loaded() ? 'opacity-100' : 'opacity-0'}`}`}
         />
       </Show>
       {/* Reduced motion: the still photo only. The loop stays invisible until it loads, so a missing file never covers the photo. */}
