@@ -1,4 +1,4 @@
-import { MEAL_SLOTS, type FoodEntry, type MealSlot, type Phase, type Settings, type WeightEntry, type WorkoutEntry, type WorkoutKind } from '@/services/schema';
+import { MEAL_SLOTS, WORKOUT_KINDS, type FoodEntry, type MealSlot, type Phase, type Settings, type WeightEntry, type WorkoutEntry, type WorkoutKind } from '@/services/schema';
 import { addDays, daysBetween, programWeek, weekBounds } from './dates';
 
 // Single source of every target, phase and total the UI shows.
@@ -51,6 +51,12 @@ export const nutritionTargets = (s: Settings, date: string) => {
 /** Most recent weigh-in on or before `date` (entries are kept sorted by date). */
 export const latestOnOrBefore = (weights: WeightEntry[], date: string) => weights.findLast((w) => w.date <= date);
 
+/** The weigh-in already logged on `date`, and the last one before it (entries are kept sorted by date). */
+export const weighIns = (weights: WeightEntry[], date: string) => ({
+  same: weights.findLast((w) => w.date === date),
+  prev: weights.findLast((w) => w.date < date),
+});
+
 export const onDate = <T extends { date: string }>(entries: T[], date: string) => entries.filter((e) => e.date === date);
 
 export type PlanProgress = { kind: WorkoutKind; perWeek: number; minutes: number; doneThisWeek: number; doneOnDate: boolean };
@@ -67,6 +73,12 @@ export function weekPlan(s: Settings, date: string, workouts: WorkoutEntry[]): P
       return { ...item, doneThisWeek: logged.length, doneOnDate: logged.some((w) => w.date === date) };
     });
 }
+
+/** Sessions done and planned in a week plan. Extra sessions beyond the plan don't count past 100%. */
+export const weekTotals = (week: PlanProgress[]) => ({
+  done: week.reduce((n, p) => n + Math.min(p.doneThisWeek, p.perWeek), 0),
+  total: week.reduce((n, p) => n + p.perWeek, 0),
+});
 
 /** Relative weight of each meal slot; normalised over the meals the user eats. */
 export const SLOT_SHARE: Record<MealSlot, number> = { breakfast: 0.25, snack_am: 0.1, lunch: 0.3, snack_pm: 0.1, dinner: 0.25 };
@@ -85,14 +97,32 @@ export function mealTargets(s: Settings, date: string) {
 }
 
 // Offsets shift each kind's days in the week. Walk and strength both start on day 1 (offset 0), by the user's choice.
-const KIND_OFFSET: Record<WorkoutKind, number> = { walk: 0, run: 2, strength: 0, cardio: 6, other: 3 };
+const KIND_OFFSET: Partial<Record<WorkoutKind, number>> = { run: 2, cardio: 6, other: 3 };
 
 /** Days of the 7-day program week (0 = same weekday as the start date) for `perWeek` sessions, spread evenly. */
 export const scheduledDays = (kind: WorkoutKind, perWeek: number) =>
-  Array.from({ length: Math.min(perWeek, 7) }, (_, i) => (Math.floor((i * 7) / Math.min(perWeek, 7)) + KIND_OFFSET[kind]) % 7);
+  Array.from({ length: Math.min(perWeek, 7) }, (_, i) => (Math.floor((i * 7) / Math.min(perWeek, 7)) + (KIND_OFFSET[kind] ?? 0)) % 7);
 
 /** Activities scheduled for this date (a subset of the week plan); empty on rest days and outside active phases. */
 export function dayPlan(s: Settings, date: string, workouts: WorkoutEntry[]): PlanProgress[] {
   const dayIndex = daysBetween(s.startDate, date) % 7;
   return weekPlan(s, date, workouts).filter((p) => scheduledDays(p.kind, p.perWeek).includes(dayIndex));
+}
+
+const UNPLANNED_MINUTES = 30;
+
+/** Every workout kind on any date, scheduled or not; the date's scheduled sessions come first. */
+export function allWorkouts(s: Settings, date: string, workouts: WorkoutEntry[]): PlanProgress[] {
+  const week = weekPlan(s, date, workouts);
+  const kinds = new Set([...dayPlan(s, date, workouts).map((p) => p.kind), ...WORKOUT_KINDS]);
+  return [...kinds].map(
+    (kind) =>
+      week.find((p) => p.kind === kind) ?? {
+        kind,
+        perWeek: 0,
+        minutes: UNPLANNED_MINUTES,
+        doneThisWeek: 0,
+        doneOnDate: workouts.some((w) => w.kind === kind && w.date === date),
+      },
+  );
 }

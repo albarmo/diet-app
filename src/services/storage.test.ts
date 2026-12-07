@@ -14,10 +14,11 @@ const valid = {
 describe('parseBackup', () => {
   it('accepts a valid backup', () => expect(parseBackup(JSON.stringify(valid)).weights[0].kg).toBe(100));
 
-  it('fills in fasting for backups made before it existed', () => {
+  it('fills in fasting and menu picks for backups made before they existed', () => {
     const { fasting: _, ...settings } = DEFAULT_SETTINGS;
     const data = parseBackup(JSON.stringify({ ...valid, settings }));
     expect(data.fasts).toEqual([]);
+    expect(data.picks).toEqual([]);
     expect(data.settings.fasting.method).toBe('off');
   });
 

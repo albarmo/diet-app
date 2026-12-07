@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { DEFAULT_SETTINGS, type WorkoutEntry } from '@/services/schema';
+import { DEFAULT_SETTINGS, WORKOUT_KINDS, type WorkoutEntry } from '@/services/schema';
 
 // Pinned: the default start date may move for testing; these cases are written for a 7 Dec start.
 const s = { ...DEFAULT_SETTINGS, startDate: '2026-12-07' };
 import { addDays } from './dates';
-import { dayPlan, dayStatus, mealTargets, scheduledDays, targetKgAtWeek, targetSeries, weekPlan } from './calc';
+import { allWorkouts, dayPlan, dayStatus, mealTargets, scheduledDays, targetKgAtWeek, targetSeries, weekPlan, weighIns } from './calc';
 
 describe('weekly weight targets match the CSV plan', () => {
   it.each([
@@ -85,5 +85,28 @@ describe('daily workout schedule', () => {
       expect.objectContaining({ kind: 'walk', doneOnDate: true }),
       expect.objectContaining({ kind: 'strength', doneOnDate: false }),
     ]);
+  });
+});
+
+describe('allWorkouts', () => {
+  const kinds = (date: string) => allWorkouts(s, date, []).map((p) => p.kind);
+
+  it('offers every kind before the start, on rest days and after the program', () => {
+    for (const date of ['2026-12-06', '2026-12-13', '2027-09-13']) expect(kinds(date)).toEqual(WORKOUT_KINDS);
+  });
+  it('puts scheduled sessions first', () => expect(kinds('2026-12-07').slice(0, 4)).toEqual(['walk', 'strength', 'run', 'cardio']));
+  it('keeps planned minutes and marks unplanned kinds done', () => {
+    const all = allWorkouts(s, '2026-12-07', [{ id: 'a', date: '2026-12-07', kind: 'run', minutes: 30 }]);
+    expect(all.find((p) => p.kind === 'walk')).toMatchObject({ minutes: 35, doneOnDate: false });
+    expect(all.find((p) => p.kind === 'run')).toMatchObject({ minutes: 30, doneOnDate: true });
+  });
+});
+
+describe('weighIns', () => {
+  const weights = [{ id: 'a', date: '2026-12-01', kg: 99 }, { id: 'b', date: '2026-12-05', kg: 98 }, { id: 'c', date: '2026-12-09', kg: 97 }];
+  it('finds the same day and the one before it, never a later one', () => {
+    expect(weighIns(weights, '2026-12-05')).toEqual({ same: weights[1], prev: weights[0] });
+    expect(weighIns(weights, '2026-12-07')).toEqual({ same: undefined, prev: weights[1] });
+    expect(weighIns(weights, '2026-11-30')).toEqual({ same: undefined, prev: undefined });
   });
 });

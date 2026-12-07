@@ -82,7 +82,7 @@ const WeightView: Component = () => {
 
       <BottomSheet open={!!sheet()} title={sheet()?.entry ? t('weight.editTitle') : t('weight.formTitle')} onClose={() => setSheet(null)}>
         <Show when={sheet()} keyed>
-          {(s) => <WeightForm entry={s.entry} onDone={() => setSheet(null)} />}
+          {(s) => <WeightForm entry={s.entry} weights={list()} startKg={settings.data?.startKg} onDone={() => setSheet(null)} />}
         </Show>
       </BottomSheet>
     </>

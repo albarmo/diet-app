@@ -88,7 +88,8 @@ const FastingCard: Component<{ settings: Settings }> = (props) => {
                       </>
                     }
                   >
-                    {(o) => t('common.fastRunning', { done: hm(fastHours(o(), now())), target })}
+                    {/* The fragment keeps the text reactive: a bare string from this callback is computed only once. */}
+                    {(o) => <>{t('common.fastRunning', { done: hm(fastHours(o(), now())), target })}</>}
                   </Show>
                 </p>
               </div>

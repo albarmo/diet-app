@@ -1,6 +1,6 @@
 # ritme
 
-**Small steps. Steady progress.** A personal, local-first diet and activity journal built on the Solid + Vite starter: a five-page tracker for the 40-week program (100 → 75 kg) (Today, Weight, Food, Workout, Settings). No account, no server: data lives in this browser's `localStorage`, with JSON backup/restore.
+**Small steps. Steady progress.** A personal, local-first diet and activity journal built on the Solid + Vite starter: a five-page tracker for the 40-week program (100 → 75 kg) (Today, Weight, Food, Workout, Settings). No account: data lives in this browser's `localStorage`, with JSON backup/restore.
 
 Stack: [SolidJS](https://www.solidjs.com/), [Vite](https://vite.dev/), Tailwind CSS v4, `@solidjs/router`, `@solid-primitives/i18n`, [TanStack Query](https://tanstack.com/query) (`@tanstack/solid-query`), [TanStack Form](https://tanstack.com/form) (`@tanstack/solid-form`) + [Zod](https://zod.dev), `lucide-solid` icons, self-hosted Inter + Anton (condensed display). The weight chart is a small hand-written SVG (Recharts and React Hook Form are React-only).
 
@@ -19,10 +19,15 @@ pnpm dev                     # http://localhost:3000
 | `pnpm test`  | Run unit tests (Vitest)              |
 | `pnpm typecheck` | Type-check with `tsc --noEmit`   |
 
+### Food search (optional)
+
+The Food page looks up calories through the [FatSecret Platform API](https://platform.fatsecret.com/docs/guides). `api/foods.ts` makes the calls on the server (a Vercel function; Vite middleware in dev), so the secret never reaches the browser. Set `FATSECRET_CLIENT_ID` and `FATSECRET_CLIENT_SECRET` in `.env.local` and in the Vercel project, and allow the server's IP address in the FatSecret console (error 21 in the log means it isn't). The Basic plan is US data in English, 5,000 calls a day, with attribution; results may not be stored.
+
 ## Folder structure
 
 ```
 public/                 static files (favicon, brand/ illustrations, media/ photos & loops — see docs/ASSETS.md)
+api/                    Vercel functions (foods.ts: FatSecret search)
 src/
   index.tsx, App.tsx    entry point, QueryClientProvider
   index.css             Tailwind entry, sheet and motion styles
@@ -85,4 +90,4 @@ The production build is a Progressive Web App: `public/manifest.webmanifest` (na
 
 ## Deployment
 
-Deploy `dist/` to any static host over HTTPS (service workers need it; localhost is the exception), with an SPA fallback to `index.html`. Serve `sw.js` with `Cache-Control: no-cache` so browsers pick up new versions promptly.
+Food search needs Vercel (or another host that runs `api/`); the rest works from any static host. Deploy `dist/` over HTTPS (service workers need it; localhost is the exception), with an SPA fallback to `index.html`. Serve `sw.js` with `Cache-Control: no-cache` so browsers pick up new versions promptly.

@@ -90,13 +90,13 @@ The dark, photo-led screens (session cards, the strength workout intro and playe
 | # | File | Size / format | Limit | Used in |
 |---|------|---------------|-------|---------|
 | 15 | `public/media/heroes/strength.webp` | 1080×1350 (4:5) WebP | ≤ 180 KB | Strength session card, workout intro, finish screen |
-| 16 | `public/media/heroes/walk.webp` | 1080×1350 WebP | ≤ 180 KB | Brisk walk session card (also cardio/other) |
+| 16 | `public/media/heroes/walk.webp` | 1080×1350 WebP | ≤ 180 KB | Brisk walk session card |
 | 17 | `public/media/heroes/run.webp` | 1080×1350 WebP | ≤ 180 KB | Run session card |
 | 18 | `public/media/exercises/<key>.webp` × 13 | 1080×1350 WebP | ≤ 120 KB each | Workout intro rows, player poster |
 | 19 | `public/media/exercises/<key>.gif` × 13 | 400×500 animated GIF, loops | ≤ 900 KB each | Player background over the still |
 | 20 | `public/media/heroes/<kind>.gif` × 3 | 400×500 animated GIF, loops | ≤ 900 KB each | Session cards, workout intro and player hero |
 
-In total: 16 photos and 16 GIF loops. GIFs are left out of the offline precache on purpose (`vite.config.ts`); offline, the still photo under each loop shows. Reduced motion shows only the still.
+In total: 24 workout photos and 21 GIF loops are present. **Still to make: 3 GIFs** (`stairs`, `badminton`, `futsal`), see "New workout kinds" below. GIFs are left out of the offline precache on purpose (`vite.config.ts`); offline, the still photo under each loop shows. Reduced motion shows only the still.
 
 ### Prompts — heroes
 
@@ -128,21 +128,65 @@ Use the same prefix plus: *"full body in frame, plain dark floor or a dark mat, 
 | `hamstring_stretch` | Peregangan paha belakang | Standing, one heel forward on the floor, toes up, hands on the thigh | Hinge forward gently into the stretch, breathe, return (slow) |
 | `chest_stretch` | Peregangan dada | Standing, hands clasped behind the back | Open the chest and lift the hands slightly, breathe, release (slow) |
 
+### New workout kinds (photos present, 3 GIFs to make)
+
+One pair per kind, for its card on the workout page. Until its GIF exists a card shows the still photo. Light cardio, stretching and other need nothing: they reuse `march`, `hamstring_stretch` and `arm_circles` (`BORROWED` in `src/lib/media.ts`).
+
+| # | Kind (ID) | Photo, 1080×1350 WebP, ≤ 180 KB | GIF, 400×500, loops, ≤ 600 KB |
+|---|-----------|----------------------------------|-------------------------------|
+| 21 | Bersepeda | `public/media/heroes/cycling.webp` | `public/media/heroes/cycling.gif` |
+| 22 | Renang | `public/media/heroes/swimming.webp` | `public/media/heroes/swimming.gif` |
+| 23 | Senam | `public/media/heroes/aerobics.webp` | `public/media/heroes/aerobics.gif` |
+| 24 | Yoga | `public/media/heroes/yoga.webp` | `public/media/heroes/yoga.gif` |
+| 25 | Lompat tali | `public/media/heroes/jump_rope.webp` | `public/media/heroes/jump_rope.gif` |
+| 26 | Naik tangga | `public/media/heroes/stairs.webp` | `public/media/heroes/stairs.gif` |
+| 27 | Bulu tangkis | `public/media/heroes/badminton.webp` | `public/media/heroes/badminton.gif` |
+| 28 | Futsal | `public/media/heroes/futsal.webp` | `public/media/heroes/futsal.gif` |
+
+The GIF limit is lower than for the older loops because the workout page shows 14 cards at once.
+
+**Attach two images to every generation:** `docs/reference/albar-character.png` for the face, and `public/media/heroes/walk.webp` for the look. The second one keeps the new cards in the same series as the photos the app has now (navy studio, navy T-shirt, red wristband). If the whole set is redone in charcoal and lime, redo `walk.webp` first and attach that one.
+
+The rules above still apply, with one exception: the sport's own plain, unbranded equipment is allowed (a bike, a rope, a racket, a ball).
+
+**Photo prompt** = this prefix + the scene:
+
+> Editorial fitness photograph, photorealistic, 4:5 portrait. Use the first attached image for the face and hair: same person, unchanged. Match the second attached image exactly for backdrop, floor, light, outfit and wristband. Full body in frame, camera at hip height, head and the key part of the move in the upper 60%, calm empty dark floor in the bottom 40%. Nothing important in the top-right corner. No logos, text, numbers or other people.
+
+**GIF prompt** (image-to-video, with the finished photo as the **first and last frame**) = this prefix + the motion:
+
+> Locked camera, no zoom or pan, background and light unchanged, same person, natural anatomy. One seamless cycle of 2–3 seconds that ends exactly where it starts, steady easy tempo, no cuts, no sound.
+
+| File | Scene (photo) | Motion (GIF) |
+|------|---------------|--------------|
+| `cycling` | Riding a plain matte-black city bike, three-quarter front view, hands on the bars, plain dark helmet, looking ahead. | Pedals one full turn on the spot, wheels spinning, upper body steady. |
+| `swimming` | Front crawl in a dark, calm indoor pool, side view at water level, navy long-sleeve rash guard, plain dark cap and goggles pushed up so the face is visible, one arm reaching forward. Same light as the reference; dark water in place of the floor. | One slow arm cycle, left then right, with soft ripples; he stays in the same place in the frame. |
+| `aerobics` | Standing in a side step, both arms raised to shoulder height, light on his feet, relaxed friendly expression. | Step right with arms up, back to centre, step left with arms up, back to the start. |
+| `yoga` | Warrior II on a dark mat, barefoot, front knee bent, arms stretched out level, looking over the front hand. | Holds the pose; only a slow breath in and out, with the arms lifting very slightly. |
+| `jump_rope` | Mid-skip just above the floor, elbows close to the body, thin plain black rope in an arc below the feet. | Two small, easy jumps with the rope passing once under each. |
+| `stairs` | Climbing three plain dark concrete steps, three-quarter front view, one foot on the next step, arms swinging. | Steps up one stair and back down to the start, arms swinging. |
+| `badminton` | Ready stance, plain dark racket raised in the right hand, white shuttlecock in the air in front of him, eyes on it. | One gentle overhead swing that taps the shuttlecock upward, then back to the ready stance as it drops. |
+| `futsal` | Standing with the sole of one foot on a plain dark-grey ball, arms slightly out for balance, looking ahead. | Rolls the ball a little to the side with the sole and back, then settles. |
+
+### Food hero (present)
+
+| # | File | Size / format | Limit | Used in |
+|---|------|---------------|-------|---------|
+| 29 | `public/media/heroes/food.webp` | 1600×1067 WebP | ≤ 180 KB | Top of the food page |
+
+The current file is [a photo by @flash_studio on Unsplash](https://unsplash.com/photos/a-plate-of-food-PlHLf3PJuiI), free to use under the [Unsplash License](https://unsplash.com/license), no attribution required. To replace it with a generated one, use the prompt below. No person, so no face reference. Attach `public/media/heroes/walk.webp` for the colour of the light and backdrop only.
+
+> Editorial food photograph, photorealistic, 3:2 landscape, seen from above at a slight angle. One simple home-cooked Indonesian meal on a plain dark ceramic plate: red rice, grilled chicken breast, tempeh, stir-fried spinach and a halved boiled egg, with a small bowl of papaya beside it. Dark navy to near-black matte table, soft light from the left like the attached image, natural food colours as the only bright part. The plate sits centred from left to right and fully inside the upper 60% of the frame; the bottom 40% is empty dark table (white text sits there). No people, hands, text, logos, packaging, scales or measuring tools.
+
 ### Producing the files
 
 ```bash
 # Photo: resize to 1080×1350 (crop to 4:5 first) and compress to WebP.
 cwebp -q 78 -resize 1080 1350 in.jpg -o public/media/exercises/squat.webp
 
-# Loop: trim to one rep, scale, drop audio. H.264 for Safari…
-ffmpeg -i in.mov -ss 0 -t 4 -vf "scale=720:900:force_original_aspect_ratio=increase,crop=720:900,fps=30" -an \
-  -c:v libx264 -profile:v main -pix_fmt yuv420p -crf 26 -movflags +faststart public/media/exercises/squat.mp4
-# …and VP9 for everyone else.
-ffmpeg -i in.mov -ss 0 -t 4 -vf "scale=720:900:force_original_aspect_ratio=increase,crop=720:900,fps=30" -an \
-  -c:v libvpx-vp9 -b:v 0 -crf 36 -row-mt 1 public/media/exercises/squat.webm
-
-# Poster = the loop's first frame, so the still and the video line up.
-ffmpeg -i public/media/exercises/squat.mp4 -frames:v 1 -q:v 2 first.png && cwebp -q 78 first.png -o public/media/exercises/squat.webp
+# GIF loop: trim to one cycle, 400×500, 12 fps, its own 96-colour palette.
+ffmpeg -i in.mp4 -t 3 -vf "fps=12,scale=400:500:force_original_aspect_ratio=increase,crop=400:500,split[a][b];[a]palettegen=max_colors=96[p];[b][p]paletteuse=dither=bayer:bayer_scale=4" \
+  -loop 0 public/media/heroes/cycling.gif
 ```
 
-Check every file on the dark theme in the app: the title must stay readable over the bottom of the photo, and a loop must not jump when it repeats. Keep each file under its limit; raise `-crf` (video) or lower `-q` (photo) if it is too big.
+Check every file on the dark theme in the app: the title must stay readable over the bottom of the photo, and a loop must not jump when it repeats. Keep each file under its limit; lower `fps` or `max_colors` (GIF) or `-q` (photo) if it is too big.

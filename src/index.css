@@ -112,6 +112,24 @@ dialog.sheet[open]::backdrop {
   }
 }
 
+/*
+ * Workout player loop (StrengthPlayer): the widest 4:5 box whose top 86% fits the stage. The rest is empty floor
+ * (bodies end at 83% in every loop), which fades out under the panel.
+ */
+/* shortcut: wall and floor colours measured from the current navy loops; update them if the loops are regenerated in charcoal. */
+.studio { background: linear-gradient(to bottom, #0b121f 0%, #0c1322 50%, #171b27 70%, #0d1019 100%); }
+.loop-stage { container-type: size; display: grid; justify-items: center; align-items: safe center; }
+.loop-fit { aspect-ratio: 4 / 5; width: min(100cqw, 93cqh); }
+.loop-fade {
+  --side: 0%;
+  mask-image:
+    linear-gradient(to bottom, transparent, #000 3%, #000 83%, transparent),
+    linear-gradient(to right, transparent, #000 var(--side), #000 calc(100% - var(--side)), transparent);
+  mask-composite: intersect;
+}
+/* Softens the join between the loop and its Backdrop; narrow, because hands and feet reach the sides in floor moves. */
+.loop-sides { --side: 6%; }
+
 /* Splash progress bar (Splash.tsx): fills once over the splash's 1 s. Reduced motion: shown full, no movement. */
 .splash-bar { animation: splash-fill 1000ms linear both; }
 @keyframes splash-fill { from { transform: scaleX(0); } }
@@ -143,6 +161,18 @@ dialog.confirm[open]::backdrop { background-color: rgb(0 0 0 / 0.6); transition-
 }
 @media (prefers-reduced-motion: reduce) {
   dialog.confirm, dialog.confirm[open] { scale: none; }
+}
+
+/* Weight ruler (WeightRuler): a tick every 10px (0.1 kg), taller every 50px and 100px. Shifted 1px so ticks centre on their value. */
+.weight-ruler { scrollbar-width: none; touch-action: pan-x; }
+.weight-ruler::-webkit-scrollbar { display: none; }
+.weight-ticks {
+  --tick: linear-gradient(to right, var(--control-border) 2px, transparent 2px);
+  margin-inline: -1px;
+  background:
+    var(--tick) 0 0 / 100px 34px repeat-x,
+    var(--tick) 0 0 / 50px 24px repeat-x,
+    var(--tick) 0 0 / 10px 14px repeat-x;
 }
 
 /* Leaflet maps (features/workout RouteMap). Route colors come from tokens so they follow the theme. */

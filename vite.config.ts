@@ -2,10 +2,11 @@ import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath, URL } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
-import type { Plugin } from 'vite';
+import { loadEnv, type Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 import solidPlugin from 'vite-plugin-solid';
 import devtools from 'solid-devtools/vite';
+import { GET as searchFoods } from './api/foods';
 
 /**
  * Emits dist/sw.js from src/pwa/sw.js with the list of files to precache (every bundle output plus
@@ -31,9 +32,23 @@ const serviceWorker = (): Plugin => ({
   },
 });
 
-export default defineConfig(() => {
+/** Serves api/foods.ts in dev, where Vercel isn't there to run it. */
+const devApi = (): Plugin => ({
+  name: 'ritme-api',
+  apply: 'serve',
+  configureServer(server) {
+    server.middlewares.use('/api/foods', async (req, res) => {
+      const reply = await searchFoods(new Request(new URL(req.originalUrl ?? '/', 'http://localhost')));
+      res.writeHead(reply.status, { 'Content-Type': 'application/json' }).end(await reply.text());
+    });
+  },
+});
+
+export default defineConfig(({ mode }) => {
+  // Server-side only: without the VITE_ prefix these never end up in the bundle.
+  Object.assign(process.env, loadEnv(mode, process.cwd(), 'FATSECRET_'));
   return {
-    plugins: [devtools(), solidPlugin(), tailwindcss(), serviceWorker()],
+    plugins: [devtools(), solidPlugin(), tailwindcss(), serviceWorker(), devApi()],
     test: { environment: 'node' },
     resolve: {
       alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },

@@ -7,6 +7,9 @@ const tag = locale === 'id' ? 'id-ID' : 'en-US';
 export const num = (n: number, digits = 0) =>
   new Intl.NumberFormat(tag, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(n);
 
+/** Difference with its sign: +0,4 / −1,2. */
+export const signed = (n: number) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${num(Math.abs(n), 1)}`;
+
 export const formatDate = (iso: string, opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short', year: 'numeric' }) =>
   new Intl.DateTimeFormat(tag, opts).format(parseISODate(iso));
 

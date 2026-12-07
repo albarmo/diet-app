@@ -7,7 +7,7 @@ const C = 2 * Math.PI * 18;
 const Ring: Component<{ value: number; children?: JSX.Element; class?: string }> = (props) => (
   <span class={`relative grid shrink-0 place-items-center ${props.class ?? 'size-11'}`}>
     <svg viewBox="0 0 44 44" class="absolute inset-0 -rotate-90" aria-hidden="true">
-      <circle cx="22" cy="22" r="18" fill="none" stroke-width="4" class="stroke-surface-muted" />
+      <circle cx="22" cy="22" r="18" fill="none" stroke-width="4" class="stroke-foreground/15" />
       <circle
         cx="22"
         cy="22"

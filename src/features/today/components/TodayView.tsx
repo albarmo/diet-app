@@ -55,14 +55,16 @@ const TodayView: Component = () => {
             <div class="mb-5">
               <WorkoutChecklist settings={s} date={activeDate()} workouts={workouts.data ?? []} />
             </div>
-            <TodayHero settings={s} date={activeDate()} workouts={workouts.data ?? []} onViewFirstDay={() => setActiveDate(s.startDate)} />
-            <TodaySummary meals={day().meals} workouts={day().workouts} weight={lastWeight()} />
             <Show when={s.fasting.method !== 'off'}>
               <div class="mb-5">
                 <FastingCard settings={s} />
               </div>
             </Show>
-            <MealChecklist settings={s} date={activeDate()} foods={onDate(foods.data ?? [], activeDate())} />
+            <div class="mb-5">
+              <MealChecklist settings={s} date={activeDate()} foods={onDate(foods.data ?? [], activeDate())} />
+            </div>
+            <TodayHero settings={s} date={activeDate()} workouts={workouts.data ?? []} onViewFirstDay={() => setActiveDate(s.startDate)} />
+            <TodaySummary meals={day().meals} workouts={day().workouts} weight={lastWeight()} />
           </>
         );
       }}

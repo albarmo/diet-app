@@ -19,7 +19,9 @@ export const integer = (min: number, max: number) => z.string().transform(toInt)
 export const optionalInteger = (min: number, max: number) => z.string().transform(toInt).pipe(num(min, max, true).optional());
 
 export const MEAL_SLOTS = ['breakfast', 'snack_am', 'lunch', 'snack_pm', 'dinner'] as const;
-export const WORKOUT_KINDS = ['walk', 'run', 'strength', 'cardio', 'other'] as const;
+export const WORKOUT_KINDS = [
+  'walk', 'run', 'strength', 'cardio', 'cycling', 'swimming', 'aerobics', 'yoga', 'stretching', 'jump_rope', 'stairs', 'badminton', 'futsal', 'other',
+] as const;
 /** Time-restricted eating: fasting hours : eating hours. */
 export const FASTING_METHODS = ['off', '14:10', '16:8'] as const;
 
@@ -92,6 +94,9 @@ export const workoutEntrySchema = z.object({
 /** One logged fast. `date` is the local day it started (for sorting); open while `endedAt` is missing. */
 export const fastEntrySchema = z.object({ id, date: isoDate, startedAt: z.iso.datetime(), endedAt: z.iso.datetime().optional() });
 
+/** The example menu chosen for a meal on a date, as an index into lib/menus. Days without one follow the rotation. */
+export const menuPickSchema = z.object({ id, date: isoDate, slot: z.enum(MEAL_SLOTS), menu: num(0, 999, true) });
+
 export const dataSchema = z.object({
   version: z.literal(1),
   settings: settingsSchema,
@@ -99,6 +104,7 @@ export const dataSchema = z.object({
   foods: z.array(foodEntrySchema),
   workouts: z.array(workoutEntrySchema),
   fasts: z.array(fastEntrySchema).default([]), // added later: older data and backups have none
+  picks: z.array(menuPickSchema).default([]), // added later too
 });
 
 export type MealSlot = (typeof MEAL_SLOTS)[number];
@@ -110,9 +116,10 @@ export type WeightEntry = z.infer<typeof weightEntrySchema>;
 export type FoodEntry = z.infer<typeof foodEntrySchema>;
 export type WorkoutEntry = z.infer<typeof workoutEntrySchema>;
 export type FastEntry = z.infer<typeof fastEntrySchema>;
+export type MenuPick = z.infer<typeof menuPickSchema>;
 export type FastingMethod = (typeof FASTING_METHODS)[number];
 export type AppData = z.infer<typeof dataSchema>;
-export type EntryKind = 'weights' | 'foods' | 'workouts' | 'fasts';
+export type EntryKind = 'weights' | 'foods' | 'workouts' | 'fasts' | 'picks';
 export type EntryOf<K extends EntryKind> = AppData[K][number];
 
 /**

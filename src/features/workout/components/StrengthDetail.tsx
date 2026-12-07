@@ -1,5 +1,5 @@
 import { For, type Component } from 'solid-js';
-import { A } from '@solidjs/router';
+import { A, useLocation, useSearchParams } from '@solidjs/router';
 import { X } from 'lucide-solid';
 
 import { buttonClass } from '@/components/atoms/Button';
@@ -7,24 +7,27 @@ import Photo from '@/components/atoms/Photo';
 import Section from '@/components/molecules/Section';
 import { t, tk } from '@/i18n';
 import { dayStatus } from '@/lib/calc';
-import { SECTIONS, sessionMinutes, sessionSteps, strengthRoutine, type Step } from '@/lib/exercises';
+import { ROUTINES, SECTIONS, sessionMinutes, sessionSteps, strengthRoutine, type Step } from '@/lib/exercises';
 import { exercisePhoto, heroLoop, heroPhoto } from '@/lib/media';
 import { useSettings } from '@/services/queries';
 import { activeDate } from '@/store/activeDate';
 
 type Move = Extract<Step, { type: 'move' }>;
 
-export const doseText = (m: Move) =>
+export const doseText = (m: Pick<Move, 'sets' | 'reps' | 'seconds' | 'perSide'>) =>
   m.seconds
     ? m.sets > 1
       ? t('common.setsSeconds', { sets: m.sets, s: m.seconds })
       : t('workout.secondsShort', { n: m.seconds })
     : t(m.perSide ? 'common.setsRepsSide' : 'common.setsReps', { sets: m.sets, reps: m.reps ?? 0 });
 
-/** The phase's strength session for the selected date (phase 1 before the program starts). */
+/** The strength phase picked in the URL (`?phase=2`), else the selected date's phase (phase 1 outside the program). */
 export const usePhaseIndex = () => {
   const settings = useSettings();
+  const [params] = useSearchParams();
   return () => {
+    const picked = Number(params.phase) - 1;
+    if (ROUTINES[picked]) return picked;
     const s = settings.data;
     const d = s && dayStatus(s, activeDate());
     return d && d.status === 'active' ? d.phaseIndex : 0;
@@ -36,6 +39,8 @@ const chip = 'rounded-md bg-white/15 px-3 py-1 backdrop-blur-sm';
 /** Full-screen intro to the strength session: photo, what's in it, and the start button. */
 const StrengthDetail: Component = () => {
   const phaseIndex = usePhaseIndex();
+  const location = useLocation();
+  const [, setParams] = useSearchParams();
   const steps = () => sessionSteps(phaseIndex());
   // One row per move and section (sets are folded into the dose).
   const moves = (section: Step['section']) =>
@@ -66,6 +71,20 @@ const StrengthDetail: Component = () => {
 
       <div class="mx-auto grid max-w-2xl gap-6 px-4 pt-5">
         <p class="text-sm text-muted">{t('workout.strengthLead')}</p>
+        <div role="group" aria-label={t('workout.chooseLevel')} class="grid grid-cols-3 gap-1 rounded-full bg-surface-muted p-1">
+          <For each={ROUTINES}>
+            {(routine, i) => (
+              <button
+                type="button"
+                aria-pressed={strengthRoutine(phaseIndex()) === routine}
+                onClick={() => setParams({ phase: i() + 1 }, { replace: true })}
+                class="min-h-11 rounded-full text-sm font-semibold text-muted transition-colors duration-150 aria-pressed:bg-surface aria-pressed:text-foreground aria-pressed:shadow-sm"
+              >
+                {t('common.phase', { n: i() + 1 })}
+              </button>
+            )}
+          </For>
+        </div>
         <For each={SECTIONS}>
           {(section) => (
             <Section title={tk(`workout.sections.${section}`)}>
@@ -87,7 +106,7 @@ const StrengthDetail: Component = () => {
       </div>
 
       <div class="fixed inset-x-0 bottom-0 z-20 bg-linear-to-t from-background via-background/95 to-transparent px-4 pt-8 pb-[calc(16px+env(safe-area-inset-bottom))]">
-        <A href="/app/workout/strength/play" class={buttonClass('primary', 'mx-auto flex min-h-14 w-full max-w-2xl rounded-full text-lg tracking-wide uppercase')}>
+        <A href={`/app/workout/strength/play${location.search}`} class={buttonClass('primary', 'mx-auto flex min-h-14 w-full max-w-2xl rounded-full text-lg tracking-wide uppercase')}>
           {t('workout.startWorkout')}
         </A>
       </div>

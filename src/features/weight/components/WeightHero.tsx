@@ -5,11 +5,10 @@ import RhythmLines from '@/components/atoms/RhythmLines';
 import { t } from '@/i18n';
 import { dayStatus, goalKg } from '@/lib/calc';
 import { today } from '@/lib/dates';
-import { formatDate, num } from '@/lib/format';
+import { formatDate, num, signed } from '@/lib/format';
 import type { Settings, WeightEntry } from '@/services/schema';
 
 const kg = (n: number) => num(n, n % 1 ? 1 : 0);
-const signed = (n: number) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${num(Math.abs(n), 1)}`;
 
 /** Latest weigh-in, progress from start to goal, and this week's plan target. */
 const WeightHero: Component<{ settings: Settings; latest?: WeightEntry }> = (props) => {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { sessionMinutes, sessionSteps, strengthRoutine } from './exercises';
+import { mainMoves, mainSteps, sessionMinutes, sessionSteps, strengthRoutine } from './exercises';
 
 describe('strength routine', () => {
   it('includes push ups and sit ups in every phase', () => {
@@ -11,6 +11,17 @@ describe('strength routine', () => {
     expect(push(0).sets * push(0).reps!).toBeLessThan(push(2).sets * push(2).reps!);
     expect(strengthRoutine(7)).toBe(strengthRoutine(2));
   });
+});
+
+describe('single moves', () => {
+  it('lists every move once, the phase routine first', () => {
+    const moves = mainMoves(0);
+    expect(moves.slice(0, 5)).toEqual(strengthRoutine(0));
+    expect(new Set(moves.map((x) => x.key)).size).toBe(moves.length);
+    expect(moves).toHaveLength(8);
+  });
+  it('plays one move as its sets with rests between', () =>
+    expect(mainSteps([mainMoves(0)[0]]).map((s) => s.type)).toEqual(['move', 'rest', 'move', 'rest', 'move']));
 });
 
 describe('guided session', () => {
