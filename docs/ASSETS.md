@@ -16,7 +16,7 @@ Every SVG below already exists as a **simple placeholder**, so the app works tod
 
 | # | File | Size / format | Used in |
 |---|------|---------------|---------|
-| 1 | `public/brand/logo-mark.svg` | SVG, square, `viewBox="0 0 48 48"` | Logo atom (header, sidebar, footer) |
+| 1 | `public/brand/logo-mark.svg` | SVG, square, `viewBox="0 0 48 48"` | Sidebar, Settings; its two strokes are copied in `Splash.tsx` |
 | 2 | `public/brand/logo-wordmark.svg` | SVG, ~160×48 | Docs, future header variant |
 | 3 | `public/brand/logo-primary.svg` | SVG, ~210×48 | Docs, OG image source |
 | 4 | `public/brand/logo-inverse.svg` | SVG, ~210×48 | Dark/forest backgrounds |

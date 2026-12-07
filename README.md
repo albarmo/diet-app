@@ -33,7 +33,7 @@ src/
   index.css             Tailwind entry, sheet and motion styles
   styles/tokens.css     design tokens for dark (default) & light: Navy, Sky Blue, one Scarlet accent
   components/           shared UI, organised by atomic design
-    atoms/              Button, IconButton, Input, Select, ProgressBar, Badge, Card, Logo, RhythmLines
+    atoms/              Button, IconButton, Input, Select, ProgressBar, Badge, Card, RhythmLines
     molecules/          FormField, DateSelector, EntryRow, MetricCard, EmptyState, PageHeader, ThemeToggle, LanguageSwitch
     organisms/          AppNav (mobile tab bar + desktop sidebar), TopBar, BottomSheet, Toast
     templates/          AppShell
