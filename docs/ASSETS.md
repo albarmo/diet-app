@@ -96,7 +96,7 @@ The dark, photo-led screens (session cards, the strength workout intro and playe
 | 19 | `public/media/exercises/<key>.gif` × 13 | 400×500 animated GIF, loops | ≤ 900 KB each | Player background over the still |
 | 20 | `public/media/heroes/<kind>.gif` × 3 | 400×500 animated GIF, loops | ≤ 900 KB each | Session cards, workout intro and player hero |
 
-In total: 24 workout photos and 21 GIF loops are present. **Still to make: 3 GIFs** (`stairs`, `badminton`, `futsal`), see "New workout kinds" below. GIFs are left out of the offline precache on purpose (`vite.config.ts`); offline, the still photo under each loop shows. Reduced motion shows only the still.
+In total: 24 workout photos and 24 GIF loops, all present. For the newer workout kinds, see "New workout kinds" below. GIFs are left out of the offline precache on purpose (`vite.config.ts`); offline, the still photo under each loop shows. Reduced motion shows only the still.
 
 ### Prompts — heroes
 
@@ -128,9 +128,9 @@ Use the same prefix plus: *"full body in frame, plain dark floor or a dark mat, 
 | `hamstring_stretch` | Peregangan paha belakang | Standing, one heel forward on the floor, toes up, hands on the thigh | Hinge forward gently into the stretch, breathe, return (slow) |
 | `chest_stretch` | Peregangan dada | Standing, hands clasped behind the back | Open the chest and lift the hands slightly, breathe, release (slow) |
 
-### New workout kinds (photos present, 3 GIFs to make)
+### New workout kinds (present)
 
-One pair per kind, for its card on the workout page. Until its GIF exists a card shows the still photo. Light cardio, stretching and other need nothing: they reuse `march`, `hamstring_stretch` and `arm_circles` (`BORROWED` in `src/lib/media.ts`).
+One pair per kind, for its card on the workout page. Light cardio, stretching and other need nothing: they reuse `march`, `hamstring_stretch` and `arm_circles` (`BORROWED` in `src/lib/media.ts`).
 
 | # | Kind (ID) | Photo, 1080×1350 WebP, ≤ 180 KB | GIF, 400×500, loops, ≤ 600 KB |
 |---|-----------|----------------------------------|-------------------------------|
